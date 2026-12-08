@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Built Together script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
+<style>
+:root { color-scheme: light; --navy: #000F2E; --blue: #005EE6; --yellow: #FDC71E; --paper: #FAF8F2; --sky: #D1E2F5; --sand: #FAF1D2; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--navy); font: 500 17px/1.45 Inter, system-ui, sans-serif; }
+header { background: linear-gradient(180deg, #005EE6 -68.72%, #D1E2F5 17.54%, #FAF8F2 53.61%, #FAF1D2 78.18%, #FDC71E 167.14%); padding: 56px 16px 40px; }
+.in { max-width: 860px; margin: 0 auto; }
+h1 { font-weight: 800; font-size: clamp(36px, 7vw, 64px); line-height: 1; letter-spacing: -0.04em; }
+.meta { margin-top: 12px; font-weight: 600; }
+.meta a { color: var(--navy); }
+main { padding: 24px 16px 64px; }
+h2 { font-weight: 800; font-size: 28px; letter-spacing: -0.03em; margin: 36px 0 4px; }
+h2 small, h3 small { font-weight: 600; font-size: 15px; letter-spacing: 0; color: var(--blue); margin-left: 8px; }
+h3 { font-weight: 700; font-size: 19px; margin: 18px 0 6px; }
+ol { list-style: none; padding: 0; }
+li { display: grid; grid-template-columns: 96px 1fr 52px; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(0,15,46,.14); align-items: start; }
+li img { width: 96px; aspect-ratio: 16/9; object-fit: cover; background: var(--sky); display: block; }
+.ev { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; line-height: 1.2; }
+.wh { color: #4a5671; font-size: 15px; }
+.cr { color: #4a5671; font-size: 12px; margin-top: 4px; }
+.d { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--sand); padding: 1px 6px; margin-left: 6px; }
+@media (max-width: 520px) { li { grid-template-columns: 72px 1fr 44px; } li img { width: 72px; } }
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Built together</h1><p class="meta" id="meta">Loading the cut…</p></div></header>
+<main><div class="in" id="out"></div></main>
+<script>
+(async () => {
+  const out = document.getElementById("out"), meta = document.getElementById("meta");
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  let j;
+  try { j = await (await fetch("/api/state?collection=shots", { cache: "no-store" })).json(); } catch (e) { meta.textContent = "The cut could not be loaded."; return; }
+  const ext = await (await fetch("/media-ext.json")).json().catch(() => ({}));
+  const shots = Object.entries(j.docs || {}).map(([p, d]) => Object.assign({ id: p.split("/")[1] }, d.data)).filter(s => !s.deleted).sort((a, b) => (a.n || 0) - (b.n || 0));
+  const total = shots.reduce((t, s) => t + (+s.dur || 0), 0);
+  meta.textContent = shots.length + " shots, " + total.toFixed(1) + " s. ";
+  const a = el("a", null, "Open the editor"); a.href = "/"; meta.append(a);
+  let act = null, strand = null, list = null;
+  const sum = f => shots.filter(f).reduce((t, s) => t + (+s.dur || 0), 0).toFixed(1) + " s";
+  for (const s of shots) {
+    if (s.actTitle !== act) { act = s.actTitle; strand = null; const h = el("h2", null, act || ""); h.append(el("small", null, sum(x => x.actTitle === act))); out.append(h); list = el("ol"); out.append(list); }
+    if (s.strand && s.strand !== strand) { strand = s.strand; const h = el("h3", null, strand); h.append(el("small", null, sum(x => x.actTitle === act && x.strand === strand))); out.append(h); list = el("ol"); out.append(list); }
+    const li = el("li"), img = el("img"); img.alt = ""; img.loading = "lazy";
+    if (s.imageId && ext[s.imageId]) img.src = "/media/" + s.imageId + ext[s.imageId];
+    const b = el("div");
+    const ev = el("div", "ev", s.line || (s.vo && s.vo[0]) || s.pic || s.where || "");
+    if (s.videoId) ev.append(el("span", "tag", "video"));
+    b.append(ev);
+    if (s.line && s.where) b.append(el("div", "wh", s.where)); else if (!s.line && s.kind === "place" && s.where) b.append(el("div", "wh", s.where + " (no caption on screen)"));
+    if (s.credit) b.append(el("div", "cr", s.credit));
+    li.append(img, b, el("div", "d", (+s.dur || 0).toFixed(1) + " s")); list.append(li);
+  }
+})();
+</script>
+</body>
+</html>
