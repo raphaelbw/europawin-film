@@ -4,10 +4,11 @@ import { get, put } from "@vercel/blob";
 export const STATE_PATH = "db/state.json";
 
 export async function readState() {
-  const r = await get(STATE_PATH, { access: "private", useCache: false });
+  const r = await get(STATE_PATH, { access: "private", useCache: false, headers: { "Accept-Encoding": "identity" } });
   if (!r || r.statusCode !== 200) return { etag: null, docs: {} };
   const text = await new Response(r.stream).text();
-  return { etag: r.blob.etag, docs: (JSON.parse(text) || {}).docs || {} };
+  // a compressed response carries a weak ETag (W/"..."); conditional writes need the strong value
+  return { etag: String(r.blob.etag || "").replace(/^W\//, "") || null, docs: (JSON.parse(text) || {}).docs || {} };
 }
 
 export async function writeState(docs, etag) {
