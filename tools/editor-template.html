@@ -76,6 +76,7 @@ kbd { font-family: var(--display); font-weight: 700; font-size: 12px; background
 .l-cap .line .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .02em .1em; margin: -.04em -.02em -.1em; }
 .l-cap .line .w > i { display: inline-block; font-style: normal; will-change: transform, opacity, filter; }
 .l-cap .line.long { font-size: 5.6cqw; }
+.l-cap .line.short { font-size: 9.6cqw; }
 .l-split { background: var(--navy); color: var(--white); align-items: center; justify-content: space-between; gap: 2cqw; padding: 0 8%; font-family: var(--display); font-weight: 800; font-size: 5.6cqw; letter-spacing: -0.045em; line-height: 1; }
 .l-split .gap { flex: 1; text-align: center; color: var(--yellow); font-weight: 800; }
 .l-sub { align-items: flex-end; justify-content: center; padding: 0 8% 6%; background: linear-gradient(180deg, rgba(0,15,46,0) 55%, rgba(0,15,46,.55) 100%); }
@@ -677,6 +678,7 @@ footer .stars { color: var(--yellow); }
     const box = L("capL"); box.textContent = ""; capWords = [];
     const rows = String(text).split("\n");
     box.classList.toggle("long", String(text).replace(/\n/g, " ").length > 34);
+    box.classList.toggle("short", String(text).length <= 16 && !String(text).includes("\n"));
     rows.forEach(rowText => {
       const row = el("span", "row");
       rowText.split(/\s+/).filter(Boolean).forEach((word, k, all) => {
@@ -723,7 +725,7 @@ footer .stars { color: var(--yellow); }
       else { L("phK").textContent = (SRC[s.source] || "Image") + " to come"; L("phD").textContent = s.pic || s.where || ""; on.push("lPh"); }
       if (intense) { on.push("lVig"); if (isOld(s)) on.push("lGrain"); }  /* grain only on old archive, never on landscapes or modern footage */
       const nx = nextVideoAfter(i); if (nx) prepVideo(vids[1 - vA], nx.url, nx.from);
-      if (s.kind === "cap" && (s.line || s.where)) { buildTitle(s.line || ""); L("capW").textContent = s.where || ""; on.push("lScrim", "lCap"); }
+      if (s.kind === "cap" && !s.nocap && (s.line || s.where)) { buildTitle(s.line || ""); L("capW").textContent = s.where || ""; on.push("lScrim", "lCap"); }
       /* landscapes ("place") carry no caption: Raphaël, 2026-12-08 */
       if (s.kind === "paint") { L("subT").textContent = (s.vo && s.vo[0]) || ""; L("subLang").textContent = s.vo && s.vo[1] ? "Spoken in " + s.vo[1] : ""; on.push("lSub"); }
       show(on);
