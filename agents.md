@@ -12,7 +12,7 @@ Public editor for Raphaël's 90 s manifesto film (EuropaWin, his personal projec
 `GET /api/state?collection=shots` returns only the shots.
 
 Collections:
-- `shots/<id>`: `n` (order), `act`, `actTitle`, `strand`, `kind` (`cap` archive with caption, `place` landscape, `paint` future idea, `split`/`roll`/`end` text cards), `line` (the event, shown big), `where` (place and date, shown small below; city or region only, never a country), `pic`, `dur` (seconds), `source`, `imageId` and `videoId` (media ids, files at `/media/<id>.webp|.mp4`), `grain` (old footage only), `credit`, `sourceUrl`, `status` (`review`, `ok`, `feedback`, `working`), `feedback`, `feedbackLog`, `claudeNote`, `deleted`.
+- `shots/<id>`: `n` (order), `act`, `actTitle`, `strand`, `kind` (`cap` archive with caption, `place` landscape, `paint` future idea, `split`/`roll`/`end` text cards), `line` (the event, shown big), `where` (place and date, shown small below; city or region only, never a country), `pic`, `dur` (seconds), `source`, `imageId` and `videoId` (media ids, files at `/media/<id>.webp|.mp4`), `grain` (old footage only), `vfrom` (seconds into the clip where the shot starts, to land short shots on the peak), `nocap` (true: no title on screen, for flashes and the artist burst), `credit`, `sourceUrl`, `status` (`review`, `ok`, `feedback`, `working`), `feedback`, `feedbackLog`, `claudeNote`, `deleted`.
 - `sections/<act>` or `sections/<act>--<strand>`: section-level feedback, `status` `feedback` then `done`.
 - `film/settings`: `music` list and `musicChosen`.
 
