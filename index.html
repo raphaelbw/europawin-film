@@ -73,23 +73,27 @@ kbd { font-family: var(--display); font-weight: 700; font-size: 12px; background
 .l-ph { background: repeating-linear-gradient(135deg, var(--navy) 0 18px, var(--navy-2) 18px 36px); color: var(--white); flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8%; gap: 1.2cqw; }
 .l-ph .k { font-family: var(--display); font-weight: 700; font-size: 2.4cqw; color: var(--yellow); }
 .l-ph .d { font-size: 2.8cqw; max-width: 60ch; }
-.l-scrim { background: linear-gradient(180deg, rgba(0,15,46,0) 38%, rgba(0,15,46,.5) 66%, rgba(0,15,46,.86) 100%); }
-.l-cap { flex-direction: column; justify-content: flex-end; padding: 0 6% 5%; color: var(--white); gap: 1cqw; }
-.l-cap .where { font-family: var(--text); font-weight: 500; font-size: 2.5cqw; letter-spacing: -0.01em; color: var(--yellow); }
-.l-cap .line { font-family: var(--display); font-weight: 800; font-size: 4.6cqw; max-width: 78%; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
-.l-split { background: var(--navy); color: var(--white); align-items: center; justify-content: space-between; gap: 2cqw; padding: 0 9%; font-family: var(--display); font-weight: 600; font-size: 3.8cqw; letter-spacing: -0.02em; line-height: 1.1; }
+.l-scrim { background: radial-gradient(ellipse 70% 60% at 50% 52%, rgba(0,15,46,.62) 0%, rgba(0,15,46,.34) 48%, rgba(0,15,46,.12) 100%); }
+.l-cap { flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 7%; color: var(--white); gap: 1.6cqw; }
+.l-cap .where { font-family: var(--text); font-weight: 500; font-size: 2.1cqw; letter-spacing: .04em; color: var(--yellow); white-space: nowrap; will-change: opacity, letter-spacing; }
+.l-cap .line { font-family: var(--display); font-weight: 800; font-size: 7.4cqw; max-width: 88%; line-height: .96; letter-spacing: -0.048em; text-wrap: balance; will-change: transform; }
+.l-cap .line .row { display: block; }
+.l-cap .line .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .02em .1em; margin: -.04em -.02em -.1em; }
+.l-cap .line .w > i { display: inline-block; font-style: normal; will-change: transform, opacity, filter; }
+.l-cap .line.long { font-size: 5.6cqw; }
+.l-split { background: var(--navy); color: var(--white); align-items: center; justify-content: space-between; gap: 2cqw; padding: 0 8%; font-family: var(--display); font-weight: 800; font-size: 5.6cqw; letter-spacing: -0.045em; line-height: 1; }
 .l-split .gap { flex: 1; text-align: center; color: var(--yellow); font-weight: 800; }
-.l-sub { align-items: flex-end; justify-content: center; padding-bottom: 5%; }
-.l-sub > span { background: rgba(0,15,46,.78); color: var(--white); font-family: var(--display); font-weight: 600; font-size: 2.8cqw; padding: .8cqw 1.6cqw; max-width: 84%; text-align: center; }
-.l-sub small { display: block; font-weight: 600; font-size: 2cqw; color: var(--yellow); margin-top: .3cqw; }
+.l-sub { align-items: flex-end; justify-content: center; padding: 0 8% 6%; background: linear-gradient(180deg, rgba(0,15,46,0) 55%, rgba(0,15,46,.55) 100%); }
+.l-sub > span { color: var(--white); font-family: var(--display); font-weight: 800; font-size: 3.9cqw; letter-spacing: -0.035em; line-height: 1.05; max-width: 88%; text-align: center; text-wrap: balance; }
+.l-sub small { display: block; font-family: var(--text); font-weight: 500; font-size: 1.8cqw; letter-spacing: .04em; color: var(--yellow); margin-top: 1cqw; }
 .l-end { background: var(--gradient); flex-direction: column; align-items: center; justify-content: center; gap: 2cqw; }
 .l-end svg { width: 32%; height: auto; color: var(--navy); }
 .l-end span { font-family: var(--text); font-size: 2.6cqw; color: var(--navy); }
 .l-empty { color: var(--white); align-items: center; justify-content: center; font-size: 3cqw; }
-.stage.v .l-cap .where { font-size: 4cqw; } .stage.v .l-cap .line { font-size: 8cqw; max-width: 100%; }
+.stage.v .l-cap .where { font-size: 3.8cqw; } .stage.v .l-cap .line, .stage.v .l-cap .line.long { font-size: 11cqw; max-width: 100%; }
 .stage.v .l-split { flex-direction: column; justify-content: center; text-align: center; font-size: 6.4cqw; gap: 3cqw; }
 .stage.v .l-split .gap { flex: 0; }
-.stage.v .l-sub > span { font-size: 4.6cqw; } .stage.v .l-sub small { font-size: 3.2cqw; }
+.stage.v .l-sub > span { font-size: 6.4cqw; } .stage.v .l-sub small { font-size: 3.2cqw; }
 .stage.v .l-end svg { width: 62%; } .stage.v .l-end span { font-size: 4.4cqw; }
 .stage.v .l-ph .k { font-size: 4cqw; } .stage.v .l-ph .d { font-size: 4.4cqw; }
 .controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
@@ -706,6 +710,35 @@ footer .stars { color: var(--yellow); }
     lastIdx = -1; draw();
   }
   function idxAt(t) { for (let i = 0; i < tl.length; i++) { if (t < tl[i].start + tl[i].dur) return i; } return tl.length - 1; }
+  let capWords = [];
+  function buildTitle(text) {
+    const box = L("capL"); box.textContent = ""; capWords = [];
+    const rows = String(text).split("\n");
+    box.classList.toggle("long", String(text).replace(/\n/g, " ").length > 34);
+    rows.forEach(rowText => {
+      const row = el("span", "row");
+      rowText.split(/\s+/).filter(Boolean).forEach((word, k, all) => {
+        const w = el("span", "w"), inner = el("i", null, word); w.append(inner); row.append(w);
+        if (k < all.length - 1) row.append(document.createTextNode(" "));
+        capWords.push(inner);
+      });
+      box.append(row);
+    });
+  }
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  function animTitle(dt, p) {
+    const n = capWords.length || 1, step = Math.min(0.06, 0.24 / n), dur = 0.24;
+    capWords.forEach((w, k) => {
+      const e = ease((dt - k * step) / dur);
+      w.style.transform = "translateY(" + ((1 - e) * 105).toFixed(1) + "%)";
+      w.style.opacity = String(Math.min(1, e * 1.4).toFixed(3));
+      w.style.filter = e < 1 ? "blur(" + ((1 - e) * 6).toFixed(2) + "px)" : "none";
+    });
+    L("capL").style.transform = "scale(" + (1 + 0.03 * p).toFixed(4) + ")";
+    const s2 = ease((dt - n * step - 0.08) / 0.32), wh = L("capW");
+    wh.style.opacity = s2.toFixed(3);
+    wh.style.letterSpacing = (0.04 + (1 - s2) * 0.32).toFixed(3) + "em";
+  }
   function setupShot(r, i) {
     const s = r.s; const url = blobUrl(s.imageId), vurl = blobUrl(s.videoId); const img = L("img");
     vidOn = false;
@@ -728,7 +761,7 @@ footer .stars { color: var(--yellow); }
       else { L("phK").textContent = (SRC[s.source] || "Image") + " to come"; L("phD").textContent = s.pic || s.where || ""; on.push("lPh"); }
       if (intense) { on.push("lVig"); if (isOld(s)) on.push("lGrain"); }  /* grain only on old archive, never on landscapes or modern footage */
       const nx = nextVideoAfter(i); if (nx) prepVideo(vids[1 - vA], nx.url, nx.from);
-      if (s.kind === "cap") { L("capW").textContent = s.where || ""; L("capL").textContent = s.line || ""; on.push("lScrim", "lCap"); }
+      if (s.kind === "cap" && (s.line || s.where)) { buildTitle(s.line || ""); L("capW").textContent = s.where || ""; on.push("lScrim", "lCap"); }
       /* landscapes ("place") carry no caption: Raphaël, 2026-12-08 */
       if (s.kind === "paint") { L("subT").textContent = (s.vo && s.vo[0]) || ""; L("subLang").textContent = s.vo && s.vo[1] ? "Spoken in " + s.vo[1] : ""; on.push("lSub"); }
       show(on);
@@ -772,8 +805,8 @@ footer .stars { color: var(--yellow); }
       if (L("spG").textContent !== words[k]) L("spG").textContent = words[k] || "";
     }
     const fade = Math.min(1, (cur - r.start) / (intense ? 0.18 : 0.3));
-    L("lCap").style.opacity = String(fade); L("lSub").style.opacity = String(fade);
-    L("lCap").style.transform = "translateY(" + ((1 - fade) * 10).toFixed(1) + "px)";
+    L("lSub").style.opacity = String(fade);
+    if (s.kind === "cap") animTitle(cur - r.start, p);
     $("#fill").style.width = (total ? cur / total * 100 : 0) + "%";
     $("#scrub").setAttribute("aria-valuenow", String(Math.round(cur)));
     $("#clock").textContent = fmt(cur) + " / " + fmt(total);

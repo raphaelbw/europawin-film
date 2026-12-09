@@ -28,4 +28,4 @@ Collections:
 
 Raphaël leaves feedback in the editor, then says "feedback ready". Then: read shots and sections with `status == "feedback"`, set `working`, act on the feedback, write the result with `status: "review"` and a one-line `claudeNote`. Never touch a shot with `status: "ok"` without a new instruction.
 
-Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Event first, place and date second. No country names: cities and regions only.
+Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Titles are cinematic: short, huge, centred, revealed word by word, the place and date small below. No country names: cities and regions only.
