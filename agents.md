@@ -2,7 +2,7 @@
 
 Public editor for Raphaël's 90 s manifesto film (EuropaWin, his personal project with Luc and Tom Dimajo). Everything here is public on purpose so any agent (Claude, Codex) can read and help.
 
-- Editor (humans): `/` . Script view: `/script` . This file: `/agents.md`
+- Editor (humans): `/` . Script view: `/script` . The rendered film: `/film` (MP4 in `/film/latest.json`) . This file: `/agents.md`
 - Source: GitHub `raphaelbw/europawin-film` (editor template in `tools/`, build with `python3 -I tools/build.py`, API in `api/`).
 - Brand: follow the `europawin-brand` skill in `raphaelbw/hexa-desktop` (`skills/europawin-brand/SKILL.md`). Film rules: `memory/personal/projects/europawin/film-editor.md` in the same repo.
 
@@ -12,7 +12,7 @@ Public editor for Raphaël's 90 s manifesto film (EuropaWin, his personal projec
 `GET /api/state?collection=shots` returns only the shots.
 
 Collections:
-- `shots/<id>`: `n` (order), `act`, `actTitle`, `strand`, `kind` (`cap` archive with caption, `place` landscape, `paint` future idea, `split`/`roll`/`end` text cards), `line` (the event, shown big), `where` (place and date, shown small below; city or region only, never a country), `pic`, `dur` (seconds), `source`, `imageId` and `videoId` (media ids, files at `/media/<id>.webp|.mp4`), `grain` (old footage only), `vfrom` (seconds into the clip where the shot starts, to land short shots on the peak), `nocap` (true: no title on screen, for flashes and the artist burst), `credit`, `sourceUrl`, `status` (`review`, `ok`, `feedback`, `working`), `feedback`, `feedbackLog`, `claudeNote`, `deleted`.
+- `shots/<id>`: `n` (order), `act`, `actTitle`, `strand`, `kind` (`cap` archive with caption, `place` landscape, `paint` future idea, `split`/`roll`/`end` text cards), `line` (the event, shown big), `where` (place and date, shown small below; city or region only, never a country), `pic`, `dur` (seconds), `source`, `imageId` and `videoId` (media ids, files at `/media/<id>.webp|.mp4`), `grain` (old footage only), `vfrom` (seconds into the clip where the shot starts, to land short shots on the peak), `nocap` (true: no title on screen, for flashes and the artist burst), `rlabel` / `rvalue` / `rkind` (the data readout lower left; rkind year, num or word), `rbox` (target lock on the subject, frame fractions x0,y0,x1,y1), `credit`, `sourceUrl`, `status` (`review`, `ok`, `feedback`, `working`), `feedback`, `feedbackLog`, `claudeNote`, `deleted`.
 - `sections/<act>` or `sections/<act>--<strand>`: section-level feedback, `status` `feedback` then `done`.
 - `film/settings`: `music` list and `musicChosen`.
 
@@ -28,4 +28,4 @@ Collections:
 
 Raphaël leaves feedback in the editor, then says "feedback ready". Then: read shots and sections with `status == "feedback"`, set `working`, act on the feedback, write the result with `status: "review"` and a one-line `claudeNote`. Never touch a shot with `status: "ok"` without a new instruction.
 
-Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Titles are cinematic: short, huge, centred, revealed word by word, the place and date small below. No country names: cities and regions only.
+Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Almost no text on footage: key shots get a data readout and a target lock (style of the Caladh YC F26 launch film and the Andrenam mission film); big words only on navy statement cards. Render the film with `tools/render/render.py` (see its README). No country names: cities and regions only.

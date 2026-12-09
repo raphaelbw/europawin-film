@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Built Together film</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap">
+<style>
+:root { color-scheme: dark; --navy: #000F2E; --yellow: #FDC71E; --paper: #FAF8F2; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--navy); color: var(--paper); font: 600 16px/1.45 Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+main { width: min(1280px, 100% - 32px); margin: 0 auto; padding: 32px 0 48px; flex: 1; }
+h1 { font-weight: 800; font-size: clamp(28px, 5vw, 48px); letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
+video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; color: #c9d3e6; }
+.row a { color: var(--yellow); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Built together</h1>
+  <video id="v" controls playsinline preload="metadata" poster="/film/poster.jpg"></video>
+  <div class="row"><span id="meta"></span><a id="dl" download>Download MP4</a><a href="/">Open the editor</a><a href="/script">Script</a></div>
+</main>
+<script>
+(async () => {
+  const j = await (await fetch("/film/latest.json", { cache: "no-store" })).json();
+  const v = document.getElementById("v"); v.src = "/film/" + j.file; document.getElementById("dl").href = "/film/" + j.file;
+  document.getElementById("meta").textContent = j.label;
+})();
+</script>
+</body>
+</html>
