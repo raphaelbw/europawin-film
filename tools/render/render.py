@@ -9,11 +9,12 @@ Grammar (Raphaël, 2026-12-09, after the Andrenam mission film): almost no text 
 - Big words only on navy statement cards (It's time for ... to win, We still do, the ask).
 - Ends on the brand gradient with the logo.
 """
-import json, math, os, shutil, subprocess, sys, tempfile
+import hashlib, json, math, os, shutil, subprocess, sys, tempfile
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FF = os.environ.get("FFMPEG") or "ffmpeg"
+FF = os.environ.get("FFMPEG") or "/tmp/claude-1000/-home-agent-orca-workspaces-hexa-desktop-Europawin-2/e08f7c34-73aa-428e-9824-babc3fe30ecb/scratchpad/ff/node_modules/ffmpeg-static/ffmpeg"
 W, H, FPS = 1920, 1080, 30
 NAVY = (0, 15, 46); YELLOW = (253, 199, 30); WHITE = (255, 255, 255); PAPER = (250, 248, 242)
 F = lambda name, size: ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
@@ -38,7 +39,11 @@ READOUT = {
     "s059": ("Tallinn · public services online", "100%", "num"),
     "s060": ("Brenner · longest rail tunnel", "64 km", "num"),
 }
-FLASH_ACTS = True
+FLASH_ACTS = False   # white flashes read as cheap (Raphaël, 2026-12-09): hard cuts on the beat and whip pans instead
+MUSIC_START = 15.0   # seconds into the score where the film starts: skips its near-silent intro, lands its hits on the ask
+CODE_VERSION = "v3b"  # bump to invalidate the segment cache
+WHIP_FRAMES = 5      # frames blurred on each side of a whip cut
+RAMP = 2.4           # speed at the edge of a whip cut (speed ramp into and out of it)
 # Caladh-style target lock (YC F26 launch film, shared on the Pelagon Slack): corner brackets close in on the
 # subject, then a leader line joins it to the readout. Boxes are fractions of the frame; None = no lock.
 BOX = {
@@ -47,6 +52,22 @@ BOX = {
     "s037": (0.70, 0.38, 0.86, 0.56), "s056": (0.25, 0.14, 0.56, 0.31), "s057": (0.50, 0.30, 0.72, 0.95),
     "s058": (0.35, 0.40, 0.70, 0.90), "s059": (0.28, 0.40, 0.56, 0.95), "s060": (0.30, 0.20, 0.72, 0.98),
 }
+
+def beat_grid(src):
+    """Beat times of the score (seconds of score time): spectral-flux onsets, tempo by autocorrelation, phase by grid fit."""
+    sr, hop, win = 22050, 512, 2048
+    raw = subprocess.run([FF, "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    frames = np.lib.stride_tricks.sliding_window_view(x, win)[::hop] * np.hanning(win)
+    flux = np.maximum(0, np.diff(np.log1p(np.abs(np.fft.rfft(frames, axis=1)) * 10), axis=0)).sum(axis=1)
+    flux = (flux - flux.mean()) / (flux.std() + 1e-9); fr = sr / hop
+    ac = np.correlate(flux, flux, mode="full")[len(flux) - 1:]; lags = np.arange(len(ac)) / fr
+    period = np.argmax(ac * ((lags > 60 / 180) & (lags < 60 / 60))) / fr
+    best, off0 = -1, 0.0
+    for off in np.arange(0, period, 1 / fr):
+        idx = (np.arange(off, len(flux) / fr, period) * fr).astype(int); idx = idx[idx < len(flux)]
+        if flux[idx].sum() > best: best, off0 = flux[idx].sum(), off
+    return [float(b) for b in np.arange(off0, len(x) / sr, period)], float(period)
 
 def ease(x):
     x = min(1.0, max(0.0, x)); return 1 - (1 - x) ** 3
@@ -202,17 +223,24 @@ def media_path(media, i):
         if os.path.exists(p): return p
     return None
 
-def base_segment(s, media, out, nframes, old):
+def base_segment(s, media, out, nframes, old, ramp_in=0.0, ramp_out=0.0):
     dur = nframes / FPS
     vid = media_path(media, s.get("videoId") or "") if s.get("videoId") else None
     img = media_path(media, s.get("imageId") or "") if s.get("imageId") else None
     # push-in plus a short punch at the cut
-    z = f"(1+0.045*on/{nframes}+0.06*pow(max(0,1-on/6),2))"
+    z = f"(1+0.035*on/{nframes})"
     zp = f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
     grade = "eq=contrast=1.05:saturation=0.96" + (",eq=saturation=0.85,noise=alls=12:allf=t" if old else "") + ",vignette=PI/5"
     if vid:
+        grade = "eq=contrast=1.04:saturation=1.0:gamma=1.04" + (",eq=saturation=0.85,noise=alls=12:allf=t" if old else "") + ",vignette=PI/8"  # footage: keep it bright, light vignette
+        # no digital zoom on video: the camera move is real (fake zooms read as cheap)
+        d = nframes / FPS; a = ramp_in or 0.0; b = ramp_out or 0.0; k = RAMP
+        s1 = a * k; mid = max(0.0, d - a - b)
+        remap = f"if(lt(T,{s1:.4f}),T/{k},if(lt(T,{s1 + mid:.4f}),{a:.4f}+(T-{s1:.4f}),{d - b:.4f}+(T-{s1 + mid:.4f})/{k}))"
+        speed = float(s.get("speed") or 1.0)
+        pre = f"setpts=PTS-STARTPTS,setpts=PTS/{speed}," if speed != 1.0 else "setpts=PTS-STARTPTS,"
         cmd = [FF, "-y", "-loglevel", "error", "-ss", str(float(s.get("vfrom") or 0)), "-i", vid, "-frames:v", str(nframes), "-an",
-               "-vf", f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase:flags=bicubic,crop={W*2}:{H*2},fps={FPS},{zp},{grade}"]
+               "-vf", f"{pre}setpts='({remap})/TB',fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},{grade}"]
     elif img:
         cmd = [FF, "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", img, "-frames:v", str(nframes), "-an",
                "-vf", f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W*2}:{H*2},{zp},{grade}"]
@@ -220,6 +248,29 @@ def base_segment(s, media, out, nframes, old):
         cmd = [FF, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x000F2E:s={W}x{H}:r={FPS}", "-frames:v", str(nframes)]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS), out]
     run(cmd)
+
+def whip(seg, out, nframes, whip_in, whip_out):
+    """Whip pan across a cut: the last frames of a shot slide and smear sideways, the first frames of the next arrive the same way."""
+    dec = subprocess.Popen([FF, "-loglevel", "error", "-i", seg, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                            "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    n = WHIP_FRAMES; size = W * H * 3
+    for f in range(nframes):
+        buf = dec.stdout.read(size)
+        if len(buf) < size: break
+        k = 0.0
+        if whip_out and f >= nframes - n: k = (f - (nframes - n) + 1) / n          # 0 -> 1 toward the cut
+        if whip_in and f < n: k = max(k, (n - f) / n)                              # 1 -> 0 after the cut
+        if k > 0:
+            img = np.frombuffer(buf, dtype=np.uint8).reshape(H, W, 3).astype(np.float32)
+            shift = int((0.28 * W) * k * k) * (-1 if (whip_out and f >= nframes - n) else 1)
+            img = np.roll(img, shift, axis=1)
+            L = max(3, int(260 * k))  # horizontal box blur, the smear of a fast pan
+            c = np.cumsum(np.pad(img, ((0, 0), (L, L), (0, 0)), mode="edge"), axis=1)
+            img = (c[:, 2 * L:2 * L + W] - c[:, :W]) / (2 * L)
+            buf = np.clip(img, 0, 255).astype(np.uint8).tobytes()
+        enc.stdin.write(buf)
+    enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.wait()
 
 def frames_to_video(frame_fn, nframes, out, tmp):
     fd = tempfile.mkdtemp(dir=tmp)
@@ -262,84 +313,111 @@ def card_spec(s):
         return [split_words(left), [("{ROLL}", YELLOW)]], roll
     return None, None
 
+def plan(shots, beats_film, period):
+    """Cut times snapped to the beat. Returns per shot (start_frame, nframes, whip_in, whip_out, ramp_in, ramp_out)."""
+    out, t_prev = [], 0.0
+    half = [b for b in beats_film] + [b + period / 2 for b in beats_film]; half.sort()
+    for i, (n, sid, s) in enumerate(shots):
+        dur = float(s.get("dur") or 1); want = t_prev + dur
+        grid = half if dur < 0.5 else beats_film
+        cands = [b for b in grid if b >= t_prev + min(0.3, dur * 0.6)]
+        end = min(cands, key=lambda b: abs(b - want)) if cands else want
+        f0, f1 = int(round(t_prev * FPS)), int(round(end * FPS))
+        out.append([f0, max(1, f1 - f0), False, False, 0.0, 0.0]); t_prev = end
+    # whip pans between consecutive moving shots of the opening act (and into the high-speed train)
+    for i in range(len(shots) - 1):
+        a, b = shots[i][2], shots[i + 1][2]
+        if a.get("videoId") and b.get("videoId") and (a.get("act") == b.get("act") == "a2" or b.get("whipIn") or a.get("whipOut")):
+            out[i][3] = True; out[i + 1][2] = True
+            out[i][5] = 0.27; out[i + 1][4] = 0.2
+    return out
+
 def main():
     state, media, outp = sys.argv[1], sys.argv[2], sys.argv[3]
     only = None
     if "--only" in sys.argv: only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     docs = json.load(open(state))["docs"]
     shots = sorted(((v["data"].get("n", 0), k[6:], v["data"]) for k, v in docs.items() if k.startswith("shots/") and not v["data"].get("deleted")))
-    music = docs.get("film/settings", {}).get("data", {}).get("musicChosen")
+    settings = docs.get("film/settings", {}).get("data", {})
+    music = settings.get("musicChosen"); mstart = float(settings.get("musicStart", MUSIC_START))
+    mp = media_path(media, music) if music else None
+    beats, period = beat_grid(mp) if mp else ([], 0.5)
+    beats_film = [b - mstart for b in beats if b - mstart > 0.2]
+    P = plan(shots, beats_film, period)
+    cache = os.path.join(HERE, "cache"); os.makedirs(cache, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="ewfilm-", dir=os.path.join(HERE, "tmp")) if os.path.isdir(os.path.join(HERE, "tmp")) else tempfile.mkdtemp(prefix="ewfilm-")
-    parts, tl = [], 0.0
-    prev = None
-    for n, sid, s in shots:
-        dur = float(s.get("dur") or 1); nf = max(1, int(round(dur * FPS)))
-        pk = prev
-        big = prev is None or prev.get("act") != s.get("act") or (prev.get("strand") or "") != (s.get("strand") or "")
-        prev = s
-        if only and sid not in only: tl += nf / FPS; continue
-        seg = os.path.join(tmp, f"{len(parts):03d}_{sid}.mp4")
-        kind = s.get("kind")
-        if kind in ("split", "roll"):
-            rows, roll = card_spec(s)
-            static = kind == "roll" and pk and pk.get("kind") == "split" and pk.get("left") == s.get("left")  # same words as the card before: only the gap word moves
-            frames_to_video(lambda f, rows=rows, roll=roll, dur=nf / FPS, st=static: card_frame(rows, f / FPS, dur, roll, static=st), nf, seg, tmp)
-        elif kind == "end":
-            frames_to_video(lambda f, dur=nf / FPS: end_frame(f / FPS, dur), nf, seg, tmp)
-        else:
-            old = bool(s.get("grain"))
-            base = os.path.join(tmp, f"b_{sid}.mp4"); base_segment(s, media, base, nf, old)
-            ro = (s["rlabel"], s["rvalue"], s.get("rkind") or "word") if s.get("rvalue") else (None if "rvalue" in s else READOUT.get(sid))
-            sub = s.get("vo")[0] if kind == "paint" and s.get("vo") else None
-            flash = FLASH_ACTS and big
-            box = (tuple(s["rbox"]) if s.get("rbox") else BOX.get(sid)) if ro else None
-            title = sid == shots[[x[1] for x in shots].index(sid)][1] and s.get("kind") == "place" and not any(x[2].get("kind") == "place" for x in shots[:[x[1] for x in shots].index(sid)])
-            if ro or sub or flash or title:
-                def fr(f, ro=ro, sub=sub, flash=flash, box=box, title=title, dur=nf / FPS):
-                    t = f / FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                    if ro:
-                        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-                        sd.rectangle([0, H - 420, 980, H], fill=(0, 6, 20, 120)); sh = sh.filter(ImageFilter.GaussianBlur(120))
-                        im.alpha_composite(sh)
-                        if box: draw_lock(im, box, t, dur)
-                        draw_readout(im, *ro, t, dur)
-                    if title: opening_title(im, t, dur)
-                    if sub:
-                        fnt = F("Inter-700.ttf", 52); words = sub.split(); lines, cur = [], ""
-                        for w in words:
-                            if fnt.getlength(cur + " " + w) > 1300 and cur: lines.append(cur); cur = w
-                            else: cur = (cur + " " + w).strip()
-                        lines.append(cur)
-                        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-                        sd.rectangle([200, H - 330, W - 200, H - 40], fill=(0, 6, 20, 140)); sh = sh.filter(ImageFilter.GaussianBlur(90))
-                        im.alpha_composite(sh); d = ImageDraw.Draw(im)
-                        e = ease((t - 0.25) / 0.5); out = 1.0 - ease_io((t - (dur - 0.25)) / 0.25)
-                        for li, line in enumerate(lines):
-                            y = H - 120 - (len(lines) - li) * 66 + (1 - e) * 18
-                            d.text(((W - fnt.getlength(line)) / 2, y), line, font=fnt, fill=(255, 255, 255, int(255 * e * out)))
-                    if flash:
-                        a = int(230 * max(0.0, 1 - t / 0.13))
-                        if a: im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
-                    return im
-                overlay(base, fr, nf, seg, tmp)
-            else:
-                shutil.move(base, seg)
-        parts.append(seg); tl += nf / FPS
-        print(f"{sid:6s} {nf/FPS:5.2f}s  t={tl:6.2f}", flush=True)
+    parts, timing = [], []
+    for i, (n, sid, s) in enumerate(shots):
+        f0, nf, w_in, w_out, r_in, r_out = P[i]
+        pk = shots[i - 1][2] if i else None
+        timing.append({"sid": sid, "start": round(f0 / FPS, 3), "dur": round(nf / FPS, 3)})
+        if only and sid not in only: continue
+        key = hashlib.sha1(json.dumps([CODE_VERSION, s, nf, w_in, w_out, r_in, r_out, READOUT.get(sid), BOX.get(sid), i == 0,
+                                       pk and pk.get("kind"), pk and pk.get("left")], sort_keys=True, default=str).encode()).hexdigest()[:16]
+        seg = os.path.join(cache, f"{sid}_{key}.mp4")
+        if not os.path.exists(seg):
+            render_shot(i, sid, s, shots, nf, w_in, w_out, r_in, r_out, pk, media, seg, tmp)
+        parts.append(seg)
+        print(f"{sid:6s} {nf/FPS:5.2f}s  at {f0/FPS:6.2f}{'  whip-in' if w_in else ''}{'  whip-out' if w_out else ''}", flush=True)
+    total = sum(p[1] for p in P) / FPS
+    json.dump({"musicStart": mstart, "period": period, "timing": timing}, open(os.path.splitext(outp)[0] + ".timing.json", "w"))
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     silent = os.path.join(tmp, "film_silent.mp4")
     run([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent])
-    total = tl
-    mp = media_path(media, music) if music else None
     if mp and not only:
         run([FF, "-y", "-loglevel", "error", "-i", silent, "-i", mp, "-filter_complex",
-             f"[1:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={max(0, total - 2.5):.3f}:d=2.5,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+             f"[1:a]atrim={mstart:.3f}:{mstart + total:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.6,afade=t=out:st={max(0, total - 2.5):.3f}:d=2.5,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]",
              "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", outp])
     else:
         shutil.copyfile(silent, outp)
     print("DONE", outp, f"{total:.1f}s", flush=True)
     shutil.rmtree(tmp, ignore_errors=True)
+
+def render_shot(i, sid, s, shots, nf, w_in, w_out, r_in, r_out, pk, media, seg, tmp):
+    kind = s.get("kind")
+    if kind in ("split", "roll"):
+        rows, roll = card_spec(s)
+        static = kind == "roll" and pk and pk.get("kind") == "split" and pk.get("left") == s.get("left")  # same words as the card before: only the gap word moves
+        frames_to_video(lambda f, rows=rows, roll=roll, dur=nf / FPS, st=static: card_frame(rows, f / FPS, dur, roll, static=st), nf, seg, tmp)
+        return
+    if kind == "end":
+        frames_to_video(lambda f, dur=nf / FPS: end_frame(f / FPS, dur), nf, seg, tmp); return
+    old = bool(s.get("grain"))
+    base = os.path.join(tmp, f"b_{sid}.mp4"); base_segment(s, media, base, nf, old, r_in if w_in else 0.0, r_out if w_out else 0.0)
+    if w_in or w_out:
+        wb = os.path.join(tmp, f"w_{sid}.mp4"); whip(base, wb, nf, w_in, w_out); base = wb
+    ro = (s["rlabel"], s["rvalue"], s.get("rkind") or "word") if s.get("rvalue") else (None if "rvalue" in s else READOUT.get(sid))
+    sub = s.get("vo")[0] if kind == "paint" and s.get("vo") else None
+    box = (tuple(s["rbox"]) if s.get("rbox") else BOX.get(sid)) if ro else None
+    title = s.get("kind") == "place" and not any(x[2].get("kind") == "place" for x in shots[:i])
+    if ro or sub or title:
+        def fr(f, ro=ro, sub=sub, box=box, title=title, dur=nf / FPS):
+            t = f / FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            if ro:
+                sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+                sd.rectangle([0, H - 420, 980, H], fill=(0, 6, 20, 120)); sh = sh.filter(ImageFilter.GaussianBlur(120))
+                im.alpha_composite(sh)
+                if box: draw_lock(im, box, t, dur)
+                draw_readout(im, *ro, t, dur)
+            if title: opening_title(im, t, dur)
+            if sub:
+                fnt = F("Inter-700.ttf", 52); words = sub.split(); lines, cur = [], ""
+                for w in words:
+                    if fnt.getlength(cur + " " + w) > 1300 and cur: lines.append(cur); cur = w
+                    else: cur = (cur + " " + w).strip()
+                lines.append(cur)
+                sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+                sd.rectangle([200, H - 330, W - 200, H - 40], fill=(0, 6, 20, 140)); sh = sh.filter(ImageFilter.GaussianBlur(90))
+                im.alpha_composite(sh); d = ImageDraw.Draw(im)
+                e = ease((t - 0.25) / 0.5); out = 1.0 - ease_io((t - (dur - 0.25)) / 0.25)
+                for li, line in enumerate(lines):
+                    y = H - 120 - (len(lines) - li) * 66 + (1 - e) * 18
+                    d.text(((W - fnt.getlength(line)) / 2, y), line, font=fnt, fill=(255, 255, 255, int(255 * e * out)))
+            return im
+        overlay(base, fr, nf, seg, tmp)
+    else:
+        shutil.copyfile(base, seg)
 
 if __name__ == "__main__":
     main()
