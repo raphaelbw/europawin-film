@@ -303,7 +303,7 @@ footer .stars { color: var(--yellow); }
   const pct = (v, t) => { if (!t) return "0%"; const p = v / t * 100; return p > 0 && p < 1 ? "<1%" : Math.round(p) + "%"; };
   const now = () => new Date().toISOString();
   const slug = t => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
-  const SRC = { archive: "Archive", generate: "Generated", tom: "Tom's painting", type: "Text card", upload: "Uploaded", standin: "Painted stand-in", painted: "Painting" };
+  const SRC = { footage: "Pro footage", archive: "Archive", generate: "Generated", tom: "Tom's painting", type: "Text card", upload: "Uploaded", standin: "Painted stand-in", painted: "Painting" };
   const TYPE_KINDS = new Set(["split", "roll", "end"]);
   const pref = {
     get(k, d) { try { const v = localStorage.getItem("bt." + k); return v == null ? d : v; } catch (e) { return d; } },
@@ -656,8 +656,8 @@ footer .stars { color: var(--yellow); }
   const gctx = L("grain").getContext("2d"), gimg = gctx.createImageData(256, 144); let gTick = 0;
   function paintGrain() { const d = gimg.data; for (let k = 0; k < d.length; k += 4) { const v = (Math.random() * 255) | 0; d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
   paintGrain();
-  function nextVideoAfter(i) { for (let k = i + 1; k < tl.length && k < i + 6; k++) { const u = blobUrl(tl[k].s.videoId); if (u) return u; } return null; }
-  function prepVideo(el, url) { if (el.getAttribute("src") !== url) { el.src = url; el.load(); } }
+  function nextVideoAfter(i) { for (let k = i + 1; k < tl.length && k < i + 6; k++) { const u = blobUrl(tl[k].s.videoId); if (u) return { url: u, from: +tl[k].s.vfrom || 0 }; } return null; }
+  function prepVideo(el, url, from) { if (el.getAttribute("src") !== url) { el.src = url; el.load(); if (from) el.addEventListener("loadedmetadata", () => { try { el.currentTime = from; } catch (e) { /* not ready */ } }, { once: true }); } }
   function paintIntense() { const b = $("#intense"); b.textContent = intense ? "Intensity on" : "Intensity off"; b.setAttribute("aria-pressed", String(intense)); }
   $("#intense").addEventListener("click", () => { intense = !intense; pref.set("intense", intense ? "on" : "off"); paintIntense(); lastIdx = -1; draw(); });
   paintIntense();
@@ -683,13 +683,13 @@ footer .stars { color: var(--yellow); }
         vids.forEach((v, k) => { v.classList.toggle("on", k === vA); if (k !== vA) v.pause(); });
         if (url) el.poster = url;
         el.loop = true;
-        try { el.currentTime = Math.max(0, cur - r.start) % (el.duration || 1e9); } catch (e) { /* not ready yet */ }
+        try { el.currentTime = ((+s.vfrom || 0) + Math.max(0, cur - r.start)) % (el.duration || 1e9); } catch (e) { /* not ready yet */ }
         if (playing) el.play().catch(() => {}); else el.pause();
         vidOn = true; on.push("lVid");
       } else if (url) { if (img.getAttribute("src") !== url) img.src = url; img.alt = s.where || s.pic || ""; on.push("lImg"); }
       else { L("phK").textContent = (SRC[s.source] || "Image") + " to come"; L("phD").textContent = s.pic || s.where || ""; on.push("lPh"); }
       if (intense) { on.push("lVig"); if (isOld(s)) on.push("lGrain"); }  /* grain only on old archive, never on landscapes or modern footage */
-      const nx = nextVideoAfter(i); if (nx) prepVideo(vids[1 - vA], nx);
+      const nx = nextVideoAfter(i); if (nx) prepVideo(vids[1 - vA], nx.url, nx.from);
       if (s.kind === "cap") { L("capW").textContent = s.where || ""; L("capL").textContent = s.line || ""; on.push("lScrim", "lCap"); }
       /* landscapes ("place") carry no caption: Raphaël, 2026-12-08 */
       if (s.kind === "paint") { L("subT").textContent = (s.vo && s.vo[0]) || ""; L("subLang").textContent = s.vo && s.vo[1] ? "Spoken in " + s.vo[1] : ""; on.push("lSub"); }
@@ -717,7 +717,7 @@ footer .stars { color: var(--yellow); }
       }
       media.style.transform = "scale(" + sc.toFixed(4) + ") translate(" + x.toFixed(3) + "%," + y.toFixed(3) + "%)";
       media.style.filter = filter;
-      if (vidOn && playing) { const el = vids[vA], want = dt % (el.duration || 1e9); if (el.readyState >= 2 && Math.abs(el.currentTime - want) > 0.3) { try { el.currentTime = want; } catch (e) { /* seeking */ } } }
+      if (vidOn && playing) { const el = vids[vA], want = ((+s.vfrom || 0) + dt) % (el.duration || 1e9); if (el.readyState >= 2 && Math.abs(el.currentTime - want) > 0.3) { try { el.currentTime = want; } catch (e) { /* seeking */ } } }
     }
     L("lSplit").style.transform = intense ? "scale(" + (1 + 0.06 * punch * punch).toFixed(4) + ")" : "none";
     let fl = 0;

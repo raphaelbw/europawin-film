@@ -1,0 +1,268 @@
+{
+ "writes": [
+  {
+   "op": "update",
+   "path": "shots/s003",
+   "data": {
+    "imageId": "dcabd06508cb7658d4d534d00f9ad35f",
+    "videoId": "06f7fba54e5e896cb0530e741f43e52c",
+    "vfrom": 0.6,
+    "source": "footage",
+    "grain": false,
+    "dur": 2.0,
+    "status": "review",
+    "deleted": false,
+    "where": "The Alps",
+    "pic": "Drone passes alpinists on a corniced snow ridge while a sea of cloud pours over the crest, Alpine range behind",
+    "credit": "Ezmari Nabizadeh, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/two-skiers-are-on-top-of-a-snowy-mountain-27385562/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Tiny humans on a knife-edge ridge above the clouds: pure scale and awe, high-bitrate 4K",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s004",
+   "data": {
+    "imageId": "578d2fd0f93a5180c5d3060e66b3717d",
+    "videoId": "dc0bbc79e2ffd901862189ff212e76ca",
+    "vfrom": 1.6,
+    "source": "footage",
+    "grain": false,
+    "dur": 1.4,
+    "status": "review",
+    "deleted": false,
+    "where": "Algarve coast",
+    "pic": "Drone chases a surfer dropping into a heavy Atlantic wave, offshore wind blowing golden spray off the lip as it pitches over him",
+    "credit": "tonydias7, Pixabay Content License, Pixabay",
+    "sourceUrl": "https://pixabay.com/videos/surfer-portugal-algarve-coast-sea-13772/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Low, kinetic follow shot in golden light with real speed and a surfer in the pocket: Red Bull surf-film feel",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s005",
+   "data": {
+    "imageId": "359e156c4585d6d514f6803f2da9356d",
+    "videoId": "667ca57dd24633f3558ca89ec498c23b",
+    "vfrom": 2.2,
+    "source": "footage",
+    "grain": false,
+    "dur": 1.0,
+    "status": "review",
+    "deleted": false,
+    "where": "Red deer in autumn",
+    "pic": "Red deer stag with a huge rack lifts its head and roars in the middle of his hinds, blazing orange autumn trees behind",
+    "credit": "Nicky Pe (nickype), Pixabay Content License, Pixabay",
+    "sourceUrl": "https://pixabay.com/videos/deer-rutting-season-antler-cry-rut-133684/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Long-lens 4K rut shot with an Autumnwatch-style grade: the roar is the action, the gold backdrop does the rest",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s006",
+   "data": {
+    "imageId": "f05d171be86a77801e75cf94a6e9c82b",
+    "videoId": "718ee03ced6eb1ffa7e454911035a104",
+    "vfrom": 1.0,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.8,
+    "status": "review",
+    "deleted": false,
+    "where": "Dolomites",
+    "pic": "FPV drone dives off a ridge and plunges down a sunlit snow gully between pines, levelling out toward jagged peaks",
+    "credit": "ed1toR, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/cinematic-drone-view-of-snowy-italian-alps-35837645/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Kinetic FPV dive with real speed and vertigo, 4K60 source",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s007",
+   "data": {
+    "imageId": "91fdeb7235bcc299e3a495c7e69e95ad",
+    "videoId": "a283b8fb8708d0bf0e34712675682b1a",
+    "vfrom": 1.6,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.7,
+    "status": "review",
+    "deleted": false,
+    "where": "Nazaré",
+    "pic": "A giant Nazaré swell rears up and throws a long plume of spray as it breaks, a second wall rolling in behind",
+    "credit": "outlinez, Pixabay Content License, Pixabay",
+    "sourceUrl": "https://pixabay.com/videos/nature-ocean-sea-movement-wave-324001/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Sheer scale and hazy backlit spray at the most famous big-wave spot in Europe, documentary grade",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s008",
+   "data": {
+    "imageId": "ad671f8b01d719a7df30347d21b3c9c7",
+    "videoId": "793fc06cf16fd7aed1bf369e22e6dac6",
+    "vfrom": 1.3,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.6,
+    "status": "review",
+    "deleted": false,
+    "where": "The Alps",
+    "pic": "Freerider drops a steep powder face under limestone cliffs, camera pans with him into big powder turns and spray",
+    "credit": "Ojyrai Films, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/a-man-skiing-on-an-icy-mountain-7875576/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Real heli-ski film footage: steep exposed line, cliffs, deep powder spray, ski-film framing and grade",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s009",
+   "data": {
+    "imageId": "5cebbf6bbf614c686df18b20ba0ff573",
+    "videoId": "4b771d4423e218ade5027d3b6f49c2b7",
+    "vfrom": 1.4,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.5,
+    "status": "review",
+    "deleted": false,
+    "where": "Grey wolf",
+    "pic": "Grey wolf throws its head back and howls in front of a white flowering bush, then looks around",
+    "credit": "Nicky Pe, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/a-wolf-in-its-natural-habitat-8462000/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: A howling European wolf, sharp, with a dark rich backdrop: an iconic wildlife beat",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s010",
+   "data": {
+    "imageId": "5d3df9c6c876daaa38ee3433410e8e3a",
+    "videoId": "1cc828501d30300c94c05cbda0b27e3e",
+    "vfrom": 1.2,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.5,
+    "status": "review",
+    "deleted": false,
+    "where": "County Clare",
+    "pic": "Straight-down aerial: an Atlantic surge explodes into turquoise foam against black cliffs",
+    "credit": "Luciann Photography, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/an-aerial-footage-of-a-coastal-cliff-5036920/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Graphic top-down composition, deep teal against white foam and black rock, constant violent motion",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s011",
+   "data": {
+    "imageId": "4d57c84129cebe89a9c137fcf63834e7",
+    "videoId": "5fb665c2b2d3569f97acb756a0104914",
+    "vfrom": 1.3,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.6,
+    "status": "review",
+    "deleted": false,
+    "where": "Ice face",
+    "pic": "POV of an alpinist swinging ice axes into a steep snow face against the sun, then crampons kicking in, snow flying",
+    "credit": "Giuseppe Paoletti, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/epic-winter-climb-in-pristine-snow-39603799/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Visceral effort shot with sun flare and spindrift, the Red Bull style close-up the montage needs",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s012",
+   "data": {
+    "imageId": "6fba66a7feca1e5294e18c3877f40d60",
+    "videoId": "24a6b43f766273d59197399aa29f4fc4",
+    "vfrom": 0.4,
+    "source": "footage",
+    "grain": false,
+    "dur": 0.8,
+    "status": "review",
+    "deleted": false,
+    "where": "Upland meadow",
+    "pic": "Herd of horses gallops across a green upland meadow, rolling forested hills and big sky behind",
+    "credit": "Adrian Hoparda, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/horses-running-on-grassland-4215784/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Free horses in full gallop through the frame, open European upland, clean natural grade",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s013",
+   "data": {
+    "imageId": "43f95e44ab8ec390f2321a203db6f75f",
+    "videoId": "bc6fd052821d96f16251abe4c40e7d55",
+    "vfrom": 0.5,
+    "source": "footage",
+    "grain": false,
+    "dur": 1.1,
+    "status": "review",
+    "deleted": false,
+    "where": "Dolomites",
+    "pic": "Drone glides along a sheer Dolomite rock wall and reveals jagged peaks and a green valley behind",
+    "credit": "Zlatin Georgiev, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/aerial-footage-of-the-dolomite-mountains-in-italy-15708458/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Smooth 4K reveal along a vertical wall, documentary-grade Dolomites scale (summer, no snow)",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  },
+  {
+   "op": "update",
+   "path": "shots/s014",
+   "data": {
+    "imageId": "a99943621e07dba6fea239a5ce1f50ad",
+    "videoId": "b124f692861df4f90406d91b79bcb370",
+    "vfrom": 1.0,
+    "source": "footage",
+    "grain": false,
+    "dur": 1.6,
+    "status": "review",
+    "deleted": false,
+    "where": "Northern lights",
+    "pic": "Aurora borealis timelapse that bursts into a green and magenta corona filling the sky above a treeline",
+    "credit": "T Honkamies, Pexels License, Pexels",
+    "sourceUrl": "https://www.pexels.com/video/northern-lights-timelapse-28492331/",
+    "sourceHint": "Pro stock footage (Pexels, Pixabay, Mixkit), free licence",
+    "claudeNote": "Cinema-grade footage: Timelapse at the peak of the display: the corona explodes overhead, real night-sky drama",
+    "updatedAt": "2026-12-09T02:00:00Z",
+    "tags": []
+   }
+  }
+ ]
+}
