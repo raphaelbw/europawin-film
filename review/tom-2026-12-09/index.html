@@ -79,7 +79,7 @@ code { font-size: 14px; }
   <div class="wrap">
     <svg class="stars" viewBox="0 0 178 60" aria-hidden="true"><g fill="#000F2E"><path d="M30 22l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L30 46.2l-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5z"/><path d="M89 4l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L89 28.2l-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5z"/><path d="M148 22l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5-9.4-4.9-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5z"/></g></svg>
     <h1>Tom's review, 9 Dec.</h1>
-    <p class="lead">14 remarks from Tom Dimajo's video on the phone site, each with what changed and a before and after. Before is the code on europawin.vercel.app today, after is the test version. Validate or invalidate each one; your choice saves here at once, and the agent merges only what you validate.</p>
+    <p class="lead"><strong>12 Dec: your decisions are live on europawin.vercel.app; the 3 « Round 2 » items at the bottom show what your comments became.</strong> 14 remarks from Tom Dimajo's video on the phone site, each with what changed and a before and after. Before is the code on europawin.vercel.app today, after is the test version. Validate or invalidate each one; your choice saves here at once, and the agent merges only what you validate.</p>
     <div class="links">
       <a class="btn" href="https://europawin-git-tom-review-2026-12-09-hewawtf.vercel.app" target="_blank" rel="noopener">Open the test site</a>
       <a class="btn btn--line" href="https://33v0ojtpnievyl7a.public.blob.vercel-storage.com/recording-1796837964459.mp4" target="_blank" rel="noopener">Tom's video (3:53)</a>
@@ -159,6 +159,18 @@ const R = [
     done: "Nothing changed. Validate to keep it as is until Tom comes back to it; invalidate if you want it reworked now.",
     none: true,
     pairs: [["Find your people", "r14-groups", "phone"]] },
+  { id: "r06b", round: 2, title: "Round 2: your rows on one gradient across the section", t: 82,
+    tom: "Your comment on 6 and 10: your version is easier to read; the gradient should go over the whole section, not inside each card.",
+    done: "Back to your Product Hunt rows, 4 on the home, no rank number. One sky gradient runs behind the whole What if? section (and behind the whole list on /ideas); the rows are clear on it, with white lines between them. Live on europawin.vercel.app since 12 Dec.",
+    pairs: [["What if?, phone", "r05-ideas-phone-r2", "phone"], ["What if?, computer", "r05-ideas-desk-r2", "desk"], ["/ideas page, phone", "r06-ideas-page-r2", "phone"]] },
+  { id: "r08b", round: 2, title: "Round 2: the phone painting over Amsterdam", t: 112,
+    tom: "Your comment on 8: generate an Amsterdam background.",
+    done: "Same phone in a hand, no face; the city at the bottom is now Amsterdam: brick canal houses with stepped and bell gables, a bridge, bikes. Live since 12 Dec.",
+    pairs: [["Painting", "r08-painting-r2", "painting"]] },
+  { id: "r13b", round: 2, title: "Round 2: the wall full of painted people", t: 161,
+    tom: "Your comment on 13: plenty of virtual people, a count of 150, replaced by real members as they sign up. On 12: keep the gradient.",
+    done: "The wall keeps its gradient and has 160 squares: your 8 members at full strength with their names, and 144 painted faces (9 new sheets in the supporters' style, all ages) faded and nameless in the other squares. Each new member takes the place of a painted face. One change from your ask: the sentence still says 8 Europeans, not 150, and a small line says the faded portraits are paintings. Showing a crowd is fine; telling visitors 150 people joined when 8 did would be false, and it would hurt EuropaWin if anyone noticed. Invalidate with a comment if you want it otherwise.",
+    pairs: [["Wall, phone", "r12-wall-phone-r2", "phone"], ["Wall, computer", "r12-wall-desk-r2", "desk"]] },
 ];
 const state = {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -176,7 +188,7 @@ function render() {
       ? `<div class="pair pair--phone"><p class="pair__label">Hero on a phone, 10 s</p><div class="pair__grid">${side("video", "video/r02-hero-motion-before.mp4", "before", "before")}${side("video", "video/r02-hero-motion-after.mp4", "after", "after")}</div></div>`
       : r.pairs.map(([label, base, kind]) => `<div class="pair pair--${kind}"><p class="pair__label">${esc(label)}</p><div class="pair__grid">${side("img", `img/${base}-before.jpg`, label + " before", "before")}${side("img", `img/${base}-after.jpg`, label + " after", "after")}</div></div>`).join("");
     return `<article class="remark" id="${r.id}">
-      <div class="rhead"><span class="num">${i + 1}</span><div><h2>${esc(r.title)}</h2>
+      <div class="rhead"><span class="num">${r.round ? r.id.slice(1).replace(/^0/, "") : i + 1}</span><div><h2>${esc(r.title)}</h2>
       <div class="tags"><span class="tag">Tom at ${mmss(r.t)}</span>${r.none ? '<span class="tag tag--none">No change</span>' : ""}</div></div></div>
       <div class="cols"><div><h3>What Tom said</h3><p class="quote">${esc(r.tom)} <a href="${VIDEO}#t=${r.t}" target="_blank" rel="noopener">watch at ${mmss(r.t)}</a></p></div>
       <div><h3>What changed</h3><p>${esc(r.done)}</p></div></div>
