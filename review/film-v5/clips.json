@@ -1,0 +1,854 @@
+{
+ "clips": [
+  {
+   "sid": "s003",
+   "n": 30,
+   "start": 0.0,
+   "dur": 3.458,
+   "style": "full",
+   "img": "img/s003.jpg",
+   "what": "Drone drifts high above Lake Bled at sunset: the island church in the turquoise lake, warm light on the forest edges, the Karawanks range behind",
+   "label": "",
+   "vo": [
+    {
+     "sub": "This is our land.",
+     "text": "This is our land.",
+     "lang": "en",
+     "media": "3c19bb9de3b4f90ada9af0222771d424"
+    }
+   ],
+   "credit": "Marco Leitner, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/aerial-view-of-lake-bled-at-sunset-38956868/",
+   "generated": false
+  },
+  {
+   "sid": "s006",
+   "n": 60,
+   "start": 3.458,
+   "dur": 1.625,
+   "style": "full",
+   "img": "img/s006.jpg",
+   "what": "FPV drone plunges off a ridge and dives down a sunlit snow gully between pines, then levels out toward jagged snow peaks",
+   "label": "",
+   "vo": [
+    {
+     "sub": "From the fjords to the Alps, from the Atlantic to the Baltic.",
+     "text": "From the fjords to the Alps, from the Atlantic to the Baltic.",
+     "lang": "en",
+     "media": "7926edfba9ddeccc63c8f123183db683"
+    }
+   ],
+   "credit": "ed1toR, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/cinematic-drone-view-of-snowy-italian-alps-35837645/",
+   "generated": false
+  },
+  {
+   "sid": "s007",
+   "n": 70,
+   "start": 5.083,
+   "dur": 2.125,
+   "style": "full",
+   "img": "img/s007.jpg",
+   "what": "Drone looks straight down at the frozen, snow-covered lake, then tilts up to reveal the whole winter valley between steep forested mountains",
+   "label": "",
+   "vo": [],
+   "credit": "A.S. Kacar, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/montriond-27535251/",
+   "generated": false
+  },
+  {
+   "sid": "s008",
+   "n": 80,
+   "start": 7.208,
+   "dur": 2.125,
+   "style": "full",
+   "img": "img/s008.jpg",
+   "what": "Drone glides past a sunlit grassy hillside and reveals Vernazza: pastel houses, the church and the little harbour on the Ligurian Sea at sunset",
+   "label": "",
+   "vo": [],
+   "credit": "Sergey Guk, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/aerial-view-of-vernazza-at-sunset-36690433/",
+   "generated": false
+  },
+  {
+   "sid": "s012",
+   "n": 90,
+   "start": 9.333,
+   "dur": 1.625,
+   "style": "full",
+   "img": "img/s012.jpg",
+   "what": "Drone flies backwards just ahead of a skier carving fast down a wide sunlit bowl, snow spraying at each turn, the high Alpine range behind",
+   "label": "",
+   "vo": [],
+   "credit": "Adrien JACTA, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/ski-montagne-skier-piste-de-ski-4274798/",
+   "generated": false
+  },
+  {
+   "sid": "s010",
+   "n": 100,
+   "start": 10.958,
+   "dur": 1.583,
+   "style": "full",
+   "img": "img/s010.jpg",
+   "what": "Drone pulls back from Mont Saint-Michel lit gold at sunrise, the abbey spire against a clear sky, revealing the ramparts and the tidal flats of the bay",
+   "label": "",
+   "vo": [],
+   "credit": "Florian Delée, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/aerial-view-of-mont-saint-michel-at-sunrise-32613899/",
+   "generated": false
+  },
+  {
+   "sid": "s032",
+   "n": 105,
+   "start": 12.542,
+   "dur": 2.667,
+   "style": "framed",
+   "img": "img/s032.jpg",
+   "what": "Aerial view of Warsaw's Old Town in ruins",
+   "label": "Warsaw, 1945",
+   "vo": [
+    {
+     "sub": "For centuries, we fought over it.",
+     "text": "For centuries, we fought over it.",
+     "lang": "en",
+     "media": "82cb7a8f6a68a7bed04690c558ee61e8"
+    }
+   ],
+   "credit": "Anonymous employee of the Polish Press Agency (PAP), Public domain, Wikimedia Commons: Warsaw Old Town 1945.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Warsaw_Old_Town_1945.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s011",
+   "n": 110,
+   "start": 15.208,
+   "dur": 2.667,
+   "style": "full",
+   "img": "img/s011.jpg",
+   "what": "Ground-level gimbal shot drifting across Castle Square: Sigismund's Column, the Royal Castle and the coloured Old Town houses under a heavy sky, people crossing",
+   "label": "",
+   "vo": [
+    {
+     "sub": "Then we chose to build it together.",
+     "text": "Then we chose to build it together.",
+     "lang": "en",
+     "media": "81ba30aa9d709854165912baa12807f3"
+    }
+   ],
+   "credit": "Ludovic Delot, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/historic-warsaw-old-town-square-on-cloudy-day-41326901/",
+   "generated": false
+  },
+  {
+   "sid": "s017",
+   "n": 170,
+   "start": 17.875,
+   "dur": 2.167,
+   "style": "framed",
+   "img": "img/s017.jpg",
+   "what": "Archive photo of the first women elected, slow push-in.",
+   "label": "Helsinki, 1907",
+   "vo": [
+    {
+     "sub": "We gave women the vote.",
+     "text": "We gave women the vote.",
+     "lang": "en",
+     "media": "774cc665098270fe5a7febd47c991d0a"
+    }
+   ],
+   "credit": "Unknown author, Public domain, Wikimedia Commons: First Female Parliamentarians in the world in Finland in 1907.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:First_Female_Parliamentarians_in_the_world_in_Finland_in_1907.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s024",
+   "n": 240,
+   "start": 20.042,
+   "dur": 4.25,
+   "style": "framed",
+   "img": "img/s024.jpg",
+   "what": "An unbroken human chain along a country road.",
+   "label": "Baltic Way, 1989",
+   "vo": [
+    {
+     "sub": "Two million people held hands, from Tallinn to Vilnius.",
+     "text": "Two million people held hands, from Tallinn to Vilnius.",
+     "lang": "en",
+     "media": "30655b5324b381d5c32aaaaa973f3869"
+    }
+   ],
+   "credit": "Margus Kiis, CC BY 3.0, Wikimedia Commons: Baltic Way super 8 footage by Margus Kiis.webm",
+   "src": "https://commons.wikimedia.org/wiki/File:Baltic_Way_super_8_footage_by_Margus_Kiis.webm",
+   "generated": false
+  },
+  {
+   "sid": "s025",
+   "n": 250,
+   "start": 24.292,
+   "dur": 2.125,
+   "style": "framed",
+   "img": "img/s025.jpg",
+   "what": "People climbing onto the wall, embraces.",
+   "label": "Berlin, December 1989",
+   "vo": [
+    {
+     "sub": "We tore down a wall.",
+     "text": "We tore down a wall.",
+     "lang": "en",
+     "media": "aba478b6e5247bbe4a03024d78524be9"
+    }
+   ],
+   "credit": "SSGT F. Lee Corkran (US Department of Defense), Public domain, Wikimedia Commons: BrandenburgerTorDezember1989.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:BrandenburgerTorDezember1989.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s028",
+   "n": 280,
+   "start": 26.417,
+   "dur": 2.167,
+   "style": "framed",
+   "img": "img/s028.jpg",
+   "what": "Volunteers carrying sandbags, then a quiet morning on the same street. No leaders, no weapons in close-up.",
+   "label": "Kyiv, 2022",
+   "vo": [
+    {
+     "sub": "And Kyiv still stands.",
+     "text": "And Kyiv still stands.",
+     "lang": "en",
+     "media": "7851e812ac0eab94f92f2a9182950ec9"
+    }
+   ],
+   "credit": "Voice of America (US government), Public domain, Wikimedia Commons: Kyiv Tense as Russian Forces Advance.webm",
+   "src": "https://commons.wikimedia.org/wiki/File:Kyiv_Tense_as_Russian_Forces_Advance.webm",
+   "generated": false
+  },
+  {
+   "sid": "s031",
+   "n": 310,
+   "start": 28.583,
+   "dur": 3.208,
+   "style": "framed",
+   "img": "img/s031.jpg",
+   "what": "Archive portrait in the laboratory, slow push-in.",
+   "label": "Paris, 1900s",
+   "vo": [
+    {
+     "sub": "Marie Curie won two Nobel Prizes.",
+     "text": "Marie Curie won two Nobel Prizes.",
+     "lang": "en",
+     "media": "38e8fc53f8ad6fcf5586b80a811a90a8"
+    }
+   ],
+   "credit": "Unknown author, Public domain, Wikimedia Commons: Marie Curie in her laboratory.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Marie_Curie_in_her_laboratory.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s035",
+   "n": 350,
+   "start": 31.792,
+   "dur": 2.125,
+   "style": "framed",
+   "img": "img/s035.jpg",
+   "what": "Air France Concorde F-BVFC at the moment of lift-off: nose high, main gear just off the runway, mountains and sea behind",
+   "label": "Concorde, 1976 to 2003",
+   "vo": [
+    {
+     "sub": "We flew faster than sound.",
+     "text": "We flew faster than sound.",
+     "lang": "en",
+     "media": "ef8fa84ce1b513bbcfdc5e2a268f0cbf"
+    }
+   ],
+   "credit": "spaceaero2, CC BY-SA 3.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:Concorde_1_94-9-5_kix.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s035b",
+   "n": 355,
+   "start": 33.917,
+   "dur": 3.208,
+   "style": "full",
+   "img": "img/s035b.jpg",
+   "what": "Airbus A350 just after take-off, climbing straight over the camera; wings, Trent XWB engines and gear fill the frame against grey clouds",
+   "label": "",
+   "vo": [
+    {
+     "sub": "Today, we build more planes than anyone.",
+     "text": "Today, we build more planes than anyone.",
+     "lang": "en",
+     "media": "77c89b9af14afe26d9ec9b8a9f0e96c0"
+    }
+   ],
+   "credit": "Joolsmagools, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/commercial-airplane-taking-off-at-sunset-36275653/",
+   "generated": false
+  },
+  {
+   "sid": "s037",
+   "n": 370,
+   "start": 37.125,
+   "dur": 2.667,
+   "style": "framed",
+   "img": "img/s037.jpg",
+   "what": "An early screen at CERN, hands on the keyboard.",
+   "label": "CERN, Geneva, 1990",
+   "vo": [
+    {
+     "sub": "We invented the web, then gave it away.",
+     "text": "We invented the web, then gave it away.",
+     "lang": "en",
+     "media": "096e591bec58565314c16e48ba4c7775"
+    }
+   ],
+   "credit": "Coolcaesar (en.wikipedia), CC BY-SA 3.0, Wikimedia Commons: First Web Server.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s039",
+   "n": 390,
+   "start": 39.792,
+   "dur": 2.125,
+   "style": "full",
+   "img": "img/s039.jpg",
+   "what": "ICE rushing in from the distance and blasting past a trackside camera on a sunny day",
+   "label": "",
+   "vo": [
+    {
+     "sub": "We built trains at 300 km/h.",
+     "text": "We built trains at three hundred kilometres an hour.",
+     "lang": "en",
+     "media": "bba8076a0c3f04a8e688bf348489807e"
+    }
+   ],
+   "credit": "Wolfgang Weiser, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/high-speed-train-passing-through-scenic-railway-38548536/",
+   "generated": false
+  },
+  {
+   "sid": "s039b",
+   "n": 391,
+   "start": 41.917,
+   "dur": 1.083,
+   "style": "full",
+   "img": "img/s039b.jpg",
+   "what": "TGV Duplex blasting through Mâcon-Loché TGV station at line speed (about 300 km/h) a few metres from the camera: empty platform, the power car nose bursts in from the right and the blue double-deck coaches fill the whole frame in a blur, gone in under 3 s",
+   "label": "",
+   "vo": [],
+   "credit": "Sylvain Bouard, CC BY 3.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:TGV_%C3%A0_M%C3%A2con_Loch%C3%A9.webm",
+   "generated": false
+  },
+  {
+   "sid": "s034",
+   "n": 405,
+   "start": 43.0,
+   "dur": 1.583,
+   "style": "full",
+   "img": "img/s034.jpg",
+   "what": "Italy's Vega rocket lifting off at night",
+   "label": "",
+   "vo": [],
+   "credit": "Arianespace, CC BY 3.0, Wikimedia Commons: Arianespace Flight VV14 – Successful Vega Launch.webm",
+   "src": "https://commons.wikimedia.org/wiki/File:Arianespace_Flight_VV14_–_Successful_Vega_Launch.webm",
+   "generated": false
+  },
+  {
+   "sid": "s042",
+   "n": 420,
+   "start": 44.583,
+   "dur": 2.125,
+   "style": "framed",
+   "img": "img/s042.jpg",
+   "what": "The Lumière brothers' first films, flickering.",
+   "label": "La Ciotat, 1897",
+   "vo": [
+    {
+     "sub": "We invented cinema.",
+     "text": "We invented cinema.",
+     "lang": "en",
+     "media": "b48bbd1b1a14f833bedbe70fc355f0a9"
+    }
+   ],
+   "credit": "Auguste and Louis Lumière, Public domain, Wikimedia Commons: L'Arrivée d'un train en gare de La Ciotat (1897).webm",
+   "src": "https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat_(1897).webm",
+   "generated": false
+  },
+  {
+   "sid": "s042b",
+   "n": 421,
+   "start": 46.708,
+   "dur": 1.083,
+   "style": "full",
+   "img": "img/s042b.jpg",
+   "what": "Model in a black sequinned gown walking down a catwalk toward camera, between lit pampas grass, warm show light",
+   "label": "",
+   "vo": [
+    {
+     "sub": "And the world still wears, drinks and sings what we make.",
+     "text": "And the world still wears, drinks and sings what we make.",
+     "lang": "en",
+     "media": "afb46309866fc3ad1ba5f4716ec3f0ca"
+    }
+   ],
+   "credit": "cottonbro studio, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/a-woman-walking-down-the-runway-9512045/",
+   "generated": false
+  },
+  {
+   "sid": "s042d",
+   "n": 423,
+   "start": 47.792,
+   "dur": 0.542,
+   "style": "full",
+   "img": "img/s042d.jpg",
+   "what": "Espresso stream pouring from a chrome machine group head into a dark cup, café bokeh behind",
+   "label": "",
+   "vo": [],
+   "credit": "K, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/close-up-shot-of-an-espresso-machine-6769788/",
+   "generated": false
+  },
+  {
+   "sid": "s042f",
+   "n": 425,
+   "start": 48.333,
+   "dur": 0.542,
+   "style": "full",
+   "img": "img/s042f.jpg",
+   "what": "Rosé champagne poured into a flute, mousse rising, candles and glasses in bokeh",
+   "label": "",
+   "vo": [],
+   "credit": "Pavel Danilyuk, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/person-pouring-champagne-8765009/",
+   "generated": false
+  },
+  {
+   "sid": "s048",
+   "n": 480,
+   "start": 48.875,
+   "dur": 0.542,
+   "style": "framed",
+   "img": "img/s048.jpg",
+   "what": "Édith Piaf on stage, smiling up into the light beside the microphone, 13 December 1962",
+   "label": "",
+   "vo": [],
+   "credit": "Eric Koch for Anefo, CC0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:Edith_Piaf_zingt_in_ons_land,_Bestanddeelnr_914-6438.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s048b",
+   "n": 481,
+   "start": 49.417,
+   "dur": 0.5,
+   "style": "framed",
+   "img": "img/s048b.jpg",
+   "what": "The Beatles mop-top press portrait by Dezo Hoffmann, 1963 (cover photo of I Want to Hold Your Hand)",
+   "label": "",
+   "vo": [],
+   "credit": "Dezo Hoffmann, distributed by Capitol Records, Public domain, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s048c",
+   "n": 482,
+   "start": 49.917,
+   "dur": 0.542,
+   "style": "framed",
+   "img": "img/s048c.jpg",
+   "what": "ABBA (Benny, Frida, Agnetha, Björn) in their Waterloo-year stage outfits, all four faces large, April 1974",
+   "label": "",
+   "vo": [],
+   "credit": "AVRO (Beeld & Geluid), CC BY 3.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:ABBA1974TopPop.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s048d",
+   "n": 483,
+   "start": 50.458,
+   "dur": 0.542,
+   "style": "framed",
+   "img": "img/s048d.jpg",
+   "what": "Freddie Mercury singing into the mic, fist clenched, Queen live, 16 November 1977",
+   "label": "",
+   "vo": [],
+   "credit": "Carl Lender, CC BY 2.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:Queen_-_Freddie_Mercury.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s048e",
+   "n": 484,
+   "start": 51.0,
+   "dur": 0.542,
+   "style": "framed",
+   "img": "img/s048e.jpg",
+   "what": "Daft Punk in their chrome and gold helmets, Random Access Memories press photo, 2013",
+   "label": "",
+   "vo": [],
+   "credit": "Sony Music Entertainment, CC BY 4.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:Daft_Punk_in_2013_2.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s049",
+   "n": 490,
+   "start": 51.542,
+   "dur": 1.583,
+   "style": "full",
+   "img": "img/s049.jpg",
+   "what": "A sea of hands under the Tomorrowland main stage at night",
+   "label": "",
+   "vo": [],
+   "credit": "Ludovic Delot, CC BY 4.0, Wikimedia Commons: Tomorrowland 2026 Mainstage Night Show Boom Belgium.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Tomorrowland_2026_Mainstage_Night_Show_Boom_Belgium.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s056",
+   "n": 560,
+   "start": 53.125,
+   "dur": 4.292,
+   "style": "full",
+   "img": "img/s056.jpg",
+   "what": "An extreme ultraviolet lithography machine in an amber-lit cleanroom, two engineers in bunny suits, slow dolly",
+   "label": "",
+   "vo": [
+    {
+     "sub": "We still do.",
+     "text": "We still do.",
+     "lang": "en",
+     "media": "af37f2743a663ee083ef06c10fa318ad"
+    },
+    {
+     "sub": "Every advanced chip on Earth starts in Veldhoven.",
+     "text": "Every advanced chip on Earth starts in Veldhoven.",
+     "lang": "en",
+     "media": "88dee68a4c3cf630c453ee052f5bde89"
+    }
+   ],
+   "credit": "Generated with Higgsfield (GPT Image 2.6, Seedance 2.5). Replace with licensed ASML footage before release",
+   "src": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_3.jpg",
+   "generated": true
+  },
+  {
+   "sid": "s057",
+   "n": 570,
+   "start": 57.417,
+   "dur": 2.667,
+   "style": "full",
+   "img": "img/s057.jpg",
+   "what": "A lab bench, vials on a line.",
+   "label": "",
+   "vo": [
+    {
+     "sub": "A vaccine, designed in weeks.",
+     "text": "A vaccine, designed in weeks.",
+     "lang": "en",
+     "media": "b896b0f75aea5cf79f72b558df7ffaf1"
+    }
+   ],
+   "credit": "Lisa Ferdinando, U.S. Department of Defense, Public domain, Wikimedia Commons: Pfizer-BioNTech COVID-19 vaccine (2020) D.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_D.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s059",
+   "n": 590,
+   "start": 60.083,
+   "dur": 2.667,
+   "style": "full",
+   "img": "img/s059.jpg",
+   "what": "A Starship delivery robot with its flag, waiting at a Tallinn kerb",
+   "label": "",
+   "vo": [
+    {
+     "sub": "Government, fully online.",
+     "text": "Government, fully online.",
+     "lang": "en",
+     "media": "534b477b6e2fd62183f50fb8bf3fe5ea"
+    }
+   ],
+   "credit": "Mardus, CC BY-SA 4.0, Wikimedia Commons: Grocery delivery rover by starship.xyz.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Grocery_delivery_rover_by_starship.xyz.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s060",
+   "n": 600,
+   "start": 62.75,
+   "dur": 2.667,
+   "style": "full",
+   "img": "img/s060.jpg",
+   "what": "A boring machine breaking through rock.",
+   "label": "",
+   "vo": [
+    {
+     "sub": "The longest rail tunnel on Earth.",
+     "text": "The longest rail tunnel on Earth.",
+     "lang": "en",
+     "media": "b7cd018a2bf1de37611774bccf822a71"
+    }
+   ],
+   "credit": "BBT SE, CC BY-SA 4.0, Wikimedia Commons: Brenner Base Tunnel Erkundungsstollen Ahrental-Pfons.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Brenner_Base_Tunnel_Erkundungsstollen_Ahrental-Pfons.jpg",
+   "generated": false
+  },
+  {
+   "sid": "s061",
+   "n": 610,
+   "start": 65.417,
+   "dur": 3.75,
+   "style": "full",
+   "img": "img/s061.jpg",
+   "what": "A boot striking a football, a yellow trail behind it.",
+   "label": "",
+   "vo": [
+    {
+     "sub": "What if one European team won the World Cup?",
+     "text": "¿Y si un solo equipo europeo ganara el Mundial?",
+     "lang": "es",
+     "media": "4124c56b5d5b9e928cf08619bf792e1f"
+    }
+   ],
+   "credit": "Painting: Tom Dimajo, Bureau for Design (EuropaWin illustrations). Idea: Raphaël's manifesto “Winner Back Home”, idea 1.",
+   "src": "",
+   "generated": false
+  },
+  {
+   "sid": "s062",
+   "n": 620,
+   "start": 69.167,
+   "dur": 6.917,
+   "style": "full",
+   "img": "img/s062.jpg",
+   "what": "A lone sprinter crossing the line, arms open, a small town's church spire beyond the stands.",
+   "label": "",
+   "vo": [
+    {
+     "sub": "What if a sprinter from a small town in the Tatras made 450 million of us proud?",
+     "text": "Čo keby šprintér z malého mesta pod Tatrami urobil hrdými štyristopäťdesiat miliónov z nás?",
+     "lang": "sk",
+     "media": "e94d0a81f82825df5b661d741fddbb6b"
+    }
+   ],
+   "credit": "Painted with Higgsfield in the EuropaWin style, Tom's paintings as style references. Idea: Raphaël's manifesto “Winner Back Home”, idea 2.",
+   "src": "",
+   "generated": true
+  },
+  {
+   "sid": "s063",
+   "n": 630,
+   "start": 76.083,
+   "dur": 8.542,
+   "style": "full",
+   "img": "img/s063.jpg",
+   "what": "A rocket lifting off a European coast at dawn, three young people watching from the cliff.",
+   "label": "",
+   "vo": [
+    {
+     "sub": "What if we built our own SpaceX, Stripe and Anthropic, here?",
+     "text": "Was wäre, wenn wir unser eigenes SpaceX, Stripe und Anthropic bauen würden, hier bei uns?",
+     "lang": "de",
+     "media": "d8891c5c732b885026960d74abe1914a"
+    }
+   ],
+   "credit": "Painted with Higgsfield in the EuropaWin style, Tom's paintings as style references. Idea: Raphaël's manifesto “Winner Back Home”, idea 7.",
+   "src": "",
+   "generated": true
+  },
+  {
+   "sid": "s064",
+   "n": 640,
+   "start": 84.625,
+   "dur": 2.708,
+   "style": "full",
+   "img": "img/s064.jpg",
+   "what": "Drone rises over the red rooftops of Dubrovnik Old Town in warm evening light, the Adriatic and Mount Srd behind",
+   "label": "",
+   "vo": [
+    {
+     "sub": "We've done the impossible together before.",
+     "text": "We've done the impossible together before.",
+     "lang": "en",
+     "media": "51b8b8416bf084b298176f378960297e"
+    }
+   ],
+   "credit": "Luciann Photography, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/pedestal-shot-of-a-city-in-croatia-4456301/",
+   "generated": false
+  },
+  {
+   "sid": "s065",
+   "n": 650,
+   "start": 87.333,
+   "dur": 2.667,
+   "style": "full",
+   "img": "img/s065.jpg",
+   "what": "Slow arc above Torno on Lake Como at sunrise: terracotta roofs lit gold, the church tower on the point, the deep blue lake and wooded shores behind",
+   "label": "",
+   "vo": [
+    {
+     "sub": "Imagine what we build as one country.",
+     "text": "Imagine what we build as one country.",
+     "lang": "en",
+     "media": "53e46c95f72c08c5968cec9bcef0a7d1"
+    }
+   ],
+   "credit": "Tembela Bohle, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/lake-como-italy-torno-sunrise-18607788/",
+   "generated": false
+  },
+  {
+   "sid": "s066",
+   "n": 660,
+   "start": 90.0,
+   "dur": 3.208,
+   "style": "full",
+   "img": "img/s066.jpg",
+   "what": "FPV drone races a few centimetres above a wide braided river straight into the setting sun, sky full of lit clouds",
+   "label": "",
+   "vo": [
+    {
+     "sub": "It's time for Europe to win.",
+     "text": "It's time for Europe to win.",
+     "lang": "en",
+     "media": "00264c9278c150623ccef81525eaa022"
+    }
+   ],
+   "credit": "ste n (sten), Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/a-river-with-a-sunset-in-the-background-5769257/",
+   "generated": false
+  },
+  {
+   "sid": "s070",
+   "n": 700,
+   "start": 93.208,
+   "dur": 4.792,
+   "style": "end",
+   "img": "img/s070.jpg",
+   "what": "The Navy opens onto the sky gradient, the three stars fly into their arc, the Navy logo settles.",
+   "label": "",
+   "vo": [],
+   "credit": "",
+   "src": "",
+   "generated": false
+  }
+ ],
+ "alts": [
+  {
+   "sid": "s013",
+   "img": "img/s013.jpg",
+   "what": "Drone tracks along a knife-edge grass ridge lit orange at sunrise, the sun bursting over the crest",
+   "label": "Dolomites",
+   "credit": "Ben Blight, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/helvelyn-19294741/"
+  },
+  {
+   "sid": "s021",
+   "img": "img/s021.jpg",
+   "what": "Strikers at the shipyard gate, flowers on the fence.",
+   "label": "Gdańsk, 1980",
+   "credit": "Zygmunt Błażek, CC BY-SA 3.0 pl, Wikimedia Commons: Strajk sierpniowy w Stoczni Gdańskiej im. Lenina 08.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Strajk_sierpniowy_w_Stoczni_Gda%C5%84skiej_im._Lenina_08.jpg"
+  },
+  {
+   "sid": "s026",
+   "img": "img/s026.jpg",
+   "what": "A packed square, thousands of raised keys.",
+   "label": "Prague, November 1989",
+   "credit": "ŠJů (cs:ŠJů), CC BY-SA 3.0, Wikimedia Commons: Praha 1989, Václavské náměstí, dav.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:Praha_1989,_V%C3%A1clavsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_dav.jpg"
+  },
+  {
+   "sid": "s040",
+   "img": "img/s040.jpg",
+   "what": "Aerial of the bridge running into the sea.",
+   "label": "Copenhagen to Malmö, 2000",
+   "credit": "Swedrone, CC BY 3.0, Wikimedia Commons: Öresund Bridge Sweden Denmark.webm",
+   "src": "https://commons.wikimedia.org/wiki/File:Öresund_Bridge_Sweden_Denmark.webm"
+  },
+  {
+   "sid": "s041",
+   "img": "img/s041.jpg",
+   "what": "The comet's surface from Rosetta, then the control room.",
+   "label": "Darmstadt, 2014",
+   "credit": "European Space Agency, CC BY-SA 3.0 IGO, Wikimedia Commons: Rosetta news ESA339793.webm",
+   "src": "https://commons.wikimedia.org/wiki/File:Rosetta_news_ESA339793.webm"
+  },
+  {
+   "sid": "s042c",
+   "img": "img/s042c.jpg",
+   "what": "Pizza slid on a peel into a brick dome wood-fired oven with a line of flames, then the baking pizza in the foreground",
+   "label": "Pizza",
+   "credit": "Ali  Jafar, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/authentic-pizza-baking-in-wood-fired-oven-39235627/"
+  },
+  {
+   "sid": "s042e",
+   "img": "img/s042e.jpg",
+   "what": "Golden flaky croissant lifted with tongs onto a pile of croissants, macro, shallow focus",
+   "label": "Croissant",
+   "credit": "Ron Lach, Pexels License, Pexels",
+   "src": "https://www.pexels.com/video/close-up-video-of-a-croissant-8430966/"
+  },
+  {
+   "sid": "s048f",
+   "img": "img/s048f.jpg",
+   "what": "Rosalía singing in her Motomami-tour leather jacket, 28 August 2022",
+   "label": "Rosalía",
+   "credit": "Andrés Ibarra, CC BY-SA 4.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:Rosal%C3%ADa_Chile2022_06.png"
+  },
+  {
+   "sid": "s048g",
+   "img": "img/s048g.jpg",
+   "what": "Damiano David of Måneskin singing, hoop earring, red top, blue sky behind, 3 June 2022",
+   "label": "Måneskin",
+   "credit": "Sven Mandel, CC BY-SA 4.0, Wikimedia Commons",
+   "src": "https://commons.wikimedia.org/wiki/File:M%C3%A5neskin_-_2022154175435_2022-06-03_Rock_am_Ring_-_Sven_-_1D_X_MK_II_-_1597_-_B70I6151.jpg"
+  },
+  {
+   "sid": "s058",
+   "img": "img/s058.jpg",
+   "what": "The MareNostrum supercomputer in its glass room inside the Torre Girona chapel (2017 photo)",
+   "label": "Barcelona, today",
+   "credit": "Martidaniel, CC BY-SA 4.0, Wikimedia Commons: 2017 BSC Superordenador MareNostrum-4 Barcelona-Supercomputing-Center.jpg",
+   "src": "https://commons.wikimedia.org/wiki/File:2017_BSC_Superordenador_MareNostrum-4_Barcelona-Supercomputing-Center.jpg"
+  }
+ ],
+ "acts": [
+  [
+   "Our land",
+   0,
+   110
+  ],
+  [
+   "What we did",
+   111,
+   499
+  ],
+  [
+   "We still do",
+   500,
+   600
+  ],
+  [
+   "What if",
+   601,
+   639
+  ],
+  [
+   "The ask",
+   640,
+   999
+  ]
+ ]
+}

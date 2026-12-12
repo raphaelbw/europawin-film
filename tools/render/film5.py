@@ -5,8 +5,9 @@ python3 -I film5.py <state.json> <media dir> <out.mp4> [--only sid,sid]
 Benchmarks: the Andrenam mission film and CX2 "The Mission" (both by Slide Studio), YC launch films, a16z "It's Time to Build".
 - 2.39:1 scope frame, 24 fps, one cinematic grade, straight cuts on the beat, no zoom on footage or archive.
 - Opens straight on landscape footage. No title cards: a voice-over carries the story, with small subtitles.
-- The past sits in a smaller screen with rounded corners and a soft shadow on the brand sky gradient,
-  a small place and year label above it. Modern footage and paintings run full frame.
+- The past plays on a smaller vintage screen on black (Raphaël, 2026-12-12: "a screen with corner, the shade in the
+  screen, the rest black, vintage like the other videos"): rounded corners, the shade inside the screen, faded blacks,
+  warm tone, grain, a light flicker and gate weave; a small place and year label above it. Modern footage and paintings run full frame.
 - Ends on the brand gradient with the logo.
 
 Shot fields used (docs shots/<id>): n, kind, style (full | framed | end), imageId, videoId, vfrom, speed, dur,
@@ -23,13 +24,16 @@ FF = os.environ.get("FFMPEG") or os.path.join(os.path.dirname(HERE), "ff/node_mo
 W, H, FPS = 1920, 804, 24
 NAVY = (0, 15, 46); WHITE = (255, 255, 255)
 F = lambda name, size: ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
-CODE_VERSION = "v5a"
+CODE_VERSION = "v5b"
 # one cinematic grade for modern footage: a touch of contrast, cooler shadows, warmer highlights, light vignette
 GRADE = "eq=contrast=1.06:saturation=0.92,colorbalance=rs=-0.025:bs=0.035:rh=0.03:gh=0.01:bh=-0.025,vignette=PI/7"
 GRADE_ARCHIVE = "eq=contrast=1.04"
 SKY_STOPS = [(-0.6872, (0, 94, 230)), (0.1754, (209, 226, 245)), (0.5361, (250, 248, 242)), (0.7818, (250, 241, 210)), (1.6714, (253, 199, 30))]
-INSET_W, INSET_H = 0.60, 0.72   # largest share of the frame the archive screen may take
-RADIUS = 16
+INSET_W, INSET_H = 0.60, 0.78   # largest share of the frame the archive screen may take
+RADIUS = 22
+# vintage screen: faded blacks, a warm cast, the shade inside the screen, a light flicker
+VINTAGE = ("curves=all='0/0.06 0.5/0.52 1/0.94',colorchannelmixer=rr=0.94:rg=0.06:gr=0.03:gg=0.92:gb=0.05:bg=0.04:bb=0.86,"
+           "eq=eval=frame:contrast=1.06:saturation=0.78:brightness='0.012*sin(t*31)+0.01*(random(1)-0.5)',vignette=PI/8")
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -43,6 +47,11 @@ def probe(path):
     wh = (int(m.group(1)), int(m.group(2))) if m else None
     dur = int(d.group(1)) * 3600 + int(d.group(2)) * 60 + float(d.group(3)) if d else 0
     return wh, dur
+
+def count_frames(path):
+    import re
+    out = subprocess.run([FF, "-i", path, "-map", "0:v", "-c", "copy", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.findall(r"frame=\s*(\d+)", out); return int(m[-1]) if m else 0
 
 def media_path(media, i):
     for x in (".mp4", ".webp", ".jpg", ".png", ".m4a", ".wav"):
@@ -76,13 +85,14 @@ def beat_grid(src):
     return [float(b) for b in np.arange(off0, len(x) / sr, period)], float(period)
 
 def plan(shots, beats):
-    """Cut times: each cut snaps to the nearest beat (within half a beat), never shorter than the voice it carries."""
+    """Cut times: each cut snaps to the nearest beat (within 0.3 s). A voice line may run on over the next cuts."""
     out, t = [], 0.0
     for n, sid, s in shots:
-        dur = float(s.get("dur") or 2.0)
-        need = max([float(v.get("at", 0)) + float(v.get("len", 0)) + 0.15 for v in (s.get("vo5") or [])] + [0.4])
-        want = t + max(dur, need)
-        cands = [b for b in beats if b >= t + max(0.4, need) and abs(b - want) <= 0.3]
+        dur = float(s.get("dur") or 2.0); want = t + dur
+        if s.get("vo5"):  # a shot that carries a voice line never ends before the line's planned room: round up to the next beat
+            cands = [b for b in beats if want - 0.02 <= b <= want + 0.56]
+        else:
+            cands = [b for b in beats if b >= t + min(0.4, dur * 0.7) and abs(b - want) <= 0.3]
         end = min(cands, key=lambda b: abs(b - want)) if cands else want
         f0, f1 = int(round(t * FPS)), int(round(end * FPS))
         out.append((f0, max(1, f1 - f0))); t = f1 / FPS
@@ -98,7 +108,7 @@ def seg_full(s, media, out, nf):
         speed = float(s.get("speed") or 1.0)
         pre = "setpts=PTS-STARTPTS" + (f",setpts=PTS/{speed}" if speed != 1.0 else "")
         cmd = [FF, "-y", "-loglevel", "error", "-ss", str(float(s.get("vfrom") or 0)), "-i", vid, "-frames:v", str(nf), "-an",
-               "-vf", f"{pre},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,{crop},{GRADE}{grain}"]
+               "-vf", f"{pre},tpad=stop_mode=clone:stop_duration=30,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,{crop},{GRADE}{grain}"]
     else:
         if s.get("push"):  # slow push-in, paintings only
             z = f"1+0.045*on/{nf}"
@@ -113,21 +123,16 @@ def framed_layout(aspect):
     bw, bh = W * INSET_W, H * INSET_H
     w, h = (bw, bw / aspect) if bw / aspect <= bh else (bh * aspect, bh)
     w, h = int(round(w / 2) * 2), int(round(h / 2) * 2)
-    x, y = (W - w) // 2, (H - h) // 2 - 22
+    x, y = (W - w) // 2, (H - h) // 2 - 16
     return w, h, x, y
 
 def framed_bg(label, w, h, x, y):
-    """Sky gradient, the soft shadow of the screen, and the small place label above it."""
-    img = sky()
-    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
-    d.rounded_rectangle([x, y + 22, x + w, y + h + 22], radius=RADIUS, fill=NAVY + (110,))
-    sh = sh.filter(ImageFilter.GaussianBlur(34)); img.alpha_composite(sh)
-    sh2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh2).rounded_rectangle([x, y + 4, x + w, y + h + 4], radius=RADIUS, fill=NAVY + (70,))
-    img.alpha_composite(sh2.filter(ImageFilter.GaussianBlur(6)))
+    """Black, with the small place label above the screen."""
+    img = Image.new("RGBA", (W, H), (4, 4, 6, 255))
     if label:
         f = F("Ronzino-Medium.otf", 24); dd = ImageDraw.Draw(img); xx = x + 2
         for ch in label:  # lightly tracked
-            dd.text((xx, y - 16), ch, font=f, fill=NAVY + (215,), anchor="ls"); xx += f.getlength(ch) + 0.6
+            dd.text((xx, y - 14), ch, font=f, fill=(255, 255, 255, 150), anchor="ls"); xx += f.getlength(ch) + 0.6
     return img
 
 def seg_framed(s, media, out, nf, tmp):
@@ -138,14 +143,15 @@ def seg_framed(s, media, out, nf, tmp):
     bgp = os.path.join(tmp, f"bg_{os.getpid()}_{w}x{h}.png"); framed_bg(s["label"] if "label" in s else (s.get("where") or ""), w, h, x, y).convert("RGB").save(bgp)
     mk = Image.new("L", (w, h), 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, w - 1, h - 1], radius=RADIUS, fill=255)
     mkp = os.path.join(tmp, f"mk_{os.getpid()}_{w}x{h}.png"); mk.save(mkp)
-    grain = ",noise=alls=12:allf=t" if s.get("grain") else ""
+    grain = ",noise=alls=16:allf=t" if s.get("grain") else ",noise=alls=9:allf=t"
     if vid:
         inp = ["-ss", str(float(s.get("vfrom") or 0)), "-i", vid]
-        pre = "setpts=PTS-STARTPTS" + (f",setpts=PTS/{float(s['speed'])}" if s.get("speed") else "") + f",fps={FPS},"
+        pre = "setpts=PTS-STARTPTS" + (f",setpts=PTS/{float(s['speed'])}" if s.get("speed") else "") + f",tpad=stop_mode=clone:stop_duration=30,fps={FPS},"
     else:
         inp = ["-loop", "1", "-framerate", str(FPS), "-i", img]; pre = ""
-    fc = (f"[1:v]{pre}scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},{GRADE_ARCHIVE}{grain},format=rgba[m];"
-          f"[2:v]format=gray,scale={w}:{h}[k];[m][k]alphamerge[mm];[0:v][mm]overlay={x}:{y}:format=auto,format=yuv420p[v]")
+    fc = (f"[1:v]{pre}scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},{GRADE_ARCHIVE},{VINTAGE}{grain},format=rgba[m];"
+          f"[2:v]format=gray,scale={w}:{h}[k];[m][k]alphamerge[mm];"
+          f"[0:v][mm]overlay=x='{x}+trunc(random(0)*2.2)':y='{y}+trunc(random(0)*2.2)':format=auto,format=yuv420p[v]")  # gate weave
     run([FF, "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", bgp] + inp + ["-loop", "1", "-i", mkp,
          "-filter_complex", fc, "-map", "[v]", "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
          "-pix_fmt", "yuv420p", "-r", str(FPS), out])
@@ -202,13 +208,18 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Light,Ronzino,31,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C140600,0,0,0,0,100,100,0.6,0,1,0,1.4,2,80,80,44,1
+Style: Light,Ronzino,31,&H00FFFFFF,&H00FFFFFF,&HA8140600,&HFF000000,0,0,0,0,100,100,0.6,0,1,5,0,2,80,80,44,1
 Style: Navy,Ronzino,31,&H002E0F00,&H002E0F00,&H00000000,&H00000000,0,0,0,0,100,100,0.6,0,1,0,0,2,80,80,44,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    lines = [f"Dialogue: 0,{ass_time(a)},{ass_time(b)},{st},,0,0,0,,{{\\fad(120,120)}}{tx}" for a, b, st, tx in events]
+    events = sorted(events)
+    lines = []
+    for k, (a, b, st, tx) in enumerate(events):
+        if k + 1 < len(events): b = min(b, events[k + 1][0] - 0.03)
+        fx = "{\\fad(120,120)\\blur6}" if st == "Light" else "{\\fad(120,120)}"
+        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},{st},,0,0,0,,{fx}{tx}")
     open(path, "w").write(head + "\n".join(lines) + "\n")
 
 def main():
@@ -239,6 +250,12 @@ def main():
             if style == "end": seg_end(seg, nf, tmp)
             elif style == "framed": seg_framed(s, media, seg, nf, tmp)
             else: seg_full(s, media, seg, nf)
+        nseg = count_frames(seg)
+        if nseg != nf:
+            fixed = seg[:-4] + "_fix.mp4"
+            run([FF, "-y", "-loglevel", "error", "-i", seg, "-vf", f"tpad=stop_mode=clone:stop_duration=30,trim=end_frame={nf},setpts=PTS-STARTPTS",
+                 "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), fixed])
+            os.replace(fixed, seg); print(f"  {sid}: {nseg} frames fixed to {nf}", flush=True)
         parts.append(seg)
         for v in s.get("vo5") or []:
             a = t0 + float(v.get("at", 0)); vos.append((a, v["path"]))
@@ -249,8 +266,12 @@ def main():
                 events.append([c0, c1 + (0.25 if c is subs[-1] else 0.0), c]); c0 = c1
         print(f"{sid:6s} {style:6s} {nf / FPS:5.2f}s at {t0:6.2f}", flush=True)
     total = sum(p[1] for p in P) / FPS
+    vos.sort()
+    for (a1, p1), (a2, p2) in zip(vos, vos[1:]):
+        L1 = probe(p1)[1]
+        if a1 + L1 > a2 - 0.1: print(f"WARNING voice overlap at {a2:.2f}s: previous line ends {a1 + L1:.2f}s", flush=True)
     # subtitle style follows the shot under it: Navy on the sky (framed), light on footage; split at style changes
-    bounds = [(t["start"], t["start"] + t["dur"], "Navy" if t["style"] in ("framed", "end") else "Light") for t in timing]
+    bounds = [(t["start"], t["start"] + t["dur"], "Navy" if t["style"] == "end" else "Light") for t in timing]
     evs = []
     for a, b, tx in events:
         pieces = [(max(a, s0), min(b, s1), stl) for s0, s1, stl in bounds if min(b, s1) - max(a, s0) > 0.04]
