@@ -42,7 +42,7 @@ READOUT = {
 }
 FLASH_ACTS = False   # white flashes read as cheap (Raphaël, 2026-12-09): hard cuts on the beat and whip pans instead
 MUSIC_START = 15.0   # seconds into the score where the film starts: skips its near-silent intro, lands its hits on the ask
-CODE_VERSION = "v4"  # bump to invalidate the segment cache
+CODE_VERSION = "v4b"  # bump to invalidate the segment cache
 WHIP_FRAMES = 5      # frames blurred on each side of a whip cut
 RAMP = 2.4           # speed at the edge of a whip cut (speed ramp into and out of it)
 # Caladh-style target lock (YC F26 launch film, shared on the Pelagon Slack): corner brackets close in on the
@@ -100,7 +100,9 @@ def ticker_value(value, kind, p):
 def bezier(p1x, p1y, p2x, p2y):
     """CSS cubic-bezier easing."""
     def f(x):
-        x = min(1.0, max(0.0, x)); lo, hi = 0.0, 1.0
+        if x <= 0: return 0.0
+        if x >= 1: return 1.0
+        lo, hi = 0.0, 1.0
         for _ in range(28):
             u = (lo + hi) / 2
             if 3 * (1 - u) ** 2 * u * p1x + 3 * (1 - u) * u * u * p2x + u ** 3 < x: lo = u
@@ -315,7 +317,7 @@ def poster_card(L, ground, t, dur, static=False, intro=False):
         bw = w_prev + (w_cur - w_prev) * er
     for j, (row, yb) in enumerate(zip(L["rows"], L["baselines"])):
         e = 1.0 if static else EASE_TITLE((t - 0.06 - 0.1 * j - (0.5 if intro else 0)) / 0.75)
-        if e <= 0: continue
+        if e <= 0.002: continue
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); x = TEXT_X
         for k, w in enumerate(row):
             if k: x += sp
@@ -331,7 +333,7 @@ def poster_card(L, ground, t, dur, static=False, intro=False):
             else:
                 x = draw_tracked(d, x, yb, w, f, G["text"] + (255,), tr)
         if e < 1:
-            dy = int((1 - e) * S * 1.1); moved = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            dy = int((1 - e) * S * 1.3); moved = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             moved.paste(lay.crop((0, 0, W, H - dy)), (0, dy)); lay = clip(moved, [0, yb - cap - 0.2 * S, W, yb + 0.3 * S])
         img.alpha_composite(lay)
     return img
