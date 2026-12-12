@@ -6,17 +6,18 @@ Grammar (Raphaël, 2026-12-09, after the Andrenam mission film): almost no text 
 - Landscapes, culture flashes, artists, launches: no text at all.
 - Key shots: a small animated data readout lower left (label, hairline drawing on,
   value that counts up or wipes in), the way a sonar HUD reads, never a caption.
-- Big words only on navy statement cards (It's time for ... to win, We still do, the ask).
+- Big words only on statement cards in the brand colours (Raphaël, 2026-12-12: flat Blue, flat Yellow or the sky
+  gradient, never text on dark navy): giant tight Inter ExtraBold, the rolling word in a colour block, three stars.
 - Ends on the brand gradient with the logo.
 """
 import hashlib, json, math, os, shutil, subprocess, sys, tempfile
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FF = os.environ.get("FFMPEG") or "/tmp/claude-1000/-home-agent-orca-workspaces-hexa-desktop-Europawin-2/e08f7c34-73aa-428e-9824-babc3fe30ecb/scratchpad/ff/node_modules/ffmpeg-static/ffmpeg"
 W, H, FPS = 1920, 1080, 30
-NAVY = (0, 15, 46); YELLOW = (253, 199, 30); WHITE = (255, 255, 255); PAPER = (250, 248, 242)
+NAVY = (0, 15, 46); YELLOW = (253, 199, 30); WHITE = (255, 255, 255); PAPER = (250, 248, 242); BLUE = (0, 94, 230)
 F = lambda name, size: ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
 
 # ---- what each shot shows on screen (only these shots carry text) ----
@@ -41,7 +42,7 @@ READOUT = {
 }
 FLASH_ACTS = False   # white flashes read as cheap (Raphaël, 2026-12-09): hard cuts on the beat and whip pans instead
 MUSIC_START = 15.0   # seconds into the score where the film starts: skips its near-silent intro, lands its hits on the ask
-CODE_VERSION = "v3b"  # bump to invalidate the segment cache
+CODE_VERSION = "v4"  # bump to invalidate the segment cache
 WHIP_FRAMES = 5      # frames blurred on each side of a whip cut
 RAMP = 2.4           # speed at the edge of a whip cut (speed ramp into and out of it)
 # Caladh-style target lock (YC F26 launch film, shared on the Pelagon Slack): corner brackets close in on the
@@ -96,54 +97,100 @@ def ticker_value(value, kind, p):
     s = f"{cur:,}" if "," in digits else str(cur)
     return value[:m.start()] + s + value[m.end():]
 
-def draw_readout(img, label, value, kind, t, dur):
-    """Data readout lower left: label, hairline, big value. t in seconds into the shot."""
-    d = ImageDraw.Draw(img)
-    fl = F("Ronzino-Medium.otf", 30); fv = F("Inter-600.ttf", 104)
-    x0, ybase = 120, H - 132
-    out = 1.0 - ease_io((t - (dur - 0.18)) / 0.18) if dur > 0.8 else 1.0
-    # label types on
-    pl = min(1.0, max(0.0, (t - 0.04) / 0.28)); n = int(round(len(label) * pl))
-    if n:
-        a = int(235 * out); d.text((x0, ybase - 150), label[:n], font=fl, fill=(255, 255, 255, a))
-    # hairline draws left to right
-    ph = ease((t - 0.08) / 0.35)
-    if ph > 0:
-        lw = int(520 * ph); a = int(150 * out)
-        d.rectangle([x0, ybase - 108, x0 + lw, ybase - 107], fill=(255, 255, 255, a))
-    # value
-    pv = (t - 0.14) / 0.55
-    if pv > 0:
-        s = ticker_value(value, kind, pv)
-        layer = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
-        ld.text((x0 - 4, ybase - 100), s, font=fv, fill=(255, 255, 255, int(255 * out)))
-        if kind == "word":  # wipe in from the left with a slight rise
-            tw, th, _ = text_size(fv, s); e = ease(pv)
-            mask = Image.new("L", img.size, 0); md = ImageDraw.Draw(mask)
-            md.rectangle([x0 - 10, 0, x0 - 10 + int((tw + 30) * e), H], fill=255)
-            layer.putalpha(Image.composite(layer.getchannel("A"), Image.new("L", img.size, 0), mask))
-            layer = layer.transform(img.size, Image.AFFINE, (1, 0, 0, 0, 1, int(-14 * (1 - e))))
-        img.alpha_composite(layer)
+def bezier(p1x, p1y, p2x, p2y):
+    """CSS cubic-bezier easing."""
+    def f(x):
+        x = min(1.0, max(0.0, x)); lo, hi = 0.0, 1.0
+        for _ in range(28):
+            u = (lo + hi) / 2
+            if 3 * (1 - u) ** 2 * u * p1x + 3 * (1 - u) * u * u * p2x + u ** 3 < x: lo = u
+            else: hi = u
+        u = (lo + hi) / 2
+        return 3 * (1 - u) ** 2 * u * p1y + 3 * (1 - u) * u * u * p2y + u ** 3
+    return f
+EASE_TITLE = bezier(.16, 1, .3, 1)   # brand: title lines rise
+EASE_SKY = bezier(.22, 1, .36, 1)    # brand: the sky settles
 
-def draw_lock(img, box, t, dur):
-    """Corner brackets that close in on the subject, then a leader line down to the readout."""
+def typo(s):
+    return s.replace("'", "\u2019")
+
+def tlen(font, s, tr):
+    s = typo(s); return font.getlength(s) + tr * max(0, len(s) - 1)
+
+def draw_tracked(d, x, yb, s, font, fill, tr):
+    """Text on a baseline with tracking (brand headlines: -4%)."""
+    s = typo(s)
+    for i, ch in enumerate(s):
+        d.text((x, yb), ch, font=font, fill=fill, anchor="ls")
+        x += font.getlength(s[: i + 1]) - font.getlength(s[:i]) + tr
+    return x
+
+def clip(layer, box):
+    m = Image.new("L", layer.size, 0); ImageDraw.Draw(m).rectangle(box, fill=255)
+    layer.putalpha(ImageChops.multiply(layer.getchannel("A"), m)); return layer
+
+RO_X, RO_VB, RO_S = 120, H - 112, 116   # readout: left edge, value baseline, value size
+
+def readout_tag(label):
+    fl = F("Ronzino-Medium.otf", 34); y0 = RO_VB - RO_S * 0.73 - 30 - 52
+    return fl, (RO_X, y0, RO_X + fl.getlength(label) + 30, y0 + 52)
+
+def draw_readout(img, label, value, kind, t, dur):
+    """Data readout lower left: a Yellow tag with the label, then a big white value that rises and counts up."""
+    d = ImageDraw.Draw(img); fl, (tx0, ty0, tx1, ty1) = readout_tag(label)
+    out = 1.0 - ease_io((t - (dur - 0.15)) / 0.15) if dur > 0.8 else 1.0; a = int(255 * out)
+    pt = EASE_TITLE((t - 0.02) / 0.32)
+    if pt > 0:
+        d.rectangle([tx0, ty0, tx0 + (tx1 - tx0) * pt, ty1], fill=YELLOW + (a,))
+        n = int(round(len(label) * min(1, max(0, (t - 0.1) / 0.3))))
+        if n: d.text((tx0 + 15, (ty0 + ty1) / 2 + 1), label[:n], font=fl, fill=NAVY + (a,), anchor="lm")
+    pv = (t - 0.12) / 0.6
+    if pv > 0:
+        fv = F("Inter-800.ttf", RO_S); tr = -0.04 * RO_S
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        e = EASE_TITLE(pv / 0.9)
+        draw_tracked(ld, RO_X - 4, RO_VB + (1 - e) * RO_S, ticker_value(value, kind, pv), fv, WHITE + (a,), tr)
+        img.alpha_composite(clip(lay, [0, RO_VB - RO_S, W, RO_VB + 0.3 * RO_S]))
+
+def draw_lock(img, box, t, dur, label=""):
+    """Yellow corner brackets close in on the subject, then a Yellow leader joins it to the readout tag."""
     d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = box[0] * W, box[1] * H, box[2] * W, box[3] * H
     e = ease((t - 0.02) / 0.32); out = 1.0 - ease_io((t - (dur - 0.18)) / 0.18) if dur > 0.8 else 1.0
     if e <= 0: return
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; grow = 1 + 0.35 * (1 - e)
     ax0, ay0, ax1, ay1 = cx + (x0 - cx) * grow, cy + (y0 - cy) * grow, cx + (x1 - cx) * grow, cy + (y1 - cy) * grow
-    arm = max(22, min(46, 0.18 * min(x1 - x0, y1 - y0))); a = int(235 * min(1, e * 1.5) * out); c = (255, 255, 255, a); w = 3
+    arm = max(24, min(52, 0.18 * min(x1 - x0, y1 - y0))); c = YELLOW + (int(255 * min(1, e * 1.5) * out),); w = 5
     for (px, py, sx, sy) in ((ax0, ay0, 1, 1), (ax1, ay0, -1, 1), (ax0, ay1, 1, -1), (ax1, ay1, -1, -1)):
         d.line([(px, py), (px + sx * arm, py)], fill=c, width=w); d.line([(px, py), (px, py + sy * arm)], fill=c, width=w)
-    # leader: from the readout's hairline end to the box's bottom-left corner, drawn after the lock
     pl = ease((t - 0.3) / 0.3)
     if pl > 0:
-        sx, sy = 120 + 520, H - 132 - 108; ex, ey = x0, y1
-        if ey > sy - 20: ex, ey = x1, y1  # subject low in frame: aim at the other corner
-        mx, my = sx + (ex - sx) * pl, sy + (ey - sy) * pl
-        d.line([(sx, sy), (mx, my)], fill=(255, 255, 255, int(120 * out)), width=1)
-        if pl >= 1: d.ellipse([ex - 4, ey - 4, ex + 4, ey + 4], fill=(253, 199, 30, int(255 * out)))
+        _, (tx0, ty0, tx1, ty1) = readout_tag(label); sx, sy = tx1, ty0
+        ex, ey = x0, y1
+        if ey > sy - 20: ex, ey = x1, y1
+        d.line([(sx, sy), (sx + (ex - sx) * pl, sy + (ey - sy) * pl)], fill=YELLOW + (int(220 * out),), width=2)
+        if pl >= 1: d.ellipse([ex - 6, ey - 6, ex + 6, ey + 6], fill=YELLOW + (int(255 * out),))
+
+def draw_subtitle(img, text, t, dur):
+    """What if line on a painting: Navy words on stacked Yellow strips, lower left, rising in."""
+    S = 60; f = F("Inter-800.ttf", S); tr = -0.03 * S; rows, cur = [], ""
+    for w in text.split():
+        trial = (cur + " " + w).strip()
+        if cur and tlen(f, trial, tr) > 1150: rows.append(cur); cur = w
+        else: cur = trial
+    rows.append(cur)
+    cap = 0.73 * S; top_pad, bot_pad = 20, 0.26 * S + 6; lh = cap + top_pad + bot_pad
+    for j, r in enumerate(rows):
+        yb = H - 110 - bot_pad - (len(rows) - 1 - j) * lh
+        e = EASE_TITLE((t - 0.2 - 0.1 * j) / 0.6)
+        if e <= 0: continue
+        rect = [120, yb - cap - top_pad, 120 + (tlen(f, r, tr) + 44) * e, yb + bot_pad]
+        ImageDraw.Draw(img).rectangle(rect, fill=YELLOW + (255,))
+        e2 = EASE_TITLE((t - 0.32 - 0.1 * j) / 0.55)
+        if e2 > 0:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            draw_tracked(ImageDraw.Draw(lay), 142, yb + (1 - e2) * S, r, f, NAVY + (255,), tr)
+            img.alpha_composite(clip(lay, rect))
 
 def opening_title(img, t, dur):
     """Film title on the first landscape, top left, the way a launch film opens."""
@@ -158,36 +205,135 @@ def opening_title(img, t, dur):
     lay.putalpha(lay.getchannel("A").point(lambda v: int(v * e * out)))
     img.alpha_composite(lay)
 
-def card_frame(lines, t, dur, roll=None, bg="navy", static=False):
-    """Statement card. lines: list of rows, each a list of (word, colour). Words appear one by one."""
-    img = Image.new("RGBA", (W, H), NAVY + (255,))
-    # soft depth: darker edges
-    vg = Image.new("L", (W, H), 0); vd = ImageDraw.Draw(vg)
-    vd.ellipse([-W * 0.2, -H * 0.35, W * 1.2, H * 1.35], fill=255); vg = vg.filter(ImageFilter.GaussianBlur(160))
-    dark = Image.new("RGBA", (W, H), (0, 6, 20, 255)); img = Image.composite(img, dark, vg).convert("RGBA")
-    font = F("Inter-800.ttf", 136 if max(len(" ".join(w for w, _ in r)) for r in lines) < 26 else 108)
-    space = font.getlength(" ")
-    rows = []
-    for r in lines:
-        widths = [font.getlength(w) for w, _ in r]
-        rows.append((r, widths, sum(widths) + space * (len(r) - 1)))
-    lh = int(font.size * 1.08); top = H // 2 - lh * len(rows) // 2 - int(font.size * 0.12)
-    k = 0; step = min(0.11, 0.7 / max(1, sum(len(r) for r in lines)))
-    out = 1.0 - ease_io((t - (dur - 0.2)) / 0.2)
-    for ri, (r, widths, total) in enumerate(rows):
-        x = (W - total) / 2; y = top + ri * lh
-        for (word, col), wd in zip(r, widths):
-            is_roll = word == "{ROLL}"
-            if is_roll and roll:
-                word, col = roll(t); wd = font.getlength(word)
-                if static: e_roll = ease((t % 0.5) / 0.18)
-            e = 1.0 if (static and word != "{ROLL}" and not (roll and col == YELLOW)) else ease((t - 0.1 - k * step) / 0.32)
-            if e > 0:
-                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-                ld.text((x, y + (1 - e) * 40), word, font=font, fill=col + (int(255 * e * out),))
-                if e < 1: lay = lay.filter(ImageFilter.GaussianBlur((1 - e) * 6))
-                img.alpha_composite(lay)
-            x += wd + space; k += 1
+# ---- statement cards in the brand colours ----
+GROUNDS = {  # text, colour block, text in the block, stars
+    "gradient": dict(text=NAVY, block=BLUE, btext=WHITE, stars="navy"),
+    "blue": dict(text=WHITE, block=YELLOW, btext=NAVY, stars="yellow"),
+    "yellow": dict(text=NAVY, block=BLUE, btext=WHITE, stars="blue"),
+}
+CARD_GROUND = {"s001": "gradient", "s002": "gradient", "s055": "yellow", "s067": "blue", "s068": "gradient", "s069": "yellow"}
+SKY_STOPS = [(-0.6872, (0, 94, 230)), (0.1754, (209, 226, 245)), (0.5361, (250, 248, 242)), (0.7818, (250, 241, 210)), (1.6714, (253, 199, 30))]
+TEXT_X, TEXT_MAXW, TEXT_TOP, TEXT_BOTTOM = 150, W - 300, 390, 965
+_SKY, _STARS = {}, {}
+
+def sky(k=1.0):
+    """The brand sky gradient; k is its height (2.6 = 260%)."""
+    key = round(k, 3)
+    if key not in _SKY:
+        v = 0.5 + (np.arange(H) / H - 0.5) / k
+        pos = [p for p, _ in SKY_STOPS]; cols = np.array([c for _, c in SKY_STOPS], float)
+        rgb = np.stack([np.interp(v, pos, cols[:, j]) for j in range(3)], 1)
+        _SKY[key] = Image.fromarray(np.repeat(rgb[:, None, :], W, 1).astype(np.uint8), "RGB").convert("RGBA")
+    return _SKY[key].copy()
+
+def star_sprites(colour):
+    """The three stars of the logo as separate sprites, with their centres in the logo's 136 x 46 viewBox."""
+    if colour not in _STARS:
+        big = Image.open(os.path.join(HERE, "brand", f"stars-{colour}-big.png")).convert("RGBA"); k = big.width / 136; out = []
+        for u0, u1 in ((0, 35), (50, 86), (101, 136)):
+            c = big.crop((int(u0 * k), 0, int(u1 * k), big.height)); bb = c.getbbox()
+            out.append((c.crop(bb), (u0 * k + (bb[0] + bb[2]) / 2) / k, ((bb[1] + bb[3]) / 2) / k, k))
+        _STARS[colour] = out
+    return _STARS[colour]
+
+def draw_stars(img, colour, t, intro=False, static=False):
+    """Three stars top right, the right one crossing the frame edge. Intro: they fly in on curves, growing and turning from -120 deg."""
+    scale, ax, ay = 5.0, W - 250, 232
+    for i, (spr0, cx, cy, k0) in enumerate(star_sprites(colour)):
+        rx, ry = ax + (cx - 68) * scale, ay + (cy - 23) * scale
+        if static: e = 1.0
+        elif intro: e = EASE_SKY((t - 0.1 - 0.1 * i) / 1.5)
+        else: e = EASE_TITLE((t - 0.04 * i) / 0.6)
+        if e <= 0: continue
+        if intro and not static:
+            sx, sy, qx, qy = rx - 1000 + 220 * i, ry + 760, rx - 520 + 200 * i, ry - 260
+            x = (1 - e) ** 2 * sx + 2 * (1 - e) * e * qx + e * e * rx; y = (1 - e) ** 2 * sy + 2 * (1 - e) * e * qy + e * e * ry
+            rot, kk, a = -120 * (1 - e), 0.35 + 0.65 * e, min(1.0, e * 2.5)
+        else:
+            x, y, rot, kk, a = rx + 160 * (1 - e), ry, -30 * (1 - e), 1.2 - 0.2 * e, min(1.0, e * 2)
+        f = scale * kk / k0
+        spr = spr0.resize((max(1, int(spr0.width * f)), max(1, int(spr0.height * f))), Image.LANCZOS)
+        if abs(rot) > 0.05: spr = spr.rotate(rot, resample=Image.BICUBIC, expand=True)
+        if a < 1: spr.putalpha(spr.getchannel("A").point(lambda v, a=a: int(v * a)))
+        img.paste(spr, (int(x - spr.width / 2), int(y - spr.height / 2)), spr)
+
+def poster_layout(s, size_words=None):
+    """Rows, size and baselines for a card: the largest Inter ExtraBold that fits in 3 rows under the stars.
+    size_words: the words that will roll through the block (so a gap card and its roll card share one size)."""
+    k = s.get("kind"); left, right = (s.get("left") or "").strip(), (s.get("right") or "").strip()
+    seq = None; gap = False
+    if k == "roll":
+        seq = (s.get("words") or []) + ([s["land"]] if s.get("land") else [])
+        fixed = [left.split(), ["{BLOCK}"] + right.split()]
+    elif left.endswith("for") and right == "to win.":
+        gap = True; fixed = [left.split(), ["{BLOCK}"] + right.split()]
+    else:
+        fixed = None
+    sizing = size_words or seq or ["Europe"]
+
+    def fit(mode):
+        for S in range(236, 96, -4):
+            f = F("Inter-800.ttf", S); tr = -0.04 * S; sp = f.getlength(" ") + 0.02 * S; pad = 0.16 * S
+            blockw = max(tlen(f, w, tr) for w in sizing) + 2 * pad if fixed else 0
+            if fixed: rows = fixed
+            elif mode == "split": rows = [left.split(), right.split()]
+            else:
+                rows, cur = [], []
+                for w in (left + " " + right).split():
+                    if cur and tlen(f, " ".join(cur + [w]), tr) > TEXT_MAXW: rows.append(cur); cur = [w]
+                    else: cur = cur + [w]
+                rows.append(cur)
+            widest = max(sum((blockw if w == "{BLOCK}" else tlen(f, w, tr)) + (sp if j else 0) for j, w in enumerate(r)) for r in rows)
+            lh, cap = 0.98 * S, 0.73 * S; height = (len(rows) - 1) * lh + cap + (0.24 * S if fixed else 0)
+            if len(rows) <= 3 and widest <= TEXT_MAXW and height <= TEXT_BOTTOM - TEXT_TOP:
+                return dict(S=S, font=f, tr=tr, sp=sp, pad=pad, cap=cap, rows=rows, lh=lh, height=height)
+        return None
+    L = fit("fixed" if fixed else "greedy")
+    if not fixed and left and right and len(L["rows"]) > 1:
+        Ls = fit("split")  # a line that needs breaking breaks on the meaning (left / right) unless that costs over 30% of the size
+        if Ls and Ls["S"] >= 0.7 * L["S"]: L = Ls
+    top = TEXT_TOP + (TEXT_BOTTOM - TEXT_TOP - L["height"]) / 2
+    L.update(seq=seq, gap=gap, baselines=[top + L["cap"] + j * L["lh"] for j in range(len(L["rows"]))],
+             gapw=tlen(L["font"], "Europe", L["tr"]) + 2 * L["pad"])
+    return L
+
+def poster_card(L, ground, t, dur, static=False, intro=False):
+    """A statement card: flat Blue, flat Yellow or the sky; rows rise from under their own line; the rolling word
+    slides through a colour block like a slot."""
+    G = GROUNDS[ground]
+    img = sky(2.6 - 1.6 * EASE_SKY(t / 1.8) if (intro and not static) else 1.0) if ground == "gradient" else \
+        Image.new("RGBA", (W, H), (BLUE if ground == "blue" else YELLOW) + (255,))
+    draw_stars(img, G["stars"], t, intro=intro, static=static)
+    f, S, tr, sp, pad, cap = L["font"], L["S"], L["tr"], L["sp"], L["pad"], L["cap"]
+    cur = prev = None; er = 1.0; bw = L["gapw"]
+    if L["seq"]:
+        seq = L["seq"]; n = len(seq); span = dur * 0.62
+        idx = min(n - 1, int(t / span * n)); tc = t - idx * span / n
+        er = EASE_TITLE(tc / 0.26); cur = seq[idx]; prev = seq[idx - 1] if idx else None
+        w_cur = tlen(f, cur, tr) + 2 * pad
+        w_prev = tlen(f, prev, tr) + 2 * pad if prev else (L["gapw"] if static else w_cur)
+        bw = w_prev + (w_cur - w_prev) * er
+    for j, (row, yb) in enumerate(zip(L["rows"], L["baselines"])):
+        e = 1.0 if static else EASE_TITLE((t - 0.06 - 0.1 * j - (0.5 if intro else 0)) / 0.75)
+        if e <= 0: continue
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); x = TEXT_X
+        for k, w in enumerate(row):
+            if k: x += sp
+            if w == "{BLOCK}":
+                box = [x, yb - cap - 0.17 * S, x + bw, yb + 0.26 * S]
+                d.rectangle(box, fill=G["block"] + (255,))
+                if cur:
+                    blk = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(blk); hh = box[3] - box[1]
+                    draw_tracked(bd, x + pad, yb + (1 - er) * hh, cur, f, G["btext"] + (255,), tr)
+                    if prev and er < 1: draw_tracked(bd, x + pad, yb - er * hh, prev, f, G["btext"] + (255,), tr)
+                    lay.alpha_composite(clip(blk, box))
+                x += bw
+            else:
+                x = draw_tracked(d, x, yb, w, f, G["text"] + (255,), tr)
+        if e < 1:
+            dy = int((1 - e) * S * 1.1); moved = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            moved.paste(lay.crop((0, 0, W, H - dy)), (0, dy)); lay = clip(moved, [0, yb - cap - 0.2 * S, W, yb + 0.3 * S])
+        img.alpha_composite(lay)
     return img
 
 def end_frame(t, dur):
@@ -377,9 +523,13 @@ def main():
 def render_shot(i, sid, s, shots, nf, w_in, w_out, r_in, r_out, pk, media, seg, tmp):
     kind = s.get("kind")
     if kind in ("split", "roll"):
-        rows, roll = card_spec(s)
-        static = kind == "roll" and pk and pk.get("kind") == "split" and pk.get("left") == s.get("left")  # same words as the card before: only the gap word moves
-        frames_to_video(lambda f, rows=rows, roll=roll, dur=nf / FPS, st=static: card_frame(rows, f / FPS, dur, roll, static=st), nf, seg, tmp)
+        static = kind == "roll" and pk and pk.get("kind") == "split" and pk.get("left") == s.get("left")  # same words as the card before: only the block moves
+        nxt = shots[i + 1][2] if i + 1 < len(shots) else {}
+        size_words = None
+        if nxt.get("kind") == "roll" and nxt.get("left") == s.get("left"):
+            size_words = (nxt.get("words") or []) + ([nxt["land"]] if nxt.get("land") else [])
+        L = poster_layout(s, size_words); ground = s.get("ground") or CARD_GROUND.get(sid, "blue")
+        frames_to_video(lambda f, L=L, g=ground, dur=nf / FPS, st=static, it=(i == 0): poster_card(L, g, f / FPS, dur, static=st, intro=it), nf, seg, tmp)
         return
     if kind == "end":
         frames_to_video(lambda f, dur=nf / FPS: end_frame(f / FPS, dur), nf, seg, tmp); return
@@ -398,22 +548,10 @@ def render_shot(i, sid, s, shots, nf, w_in, w_out, r_in, r_out, pk, media, seg, 
                 sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
                 sd.rectangle([0, H - 420, 980, H], fill=(0, 6, 20, 120)); sh = sh.filter(ImageFilter.GaussianBlur(120))
                 im.alpha_composite(sh)
-                if box: draw_lock(im, box, t, dur)
+                if box: draw_lock(im, box, t, dur, ro[0])
                 draw_readout(im, *ro, t, dur)
             if title: opening_title(im, t, dur)
-            if sub:
-                fnt = F("Inter-700.ttf", 52); words = sub.split(); lines, cur = [], ""
-                for w in words:
-                    if fnt.getlength(cur + " " + w) > 1300 and cur: lines.append(cur); cur = w
-                    else: cur = (cur + " " + w).strip()
-                lines.append(cur)
-                sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-                sd.rectangle([200, H - 330, W - 200, H - 40], fill=(0, 6, 20, 140)); sh = sh.filter(ImageFilter.GaussianBlur(90))
-                im.alpha_composite(sh); d = ImageDraw.Draw(im)
-                e = ease((t - 0.25) / 0.5); out = 1.0 - ease_io((t - (dur - 0.25)) / 0.25)
-                for li, line in enumerate(lines):
-                    y = H - 120 - (len(lines) - li) * 66 + (1 - e) * 18
-                    d.text(((W - fnt.getlength(line)) / 2, y), line, font=fnt, fill=(255, 255, 255, int(255 * e * out)))
+            if sub: draw_subtitle(im, sub, t, dur)
             return im
         overlay(base, fr, nf, seg, tmp)
     else:

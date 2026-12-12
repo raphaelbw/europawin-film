@@ -28,7 +28,7 @@ Collections:
 
 Raphaël leaves feedback in the editor, then says "feedback ready". Then: read shots and sections with `status == "feedback"`, set `working`, act on the feedback, write the result with `status: "review"` and a one-line `claudeNote`. Never touch a shot with `status: "ok"` without a new instruction.
 
-Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Almost no text on footage: key shots get a data readout and a target lock (style of the Caladh YC F26 launch film and the Andrenam mission film); big words only on navy statement cards. Render the film with `tools/render/render.py` (see its README). No country names: cities and regions only.
+Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Almost no text on footage: key shots get a data readout and a target lock (style of the Caladh YC F26 launch film and the Andrenam mission film); big words only on statement cards in the brand colours (flat Blue, flat Yellow or the sky gradient, never text on dark navy; shot field `ground`). Render the film with `tools/render/render.py` (see its README). No country names: cities and regions only.
 
 ## Review pages
 
