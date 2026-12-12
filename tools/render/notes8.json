@@ -1,0 +1,58 @@
+{
+ "s026e": {
+  "said": "Add economic and cultural events: Erasmus (your number 31 of the 50 events).",
+  "done": "Voice: 'Since 1987, 18 million people have gone on Erasmus' (European Commission Erasmus+ data, updated 11 August 2026; it counts all participants, hence 'people'). No 1987 footage exists, so it shows EC archive: a packed Erasmus lecture hall in Louvain-la-Neuve, 1990. CC BY 4.0, which does not cover the image rights of the people shown; the record lists an unnamed co-producer."
+ },
+ "s026f": {
+  "said": "Erasmus (number 31).",
+  "done": "EC archive, Coleraine 1994: Erasmus students walking out of class. It follows Berlin 1989 so the archive dates stay in order."
+ },
+ "s026a": {
+  "said": "Amsterdam 2001, the first same-sex weddings in the world (your number 18).",
+  "done": "Voice: 'In Amsterdam, we held the world's first same-sex weddings.' (1 April 2001, midnight, City Hall, Mayor Job Cohen, 4 couples.) No free archive of the ceremony exists (ANP and AP photos are paid), so this is a modern wedding clip, probably shot in Sintra: no place label on it."
+ },
+ "s026b": {
+  "said": "Amsterdam 2001 (number 18).",
+  "done": "Amsterdam Pride canal parade, cropped so the sponsor logo drops out."
+ },
+ "s037b": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "Linux right after the web: Linus Torvalds's first post, 25 August 1991, 'just a hobby, won't be big and professional'. A recreation of the Usenet post on a terminal."
+ },
+ "s058a": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "The DeepMind logo over a blurred AlphaFold frame. Trademark: clear before release."
+ },
+ "s058b": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "AlphaFold: Google DeepMind's own 'Visualising AI' protein-folding animation."
+ },
+ "s058c": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "Spotify, slow push. Trademark: clear before release."
+ },
+ "s058d": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "IKEA flags. Trademark: clear before release."
+ },
+ "s058e": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "The POÄNG armchair with a LACK table."
+ },
+ "s058f": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "The Bernabéu on a match day, from the air."
+ },
+ "s058g": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "REAL MADRID in the seats. Trademark: clear before release."
+ },
+ "s058h": {
+  "said": "Your picks: Linux, AlphaFold, IKEA, Spotify, the euro and a famous club, shown on screen with no voice. IKEA: the flag, then a famous chair. DeepMind: the logo, then visuals. Euro: the bill directly.",
+  "done": "A 50 euro note laid flat (fine under the ECB reproduction rules)."
+ },
+ "s056": {
+  "said": "Music: the film got longer than the score.",
+  "done": "The score repeats one 16-bar passage (64.2 s to 98.4 s, a 99.6% match at the cut), so it lasts 152 s and still starts at 10 s."
+ }
+}

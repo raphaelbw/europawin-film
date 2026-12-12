@@ -1,0 +1,110 @@
+{
+ "s037b": {
+  "type": "image",
+  "media": "f84b920093775c42e9fd84a6f06c093b",
+  "credit": "Recreation by EuropaWin of Linus Torvalds's first public post about Linux (comp.os.minix, 25 August 1991), text quoted verbatim, rewrapped. Quote: check before public release.",
+  "sourceUrl": "https://en.wikipedia.org/wiki/History_of_Linux",
+  "pic": "A 1991 green-phosphor terminal showing Linus Torvalds's Usenet post: \"I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu)\".",
+  "label": "Linux, Helsinki, 1991"
+ },
+ "s058a": {
+  "type": "video",
+  "media": "bb904dbba18920060b7cebaf5cd227de",
+  "poster": "11a70e3b0ac3dca02b8493abd5ab8867",
+  "vfrom": 0,
+  "credit": "DeepMind logo (public domain on Wikimedia Commons; TRADEMARK, clear before release) over a blurred frame of Google DeepMind's Visualising AI clip by Twistedpoly (Google DeepMind, Pexels licence).",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:DeepMind_new_logo.svg",
+  "pic": "The DeepMind logo in white over a blurred, glowing protein animation."
+ },
+ "s058b": {
+  "type": "video",
+  "media": "bbda8f7eae8e22dac402d9350d5a5c29",
+  "poster": "22387c0af471eb6ef57fea977508da7b",
+  "vfrom": 0,
+  "credit": "Google DeepMind, Visualising AI, artist Twistedpoly (Pexels licence). Illustrates AI for protein folding (AlphaFold).",
+  "sourceUrl": "https://www.pexels.com/video/an-artist-s-illustration-of-artificial-intelligence-ai-this-video-explores-how-ai-can-be-used-advance-biology-and-protein-folding-it-was-created-by-twistedpoly-as-part-of-the-visualisi-25744130/",
+  "pic": "An animated protein structure, coiled ribbons and glossy molecules on deep blue: AI for protein folding."
+ },
+ "s058c": {
+  "type": "image",
+  "media": "d42a4d16a983fd3fa608d32a2f671d5e",
+  "credit": "indra projects (Pexels licence). Spotify logo and App Store UI on screen: TRADEMARK, clear before release.",
+  "sourceUrl": "https://www.pexels.com/photo/27742641/",
+  "pic": "The Spotify app page on a tablet, green logo large, slow push."
+ },
+ "s058d": {
+  "type": "video",
+  "media": "9f4f86000310cd0798c757cbcc5ffd43",
+  "poster": "4d97f701b95d19d21fd07ec76a870638",
+  "vfrom": 0,
+  "credit": "K (Pexels licence). IKEA logo on the flags: TRADEMARK, clear before release.",
+  "sourceUrl": "https://www.pexels.com/video/vibrant-ikea-flags-waving-in-the-wind-29604496/",
+  "pic": "Yellow, red and blue IKEA flags snapping in the wind against a clear sky."
+ },
+ "s058e": {
+  "type": "image",
+  "media": "2e6d7ddd6e6b061f52b59061a9e00552",
+  "credit": "Kari Shea, CC0 (Unsplash, via Wikimedia Commons). IKEA POÄNG armchair and LACK table (product designs, no logo).",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Home_Sweet_Home_Pt._6_(Unsplash).jpg",
+  "pic": "The IKEA POÄNG bentwood armchair with a black-and-white cushion, a LACK side table beside it, slow push."
+ },
+ "s058f": {
+  "type": "image",
+  "media": "079949d2a40d344e2d786a77190030fa",
+  "credit": "Caio Cezar (Pexels licence). Santiago Bernabéu, Madrid, on a match day.",
+  "sourceUrl": "https://www.pexels.com/photo/33845034/",
+  "pic": "Aerial at golden hour: the new Santiago Bernabéu with crowds filling the streets around it."
+ },
+ "s058g": {
+  "type": "image",
+  "media": "ae4833dadac23e251828e7a1d409dc51",
+  "credit": "Travel Photographer (Pexels licence). Real Madrid name and crest in the stands: TRADEMARK, clear before release.",
+  "sourceUrl": "https://www.pexels.com/photo/35398183/",
+  "pic": "Inside the Bernabéu: REAL MADRID spelled out in white seats across the blue stand."
+ },
+ "s058h": {
+  "type": "video",
+  "media": "bbd4392f99d4e9e40628e686d723ff67",
+  "poster": "d16178f53ec8e436757222f8e75c5605",
+  "vfrom": 0,
+  "credit": "TimePRO TV (Pexels licence). Real euro banknote on screen: fine under the ECB reproduction rules (moving image, cannot be mistaken for a note).",
+  "sourceUrl": "https://www.pexels.com/video/counting-euro-banknotes-with-calculator-32383883/",
+  "pic": "A hand lays a 50 euro note flat: EURO, the 12 stars and the 50 fill the frame."
+ },
+ "s026e": {
+  "type": "video",
+  "media": "818301a46d10ad674f2a8632763ba505",
+  "poster": "287ddeba339d82194f4c05053c5bf8f8",
+  "vfrom": 0,
+  "credit": "European Commission Audiovisual Service, I-001467, © European Communities 1990, CC BY 4.0",
+  "sourceUrl": "https://audiovisual.ec.europa.eu/en/media/video/I-001467",
+  "pic": "ERASMUS segment, 1990: a packed lecture hall at UCLouvain, Louvain-la-Neuve, hundreds of students. SD 4:3 640x480, fits the vintage screen. Licence note: EC Audiovisual Service conditions of use: CC BY 4.0; image rights of the people shown are not covered (EC asks for the depicted persons' authorisation). The record lists an unnamed co-producer: check with the EC library before public release.",
+  "label": "Louvain-la-Neuve, 1990"
+ },
+ "s026f": {
+  "type": "video",
+  "media": "012070655dd0203daa6d459e2106c033",
+  "poster": "438996393a9c32f77bae0e9f86f3ea90",
+  "vfrom": 0,
+  "credit": "European Commission Audiovisual Service, I-003150, © European Communities 1994, CC BY 4.0",
+  "sourceUrl": "https://audiovisual.ec.europa.eu/en/media/video/I-003150",
+  "pic": "Portuguese and Swedish Erasmus students walk across the University of Ulster campus, two young women smiling at the end. SD 4:3. Voice vE runs over it. Licence note: EC Audiovisual Service conditions of use: CC BY 4.0; image rights of the people shown are not covered (EC asks for the depicted persons' authorisation).",
+  "label": "Coleraine, 1994"
+ },
+ "s026a": {
+  "type": "video",
+  "media": "cb0ee55e40c36f93320a41e6ca4fbabf",
+  "poster": "5cf51a65933378448cda254a8b8c0475",
+  "vfrom": 0,
+  "credit": "Kampus Production / Pexels, Pexels licence",
+  "sourceUrl": "https://www.pexels.com/video/a-newlywed-couple-walking-down-the-stairs-8914900/",
+  "pic": "Two grooms in tuxedos turn to each other and kiss as friends throw rice. Modern full-frame shot, location not stated (looks like Sintra), so no place label."
+ },
+ "s026b": {
+  "type": "image",
+  "media": "f322232c669a77a2972547fee3fbbda8",
+  "credit": "Mohit Hambiria / Pexels, Pexels licence",
+  "sourceUrl": "https://www.pexels.com/photo/colorful-pride-parade-on-amsterdam-canal-39616647/",
+  "pic": "Amsterdam Pride Canal Parade: a boat of dancers in white with bridal veils under white flags, crowds on the quay, canal houses behind. Crop from the top (cropY 0) so the sponsor logo on the hull at the bottom drops out; slow push. Voice vA runs over it."
+ }
+}

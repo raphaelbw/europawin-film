@@ -24,7 +24,7 @@ FF = os.environ.get("FFMPEG") or os.path.join(os.path.dirname(HERE), "ff/node_mo
 W, H, FPS = 1920, 1080, 24   # 16:9 since v6 (Raphaël, 2026-12-12: 2.39:1 was too thin on phones)
 NAVY = (0, 15, 46); WHITE = (255, 255, 255)
 F = lambda name, size: ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
-CODE_VERSION = "v6"
+CODE_VERSION = "v6"  # segments unchanged in v7/v8; audio is not cached
 # one cinematic grade for modern footage: a touch of contrast, cooler shadows, warmer highlights, light vignette
 GRADE = "eq=contrast=1.06:saturation=0.92,colorbalance=rs=-0.025:bs=0.035:rh=0.03:gh=0.01:bh=-0.025,vignette=PI/7"
 GRADE_ARCHIVE = "eq=contrast=1.04"
@@ -83,6 +83,8 @@ def beat_grid(src):
         idx = (np.arange(off, len(flux) / fr, period) * fr).astype(int); idx = idx[idx < len(flux)]
         if flux[idx].sum() > best: best, off0 = flux[idx].sum(), off
     return [float(b) for b in np.arange(off0, len(x) / sr, period)], float(period)
+
+LOOPS = {"001ae68b0e2996c6003c0192010bfb69": (64.203, 98.383)}  # score id -> (A, B): B jumps back to A
 
 def plan(shots, beats):
     """Cut times: each cut snaps to the nearest beat (within 0.3 s). A voice line may run on over the next cuts."""
@@ -240,6 +242,20 @@ def main():
     # The score must outlast the film: start it earlier when the cut is longer than the music left after musicStart5
     # (v7: 114.7 s of film, 108 s of score from 10 s; a short score deadlocked the mix in asplit).
     mdur = probe(music)[1] if music else 0
+    # A cut longer than the score: repeat a 16-bar phrase where the music matches itself (score_loop.py found it),
+    # so the score keeps its musicStart5 instead of starting early.
+    loop = st.get("musicLoop5") or LOOPS.get(os.path.splitext(os.path.basename(music or ""))[0])
+    if music and loop and mstart + (P[-1][0] + P[-1][1]) / FPS > mdur - 0.3:
+        A, Bp = loop; xf = 0.06
+        ext = os.path.join(HERE, "cache5", f"score_{os.path.basename(music)}_{A}_{Bp}.wav")
+        if not os.path.exists(ext):
+            run([FF, "-y", "-loglevel", "error", "-i", music, "-filter_complex",
+                 f"[0:a]atrim=0:{Bp},asetpts=PTS-STARTPTS[a];[0:a]atrim={A},asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d={xf}:c1=tri:c2=tri",
+                 "-ar", "48000", ext])
+        beats = [b for b in beats if b < Bp - xf] + [round(b - A + Bp - xf, 3) for b in beats if b >= A]
+        music, mdur = ext, probe(ext)[1]
+        bf = [b - mstart for b in beats if b - mstart > 0.3]; P = plan(shots, bf)
+        print(f"NOTE score extended: {A}s to {Bp}s repeats once, {mdur:.1f}s of music", flush=True)
     if music and mstart + P[-1][0] / FPS + P[-1][1] / FPS > mdur - 0.3:
         mstart = max(0.0, mdur - (P[-1][0] + P[-1][1]) / FPS - 0.5)
         bf = [b - mstart for b in beats if b - mstart > 0.3]; P = plan(shots, bf)
