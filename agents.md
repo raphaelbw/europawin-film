@@ -29,3 +29,11 @@ Collections:
 Raphaël leaves feedback in the editor, then says "feedback ready". Then: read shots and sections with `status == "feedback"`, set `working`, act on the feedback, write the result with `status: "review"` and a one-line `claudeNote`. Never touch a shot with `status: "ok"` without a new instruction.
 
 Film rules in short: the past is real archive only (video first, then photo, free licences, credit on every shot). Landscapes and sport are real cinema-grade footage, never AI, no caption, no grain. Paintings only for the future. Full screen, never borders. Almost no text on footage: key shots get a data readout and a target lock (style of the Caladh YC F26 launch film and the Andrenam mission film); big words only on navy statement cards. Render the film with `tools/render/render.py` (see its README). No country names: cities and regions only.
+
+## Review pages
+
+- `/review/tom-2026-12-09`: Tom Dimajo's 14 remarks on the phone site (video of 2026-12-09), each with
+  before/after shots and Validate / Invalidate. Raphaël's choices live in the same store under
+  `review-tom-20261209/<rNN>` (`GET /api/state?collection=review-tom-20261209`), fields `decision`
+  (validated | invalidated | open), `comment`, `at`. The changes are on branch `tom-review-2026-12-09`
+  of raphaelbw/europawin; merge only the validated remarks.

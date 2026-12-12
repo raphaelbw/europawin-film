@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tom's review, 9 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Ronzino"; src: url("Ronzino-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+:root {
+  --navy: #000F2E; --blue: #005EE6; --yellow: #FDC71E; --paper: #FAF8F2; --sky: #D1E2F5; --cream: #FAF1D2;
+  --line: rgba(0, 15, 46, .12);
+  --sky-gradient: linear-gradient(180deg, #005EE6 -68.72%, #D1E2F5 17.54%, #FAF8F2 53.61%, #FAF1D2 78.18%, #FDC71E 167.14%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--navy); font-family: "Ronzino", system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.45; letter-spacing: -0.01em; }
+h1, h2, h3, button, .btn, .num, .tag { font-family: "Inter", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--sky-gradient); padding: 40px 0 36px; }
+.stars { width: 96px; height: auto; display: block; margin-bottom: 18px; }
+h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); line-height: .98; letter-spacing: -0.04em; font-weight: 800; }
+.lead { margin: 14px 0 0; max-width: 760px; font-size: 19px; line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--navy); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; border: 0; cursor: pointer; }
+.btn--line { background: #fff; color: var(--navy); }
+.btn:hover, .btn:focus-visible { background: var(--blue); color: #fff; outline: none; }
+.tally { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; }
+.tally .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; min-height: 52px; font-family: "Inter", sans-serif; font-size: 15px; font-weight: 700; }
+.tally .dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: 0; }
+.tally .ok .dot { background: var(--yellow); }
+.tally .no .dot { background: #fff; opacity: .5; }
+.tally .open .dot { background: var(--blue); }
+.tally .save { margin-left: auto; font-family: "Ronzino", sans-serif; font-weight: 500; opacity: .75; }
+main { padding: 28px 0 80px; }
+.remark { background: #fff; margin: 0 0 28px; padding: 22px 16px 22px; }
+.remark.is-ok { background: var(--cream); }
+.remark.is-no { background: #ECEBE4; }
+.rhead { display: flex; gap: 14px; align-items: flex-start; }
+.num { flex: none; display: grid; place-items: center; width: 46px; height: 46px; background: var(--navy); color: #fff; font-size: 20px; font-weight: 800; }
+h2 { margin: 2px 0 0; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { padding: 3px 8px; background: var(--sky); font-size: 12px; font-weight: 600; }
+.tag--none { background: var(--cream); }
+.cols { display: grid; gap: 14px 28px; margin-top: 16px; }
+@media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+.cols h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.cols p { margin: 0; }
+.quote { color: rgba(0, 15, 46, .75); }
+.quote a { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.pair { margin-top: 18px; }
+.pair__label { margin: 0 0 8px; font-family: "Inter", sans-serif; font-size: 14px; font-weight: 700; }
+.pair__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.side { min-width: 0; }
+.side__name { display: block; margin-bottom: 6px; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 800; }
+.side--after .side__name { color: var(--blue); }
+.frame { display: block; max-height: 78vh; overflow: auto; background: var(--paper); }
+.frame img, .frame video { display: block; width: 100%; height: auto; }
+.pair--phone .pair__grid { max-width: 820px; }
+.decide { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.decide button { min-height: 48px; padding: 0 20px; border: 0; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--paper); color: var(--navy); }
+.decide button:hover, .decide button:focus-visible { outline: none; background: var(--sky); }
+.decide button[data-v="validated"][aria-pressed="true"] { background: var(--yellow); color: var(--navy); }
+.decide button[data-v="invalidated"][aria-pressed="true"] { background: var(--navy); color: #fff; }
+.decide textarea { flex: 1 1 260px; min-height: 48px; padding: 12px; border: 0; background: var(--paper); color: var(--navy); font: inherit; resize: vertical; }
+.decide textarea:focus { outline: none; background: var(--sky); }
+.decide .state { font-size: 14px; opacity: .7; }
+footer { padding: 30px 0 60px; font-size: 15px; opacity: .8; }
+code { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <svg class="stars" viewBox="0 0 178 60" aria-hidden="true"><g fill="#000F2E"><path d="M30 22l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L30 46.2l-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5z"/><path d="M89 4l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L89 28.2l-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5z"/><path d="M148 22l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5-9.4-4.9-9.4 4.9 1.8-10.5-7.7-7.5 10.6-1.5z"/></g></svg>
+    <h1>Tom's review, 9 Dec.</h1>
+    <p class="lead">14 remarks from Tom Dimajo's video on the phone site, each with what changed and a before and after. Before is the code on europawin.vercel.app today, after is the test version. Validate or invalidate each one; your choice saves here at once, and the agent merges only what you validate.</p>
+    <div class="links">
+      <a class="btn" href="https://europawin-git-tom-review-2026-12-09-hewawtf.vercel.app" target="_blank" rel="noopener">Open the test site</a>
+      <a class="btn btn--line" href="https://33v0ojtpnievyl7a.public.blob.vercel-storage.com/recording-1796837964459.mp4" target="_blank" rel="noopener">Tom's video (3:53)</a>
+      <a class="btn btn--line" href="https://github.com/raphaelbw/europawin/compare/main...tom-review-2026-12-09" target="_blank" rel="noopener">The code changes</a>
+    </div>
+    <p class="lead" style="font-size:15px">Test site password: 1Password, vault Hexa-agents, item « EuropaWin test site (Tom review) ». It runs on a copy of the production database and sends no email.</p>
+  </div>
+</header>
+<div class="tally" aria-live="polite"><div class="wrap">
+  <span class="ok"><span class="dot"></span><span id="n-ok">0</span> validated</span>
+  <span class="no"><span class="dot"></span><span id="n-no">0</span> invalidated</span>
+  <span class="open"><span class="dot"></span><span id="n-open">14</span> open</span>
+  <span class="save" id="save-state">Loading your choices…</span>
+</div></div>
+<main><div class="wrap" id="list"></div></main>
+<footer><div class="wrap">
+  Choices are stored in the EuropaWin film site's shared store under <code>review-tom-20261209/</code>, readable by any agent at <a href="/api/state?collection=review-tom-20261209">/api/state?collection=review-tom-20261209</a>. Screenshots taken on 12 Dec 2026 at 390 px (phone, what Tom reviewed) and 1440 px (computer).
+</div></footer>
+<script>
+const VIDEO = "https://33v0ojtpnievyl7a.public.blob.vercel-storage.com/recording-1796837964459.mp4";
+const COL = "review-tom-20261209";
+const R = [
+  { id: "r01", title: "« It is time for » in Inter Bold", t: 10,
+    tom: "Put « It is time for » back in Inter Bold instead of the thin italic: too many typefaces on arrival. Stay on our type, even smaller, so the eye goes to the word that turns.",
+    done: "The kicker is Inter Bold at 42% of the title size (it was Inter ExtraLight italic at 54%). Nothing else in the hero moved.",
+    pairs: [["Phone", "r01-hero", "phone"], ["Computer", "r01-hero-desk", "desk"]] },
+  { id: "r02", title: "A fluid turn for the changing word", t: 30,
+    tom: "The animation reads as an opacity cut, not a fluid transition. It can be better.",
+    done: "The words now roll up inside a clipped window, like a counter: the new word slides into place while the old one slides out, both fully opaque, 0.85 s on one easing. Reduced motion still shows a fixed first word.",
+    video: true },
+  { id: "r03", title: "Less text: home vision and manifesto", t: 37,
+    tom: "There is a lot of content, especially the manifesto part. Very, very dense.",
+    done: "Home « Our vision »: about 60 words instead of 180, your own sentences kept (Europe can be the place…, As one, we win, EuropaWin exists to…). /manifesto: the essay stays word for word, but the page opens on its first two paragraphs, then « Read the whole story » and the 7 parts are folded under their titles. 17,200 px of phone scroll before, 4,300 after.",
+    pairs: [["Home, Our vision", "r03-vision", "phone"], ["/manifesto, whole page", "r03-manifesto", "phone"]] },
+  { id: "r04", title: "Lighter separator lines", t: 52,
+    tom: "Separator lines with a bit less opacity.",
+    done: "Rules are Navy at 12% everywhere: the manifesto lines were full Navy, the agenda lines 20 to 24%. Visible on the manifesto (remark 3) and the meetups agenda.",
+    pairs: [["Meetups agenda", "r04-agenda", "phone"]] },
+  { id: "r05", title: "Four ideas on the home, not eight", t: 71,
+    tom: "Do we need all eight? « Explore more ideas » then shows the same eight. Maybe show only four, like in my mockup.",
+    done: "The home shows the first 4 ideas; « Explore more ideas » opens all of them.",
+    pairs: [["What if?, phone", "r05-ideas-phone", "phone"]] },
+  { id: "r06", title: "Tom's vertical idea cards", t: 82,
+    tom: "Go back to the vertical format of the mockup: more visual, the paintings show more, keep the upvote, the rest of the flow works.",
+    done: "His card is back: the painting large, then the theme, the title, the proposal and one square Upvote button with the arrow and the count; Share appears once upvoted. The titles are long sentences, so they sit under the painting rather than over it (your rule from 9 Dec). 4 in a row on a computer, the same cards on /ideas. On a phone the section is longer than before, because each card is taller.",
+    pairs: [["What if?, computer", "r05-ideas-desk", "desk"], ["/ideas page, phone", "r06-ideas-page", "phone"]] },
+  { id: "r07", title: "No rank number on the cards", t: 99,
+    tom: "The theme (Culture, Nationalism) is good, you get it at once. Do we need a number? Not really.",
+    done: "« #1 · Culture » became « Culture ». See the cards in remarks 5 and 6.",
+    pairs: [] },
+  { id: "r08", title: "Social media painting: only the phone", t: 112,
+    tom: "This one could be just a phone: the hand and the face have a perspective problem. No need for a face.",
+    done: "New painting in the same style: a hand holding the phone over the Paris rooftops, US and Chinese apps locked, the European one tapped. No face.",
+    pairs: [["Painting", "r08-painting", "painting"]] },
+  { id: "r09", title: "Olympic painting: the medal around the neck", t: 120,
+    tom: "Rather a person with the medal around the neck, or looking at it, than brandishing it; that looks less natural.",
+    done: "New painting: the athlete wears the medal and looks down at it, smiling, arms down.",
+    pairs: [["Painting", "r09-painting", "painting"]] },
+  { id: "r10", title: "Fewer gradients, flat brand colours", t: 133,
+    tom: "Reuse the colours so the gradient is not everywhere; it will get too much gradient.",
+    done: "The idea cards take Tom's four flat colours in turn (Blue, Light Yellow, Yellow, Light Blue) instead of one soft gradient on every row. The supporter wall goes flat too (remark 12). The hero, the vision block and the closing keep the sky gradient.",
+    pairs: [["What if?, computer", "r05-ideas-desk", "desk"]] },
+  { id: "r11", title: "No tags on the idea page", t: 153,
+    tom: "Clicking an idea opens the whole article, that is great. Do we need the tags there for now? Not sure.",
+    done: "The « Culture » and « Founding idea » tags above the title are gone.",
+    pairs: [["Idea page", "r11-idea-page", "phone"]] },
+  { id: "r12", title: "Supporter wall on a brand colour", t: 159,
+    tom: "The grid has the gradient again. Could we use another brand colour, a beige or a blue?",
+    done: "Faces sit on Light Yellow (#FAF1D2), the open squares on Paper, white lines between them.",
+    pairs: [["Wall, phone", "r12-wall-phone", "phone"]] },
+  { id: "r13", title: "A smaller wall: four across, last square « Take your place »", t: 161,
+    tom: "Maybe a grid of four, with the last one being « Take your place », to make the faces bigger and the map not so big.",
+    done: "4 columns on a phone, 6 on a computer, 12 squares: the 8 faces first, open squares to finish the row, and the last square reads « Take your place » (« Go public » when signed in). Faces are about 2x bigger.",
+    pairs: [["Wall, phone", "r12-wall-phone", "phone"], ["Wall, computer", "r12-wall-desk", "desk"]] },
+  { id: "r14", title: "Find your people: no change for now", t: 178,
+    tom: "No opinion yet. It draws a lot of attention at the end; we will see how to structure and design it later, in a second step.",
+    done: "Nothing changed. Validate to keep it as is until Tom comes back to it; invalidate if you want it reworked now.",
+    none: true,
+    pairs: [["Find your people", "r14-groups", "phone"]] },
+];
+const state = {};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+function side(kind, src, label, cls) {
+  const body = kind === "video"
+    ? `<video src="${src}" controls muted loop playsinline preload="metadata"></video>`
+    : `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(label)}" loading="lazy"></a>`;
+  return `<div class="side side--${cls}"><span class="side__name">${cls === "after" ? "After" : "Before"}</span><div class="frame">${body}</div></div>`;
+}
+function render() {
+  $("#list").innerHTML = R.map((r, i) => {
+    const pairs = r.video
+      ? `<div class="pair pair--phone"><p class="pair__label">Hero on a phone, 10 s</p><div class="pair__grid">${side("video", "video/r02-hero-motion-before.mp4", "before", "before")}${side("video", "video/r02-hero-motion-after.mp4", "after", "after")}</div></div>`
+      : r.pairs.map(([label, base, kind]) => `<div class="pair pair--${kind}"><p class="pair__label">${esc(label)}</p><div class="pair__grid">${side("img", `img/${base}-before.jpg`, label + " before", "before")}${side("img", `img/${base}-after.jpg`, label + " after", "after")}</div></div>`).join("");
+    return `<article class="remark" id="${r.id}">
+      <div class="rhead"><span class="num">${i + 1}</span><div><h2>${esc(r.title)}</h2>
+      <div class="tags"><span class="tag">Tom at ${mmss(r.t)}</span>${r.none ? '<span class="tag tag--none">No change</span>' : ""}</div></div></div>
+      <div class="cols"><div><h3>What Tom said</h3><p class="quote">${esc(r.tom)} <a href="${VIDEO}#t=${r.t}" target="_blank" rel="noopener">watch at ${mmss(r.t)}</a></p></div>
+      <div><h3>What changed</h3><p>${esc(r.done)}</p></div></div>
+      ${pairs}
+      <div class="decide" data-id="${r.id}">
+        <button type="button" data-v="validated" aria-pressed="false">Validate</button>
+        <button type="button" data-v="invalidated" aria-pressed="false">Invalidate</button>
+        <textarea placeholder="A comment for the agent (optional)" aria-label="Comment on remark ${i + 1}"></textarea>
+        <span class="state"></span>
+      </div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll(".decide").forEach((box) => {
+    const id = box.dataset.id;
+    box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const cur = state[id] && state[id].data.decision;
+      save(id, { decision: cur === b.dataset.v ? "open" : b.dataset.v });
+    }));
+    const ta = $("textarea", box);
+    let timer;
+    ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => save(id, { comment: ta.value }), 700); });
+  });
+}
+function paint() {
+  let ok = 0, no = 0;
+  for (const r of R) {
+    const d = state[r.id] && state[r.id].data || {};
+    const box = document.querySelector(`.decide[data-id="${r.id}"]`);
+    const art = document.getElementById(r.id);
+    box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(d.decision === b.dataset.v)));
+    const ta = $("textarea", box);
+    if (document.activeElement !== ta) ta.value = d.comment || "";
+    art.classList.toggle("is-ok", d.decision === "validated");
+    art.classList.toggle("is-no", d.decision === "invalidated");
+    $(".state", box).textContent = d.at ? `Saved ${new Date(d.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "";
+    if (d.decision === "validated") ok++; else if (d.decision === "invalidated") no++;
+  }
+  $("#n-ok").textContent = ok; $("#n-no").textContent = no; $("#n-open").textContent = R.length - ok - no;
+}
+async function load() {
+  try {
+    const r = await fetch(`/api/state?collection=${COL}`, { cache: "no-store" });
+    const j = await r.json();
+    for (const [p, d] of Object.entries(j.docs || {})) state[p.split("/")[1]] = d;
+    $("#save-state").textContent = "Your choices save automatically";
+  } catch (e) { $("#save-state").textContent = "Could not load saved choices"; }
+  paint();
+}
+async function save(id, patch) {
+  const cur = state[id] || { v: 0, data: {} };
+  const data = { ...cur.data, ...patch, at: new Date().toISOString(), title: R.find((r) => r.id === id).title };
+  state[id] = { v: cur.v, data }; paint();
+  $("#save-state").textContent = "Saving…";
+  try {
+    const r = await fetch("/api/write", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ writes: [{ op: "set", path: `${COL}/${id}`, data }] }) });
+    if (!r.ok) throw new Error(await r.text());
+    const j = await r.json();
+    state[id].v = j.versions[`${COL}/${id}`];
+    $("#save-state").textContent = "Saved";
+  } catch (e) { $("#save-state").textContent = "Not saved, try again"; }
+}
+render(); load();
+</script>
+</body>
+</html>
