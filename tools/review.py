@@ -7,7 +7,7 @@ FF = os.environ.get("FFMPEG", "ffmpeg")
 state, film, timing, media = sys.argv[1:5]
 docs = json.load(open(state))["docs"]; tim = json.load(open(timing))["timing"]
 NAME = os.environ.get("REVIEW", "film-v5"); OUT = os.path.join(R, "review", NAME); os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
-ACTS = [("Our land", 0, 110), ("What we did", 111, 499), ("We still do", 500, 600), ("What if", 601, 639), ("The ask", 640, 999)]
+ACTS = [("Our land", 0, 110), ("What we did", 111, 499), ("Today", 500, 600), ("What if", 601, 639), ("The ask", 640, 999)]
 
 def poster_from_film(sid, t):
     p = os.path.join(OUT, "img", sid + ".jpg")

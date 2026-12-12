@@ -1,0 +1,62 @@
+{
+ "s016": {
+  "said": "We invented democracy.",
+  "done": "New opening for the history act: a drone along the Acropolis in late light, voice 'We invented democracy.'"
+ },
+ "s017": {
+  "said": "'We got women the vote' looks a very patronizing way of saying. List things EU brought to the world like: We invented democracy, Women were the first to vote globally... / then say what Finland did first: let women both vote and stand for parliament, and elect them.",
+  "done": "Voice: 'Finland gave women the vote and the right to stand, and in 1907 elected the world's first women MPs.' Each claim is exact: New Zealand gave women the vote first (1893), Finland elected the first women MPs (19 in 1907)."
+ },
+ "s017b": {
+  "said": "'We got women the vote' looks a very patronizing way of saying. List things EU brought to the world like: We invented democracy, Women were the first to vote globally... / then say what Finland did first: let women both vote and stand for parliament, and elect them.",
+  "done": "Second Helsinki image so the longer line has room: 'Rekordet', a 1907 Fyren cartoon of Finland setting the world record in the democracy ski jump while Russia crashes."
+ },
+ "s028": {
+  "said": "'And Ukraine drove the Russian army back' is bad. Ukraine is heroically defeating the Russian army against all odds and shows the strength of freedom and European values. Show the Ukraine strike on the bridge (Guardian video or other), the Instagram reel, a Flamingo video or a strike video from Zelensky.",
+  "done": "Voice: 'Against all odds, Ukraine is defeating the Russian army, and showing the strength of freedom and European values.' The section is 7 shots now."
+ },
+ "s028f": {
+  "said": "'And Ukraine drove the Russian army back' is bad. Ukraine is heroically defeating the Russian army against all odds and shows the strength of freedom and European values. Show the Ukraine strike on the bridge (Guardian video or other), the Instagram reel, a Flamingo video or a strike video from Zelensky.",
+  "done": "Flamingo launch in daylight, from the video on Zelensky's official Telegram (5 May 2026). Only 560x320 exists, so it stays in the archive screen. License not verified."
+ },
+ "s028g": {
+  "said": "'And Ukraine drove the Russian army back' is bad. Ukraine is heroically defeating the Russian army against all odds and shows the strength of freedom and European values. Show the Ukraine strike on the bridge (Guardian video or other), the Instagram reel, a Flamingo video or a strike video from Zelensky.",
+  "done": "Same Flamingo video, thermal camera: the missile arcs up from the launch site."
+ },
+ "s028c": {
+  "said": "'And Ukraine drove the Russian army back' is bad. Ukraine is heroically defeating the Russian army against all odds and shows the strength of freedom and European values. Show the Ukraine strike on the bridge (Guardian video or other), the Instagram reel, a Flamingo video or a strike video from Zelensky.",
+  "done": "The bridge strike: the SBU's own drone video (CC BY 4.0 on Wikimedia Commons), the same footage as the Guardian's, without its subtitles and logo. Thermal approach on the arch."
+ },
+ "s028d": {
+  "said": "'And Ukraine drove the Russian army back' is bad. Ukraine is heroically defeating the Russian army against all odds and shows the strength of freedom and European values. Show the Ukraine strike on the bridge (Guardian video or other), the Instagram reel, a Flamingo video or a strike video from Zelensky.",
+  "done": "The blast on the Crimean Bridge."
+ },
+ "s028e": {
+  "said": "'And Ukraine drove the Russian army back' is bad. Ukraine is heroically defeating the Russian army against all odds and shows the strength of freedom and European values. Show the Ukraine strike on the bridge (Guardian video or other), the Instagram reel, a Flamingo video or a strike video from Zelensky.",
+  "done": "The bridge in daylight with the road span gone. The Instagram reel is a 720p letterboxed documentary trailer with subtitles burned in, so it is not used."
+ },
+ "s056": {
+  "said": "'We still' is also a very defensive / protective formula. Remove the 'we still'.",
+  "done": "'We still do' is gone. The act now opens straight on 'Every advanced chip on Earth starts in Veldhoven.'"
+ },
+ "s057": {
+  "said": "Biotech invented a vaccine designed in weeks, add a vaccine production line as a 2nd shot.",
+  "done": "Voice: 'In Mainz, BioNTech designed a vaccine in weeks.'"
+ },
+ "s057b": {
+  "said": "Add a vaccine production line as a 2nd shot.",
+  "done": "A vial filling line. No free real footage of one exists (stock only has hands with ampoules), so this one is generated like the ASML machine: replace it with real BioNTech footage before release."
+ },
+ "s059": {
+  "said": "Government fully online looks weird, find something stronger or remove it.",
+  "done": "Removed."
+ },
+ "s060": {
+  "said": "Longest rail tunnel on earth is also weak, remove it.",
+  "done": "Removed."
+ },
+ "s060b": {
+  "said": "Transition to What if needs to be added. As one single country Europe will win and continue to write the future.",
+  "done": "Europe at night from orbit, voice: 'As one single country, Europe will win, and continue to write the future.' Then the What if paintings."
+ }
+}

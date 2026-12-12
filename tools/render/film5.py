@@ -237,6 +237,14 @@ def main():
     beats, period = beat_grid(music) if music else ([], 0.5)
     bf = [b - mstart for b in beats if b - mstart > 0.3]
     P = plan(shots, bf)
+    # The score must outlast the film: start it earlier when the cut is longer than the music left after musicStart5
+    # (v7: 114.7 s of film, 108 s of score from 10 s; a short score deadlocked the mix in asplit).
+    mdur = probe(music)[1] if music else 0
+    if music and mstart + P[-1][0] / FPS + P[-1][1] / FPS > mdur - 0.3:
+        mstart = max(0.0, mdur - (P[-1][0] + P[-1][1]) / FPS - 0.5)
+        bf = [b - mstart for b in beats if b - mstart > 0.3]; P = plan(shots, bf)
+        print(f"NOTE score starts at {mstart:.2f}s so it covers the film ({mdur:.1f}s of music)", flush=True)
+        if mstart + (P[-1][0] + P[-1][1]) / FPS > mdur - 0.1: print("WARNING the film is longer than the score: the end runs on silence", flush=True)
     cache = os.path.join(HERE, "cache5"); os.makedirs(cache, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="ew5-", dir=os.path.join(HERE, "tmp") if os.path.isdir(os.path.join(HERE, "tmp")) else None)
     parts, timing, events, vos = [], [], [], []
@@ -297,7 +305,7 @@ def main():
     if nv:
         fc.append("".join(labels) + f"amix=inputs={nv}:normalize=0:duration=longest,atrim=0:{total:.3f},highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=120,"
                   f"aformat=channel_layouts=stereo,asplit=2[vo][sc]")
-    fc.append(f"[1:a]atrim={mstart:.3f}:{mstart + total:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.2,afade=t=out:st={max(0, total - 3):.3f}:d=3,"
+    fc.append(f"[1:a]atrim={mstart:.3f}:{mstart + total:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{total:.3f},afade=t=in:st=0:d=1.2,afade=t=out:st={max(0, total - 3):.3f}:d=3,"
               f"aresample=48000,aformat=channel_layouts=stereo,volume=0.8[mu]")
     if nv:
         fc.append("[mu][sc]sidechaincompress=threshold=0.025:ratio=5:attack=20:release=450:makeup=1[duck];"

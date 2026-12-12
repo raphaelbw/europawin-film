@@ -1,0 +1,69 @@
+{
+ "democracy": {
+  "type": "video",
+  "media": "ef0ad0e3c3ceacb264970c4e8a119c7c",
+  "poster": "92625291ef5c334aa817d8bbe0001252",
+  "vfrom": 0,
+  "credit": "Cam Savalan, Pexels License, Pexels",
+  "sourceUrl": "https://www.pexels.com/video/19772913/",
+  "pic": "Drone glides along the Acropolis in warm late light, the Parthenon on its rock above Athens"
+ },
+ "space": {
+  "type": "video",
+  "media": "6e9571896f7429aa28b3913217e4119d",
+  "poster": "520cfb9e47e5a0548c8fc87a3781fea4",
+  "vfrom": 0,
+  "credit": "Pixabay, Pexels License, Pexels",
+  "sourceUrl": "https://www.pexels.com/video/view-of-earth-at-night-from-space-854913/",
+  "pic": "Earth at night from orbit: the camera drifts over a coastline of glowing cities under thin cloud"
+ },
+ "vaxline": {
+  "type": "video",
+  "media": "8f7a85cf7c7ce2693d50ad7e125fe9ee",
+  "poster": "9f2722e45ea50b756f8f81505481ec73",
+  "vfrom": 0,
+  "credit": "Generated with Seedance 2.5 from a GPT Image 2.6 still (Higgsfield), not real footage",
+  "sourceUrl": "",
+  "pic": "A pharmaceutical fill line: rows of glass vials glide under steel filling nozzles in a cleanroom, a worker in a white suit behind. AI-generated, replace with real BioNTech or partner footage before release.",
+  "source": "generate"
+ },
+ "flamingo1": {
+  "type": "video",
+  "media": "5b598730a529a3d022bac1e81af99b1c",
+  "poster": "771f3170390c8851f24012aff86feb20",
+  "vfrom": 0,
+  "credit": "19th Missile Brigade Sviata Varvara, Armed Forces of Ukraine, via the official Telegram of President Zelensky (5 May 2026), license not verified",
+  "sourceUrl": "https://t.me/V_Zelenskiy_official/18887",
+  "pic": "A Flamingo cruise missile climbs out of its launch smoke in daylight. Low resolution (560x320), brigade logo bottom-left.",
+  "label": "Flamingo launch, May 2026"
+ },
+ "flamingo2": {
+  "type": "video",
+  "media": "8bff46ed29530ce36ad143039edc9780",
+  "poster": "0abb38de734bd54135ef3191ba51479e",
+  "vfrom": 0,
+  "credit": "19th Missile Brigade Sviata Varvara, Armed Forces of Ukraine, via the official Telegram of President Zelensky (5 May 2026), license not verified",
+  "sourceUrl": "https://t.me/V_Zelenskiy_official/18887",
+  "pic": "Thermal camera: a Flamingo missile arcs up from the launch site. Low resolution, brigade logo bottom-left.",
+  "label": "Flamingo launch, May 2026"
+ },
+ "bridge_after": {
+  "type": "video",
+  "media": "9331a93f8e569ae1f275673174c4b130",
+  "poster": "26113451df3bf6817b786f0556623399",
+  "vfrom": 0,
+  "credit": "Security Service of Ukraine, CC BY 4.0 (Ssu.gov.ua template), via Wikimedia Commons",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Video_2026-11-17_13-25-19.webm",
+  "pic": "The Crimean Bridge in daylight after the strike, a road span missing under the arch. SBU logo small top-left.",
+  "label": "Crimean Bridge, November 2026"
+ },
+ "fi_record": {
+  "type": "image",
+  "media": "2fb066d5882b377e50d8ba647e6ede0c",
+  "credit": "Alex Federley, Public domain, Fyren (16 March 1907) via Wikimedia Commons",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suffrage_world_record.jpg",
+  "pic": "Cartoon 'Rekordet': Finland, drawn as the Finnish maiden, sets the world record in the democracy ski jump while Russia crashes and the other nations watch.",
+  "label": "Helsinki, 1907",
+  "where": "Helsinki, 1907"
+ }
+}
