@@ -15,7 +15,7 @@
 body { background: var(--navy); color: var(--paper); font: 600 16px/1.45 Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
 main { width: min(1280px, 100% - 32px); margin: 0 auto; padding: 32px 0 48px; flex: 1; }
 h1 { font-weight: 800; font-size: clamp(28px, 5vw, 48px); letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
-video { width: 100%; aspect-ratio: 1920 / 804; background: #000; display: block; } /* the film is 2.39:1 scope; the player takes the file's own ratio once it loads */
+video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; } /* the film is 16:9 since v6; the player takes the file's own ratio once it loads */
 .row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; color: #c9d3e6; }
 .row a { color: var(--yellow); }
 </style>

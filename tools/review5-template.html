@@ -40,7 +40,7 @@ h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); line-height: .98; letter-spac
 main { padding: 26px 0 80px; }
 .whole { background: #fff; padding: 20px 16px; margin-bottom: 30px; }
 .whole h2, .act h2 { margin: 0 0 10px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
-.whole video { display: block; width: 100%; background: #000; aspect-ratio: 1920 / 804; }
+.whole video { display: block; width: 100%; background: #000; aspect-ratio: 16 / 9; }
 .whole textarea, .clip textarea { width: 100%; min-height: 64px; margin-top: 12px; padding: 12px; border: 0; background: var(--paper); color: var(--navy); font: inherit; resize: vertical; }
 .whole textarea:focus, .clip textarea:focus { outline: none; background: var(--sky); }
 .act { margin: 34px 0 10px; }
@@ -50,7 +50,7 @@ main { padding: 26px 0 80px; }
 .clip.is-keep { background: var(--cream); }
 .clip.is-del { background: #ECEBE4; }
 .clip.is-del .shot { opacity: .45; }
-.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; aspect-ratio: 1920 / 804; overflow: hidden; }
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; }
 .shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .shot .play { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; background: var(--navy); color: #fff; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 700; }
 .shot:hover .play, .shot:focus-visible .play { background: var(--blue); }

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base href="/review/__NAME__/">
+<title>Film review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Ronzino"; src: url("Ronzino-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+:root {
+  --navy: #000F2E; --blue: #005EE6; --yellow: #FDC71E; --paper: #FAF8F2; --sky: #D1E2F5; --cream: #FAF1D2;
+  --line: rgba(0, 15, 46, .12);
+  --sky-gradient: linear-gradient(180deg, #005EE6 -68.72%, #D1E2F5 17.54%, #FAF8F2 53.61%, #FAF1D2 78.18%, #FDC71E 167.14%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--navy); font-family: "Ronzino", system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.45; letter-spacing: -0.01em; }
+h1, h2, h3, button, .btn, .num, .tag, .meta { font-family: "Inter", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--sky-gradient); padding: 40px 0 34px; }
+.stars { width: 96px; height: auto; display: block; margin-bottom: 18px; }
+h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); line-height: .98; letter-spacing: -0.04em; font-weight: 800; }
+.lead { margin: 14px 0 0; max-width: 760px; font-size: 19px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--navy); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; border: 0; cursor: pointer; }
+.btn--line { background: #fff; color: var(--navy); }
+.btn:hover, .btn:focus-visible { background: var(--blue); color: #fff; outline: none; }
+.tally { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; }
+.tally .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; min-height: 52px; font-family: "Inter", sans-serif; font-size: 15px; font-weight: 700; }
+.tally .dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.tally .keep .dot { background: var(--yellow); }
+.tally .del .dot { background: #fff; opacity: .5; }
+.tally .open .dot { background: var(--blue); }
+.tally .save { margin-left: auto; font-family: "Ronzino", sans-serif; font-weight: 500; opacity: .75; }
+main { padding: 26px 0 80px; }
+.whole { background: #fff; padding: 20px 16px; margin-bottom: 30px; }
+.whole h2, .act h2 { margin: 0 0 10px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+.whole video { display: block; width: 100%; background: #000; aspect-ratio: 16 / 9; }
+.whole textarea, .clip textarea { width: 100%; min-height: 64px; margin-top: 12px; padding: 12px; border: 0; background: var(--paper); color: var(--navy); font: inherit; resize: vertical; }
+.whole textarea:focus, .clip textarea:focus { outline: none; background: var(--sky); }
+.act { margin: 34px 0 10px; }
+.act p { margin: 0; opacity: .75; }
+.clip { display: grid; gap: 12px 22px; background: #fff; padding: 16px; margin: 0 0 14px; }
+@media (min-width: 860px) { .clip { grid-template-columns: 420px 1fr; } }
+.clip.is-keep { background: var(--cream); }
+.clip.is-del { background: #ECEBE4; }
+.clip.is-del .shot { opacity: .45; }
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot .play { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; background: var(--navy); color: #fff; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 700; }
+.shot:hover .play, .shot:focus-visible .play { background: var(--blue); }
+.shot:focus-visible { outline: none; }
+.head { display: flex; gap: 12px; align-items: flex-start; }
+.num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: var(--navy); color: #fff; font-size: 17px; font-weight: 800; }
+.meta { font-size: 13px; font-weight: 700; opacity: .7; }
+.what { margin: 2px 0 0; font-size: 17px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { padding: 3px 8px; background: var(--sky); font-size: 12px; font-weight: 600; }
+.tag--gen { background: var(--yellow); }
+.vo { margin: 10px 0 0; padding: 10px 12px; background: var(--paper); }
+.vo p { margin: 0; }
+.vo .orig { margin-top: 2px; font-size: 14px; opacity: .7; }
+.vo button { margin-left: 6px; padding: 2px 8px; border: 0; background: var(--sky); color: var(--navy); font-size: 12px; font-weight: 700; cursor: pointer; }
+.vo button:hover, .vo button:focus-visible { background: var(--blue); color: #fff; outline: none; }
+.credit { margin-top: 8px; font-size: 13px; opacity: .7; }
+.note { margin: 10px 0 0; padding: 10px 12px; background: var(--cream); font-size: 15px; }
+.note b { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 700; display: block; }
+.decide { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.decide button { min-height: 46px; padding: 0 20px; border: 0; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--paper); color: var(--navy); }
+.decide button:hover, .decide button:focus-visible { outline: none; background: var(--sky); }
+.decide button[data-v="keep"][aria-pressed="true"] { background: var(--yellow); }
+.decide button[data-v="delete"][aria-pressed="true"] { background: var(--navy); color: #fff; }
+.state { font-size: 13px; opacity: .65; margin-top: 4px; min-height: 18px; }
+footer { padding: 30px 0 60px; font-size: 15px; opacity: .8; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <svg class="stars" viewBox="0 0 136 46" aria-hidden="true"><g fill="#000F2E"><path d="M67.35.47c.2-.63 1.09-.63 1.28 0l3.3 10.62c.09.29.35.48.65.47l11.12-.15c.66-.01.94.84.4 1.22l-9.08 6.42a.67.67 0 0 0-.25.76l3.58 10.53c.21.63-.51 1.15-1.04.76l-8.91-6.66a.67.67 0 0 0-.8 0l-8.91 6.66c-.53.39-1.25-.13-1.04-.76l3.58-10.53a.67.67 0 0 0-.25-.76l-9.08-6.42c-.54-.38-.26-1.23.4-1.22l11.12.15c.3 0 .56-.18.65-.47z"/><path d="M15.75 14.88c.2-.63 1.09-.63 1.28 0l3.3 10.63c.09.28.35.47.65.47l11.12-.15c.66-.01.94.84.4 1.22l-9.08 6.42a.67.67 0 0 0-.25.76l3.58 10.53c.21.63-.51 1.15-1.04.76l-8.91-6.66a.67.67 0 0 0-.8 0l-8.91 6.66c-.53.39-1.25-.13-1.04-.76l3.58-10.53a.67.67 0 0 0-.25-.76L.29 27.05c-.54-.38-.26-1.23.4-1.22l11.12.15c.3 0 .56-.19.65-.47z"/><path d="M118.97 14.88c.2-.63 1.09-.63 1.28 0l3.3 10.63c.09.28.35.47.65.47l11.12-.15c.66-.01.94.84.4 1.22l-9.08 6.42a.67.67 0 0 0-.25.76l3.58 10.53c.21.63-.51 1.15-1.04.76l-8.91-6.66a.67.67 0 0 0-.8 0l-8.91 6.66c-.53.39-1.25-.13-1.04-.76l3.58-10.53a.67.67 0 0 0-.25-.76l-9.08-6.42c-.54-.38-.26-1.23.4-1.22l11.12.15c.3 0 .56-.19.65-.47z"/></g></svg>
+    <h1>__TITLE__</h1>
+    <p class="lead">Every clip of the cut, in order. Press a picture to play that moment of the film. Keep or delete each clip, and tell me more in its box: what to change, what to find instead. Your choices save here at once, and I read them before the next round.</p>
+    <div class="links"><a class="btn" href="/film">Watch the full film</a><a class="btn btn--line" href="/">Open the editor</a></div>
+  </div>
+</header>
+<div class="tally"><div class="wrap"><span class="keep"><span class="dot"></span><span id="nKeep">0</span> kept</span><span class="del"><span class="dot"></span><span id="nDel">0</span> deleted</span><span class="open"><span class="dot"></span><span id="nOpen">0</span> open</span><span class="save" id="save">Loading…</span></div></div>
+<main class="wrap">
+  <section class="whole">
+    <h2>The whole film</h2>
+    <video id="film" controls playsinline preload="metadata"></video>
+    <textarea id="c-_film" data-id="_film" placeholder="Anything about the whole film: pace, voice, music, order, what is missing…"></textarea>
+    <div class="state" id="s-_film"></div>
+  </section>
+  <div id="list"></div>
+  <section class="act" id="altHead"><h2>Not in the cut</h2><p>Clips from earlier versions. Bring one back or leave it out.</p></section>
+  <div id="alts"></div>
+</main>
+<footer class="wrap">Choices live in the EuropaWin film site's shared store under <code>__COL__/</code>, readable by any agent at <a href="/api/state?collection=__COL__">/api/state?collection=__COL__</a>.</footer>
+<script>
+const DATA = __DATA__;
+const COL = "__COL__";
+let state = {}, filmSrc = null;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const LANG = { es: "Spanish", sk: "Slovak", de: "German" };
+const STYLE = { framed: "Archive screen", full: "Full frame", end: "End card" };
+
+function card(c, i, alt) {
+  const vo = (c.vo || []).map((v) => `<div class="vo"><p>${esc(v.sub)}${v.media ? ` <button type="button" data-audio="/media/${esc(v.media)}.m4a">Hear</button>` : ""}</p>${v.lang && v.lang !== "en" ? `<p class="orig">${LANG[v.lang] || v.lang}: ${esc(v.text)}</p>` : ""}</div>`).join("");
+  const tags = [];
+  if (!alt) tags.push(`<span class="tag">${STYLE[c.style] || c.style}</span>`);
+  if (c.label) tags.push(`<span class="tag">${esc(c.label)}</span>`);
+  if (c.generated) tags.push(`<span class="tag tag--gen">Generated: replace with licensed footage before release</span>`);
+  const src = c.src && /^https:\/\//.test(c.src) ? ` <a href="${esc(c.src)}" target="_blank" rel="noopener">source</a>` : "";
+  const btns = alt ? `<button type="button" data-v="keep" aria-pressed="false">Bring back</button><button type="button" data-v="delete" aria-pressed="false">Leave out</button>`
+                   : `<button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="delete" aria-pressed="false">Delete</button>`;
+  const meta = alt ? `Not in the cut · ${esc(c.sid)}` : `${fmt(c.start)} · ${c.dur.toFixed(1)} s · ${esc(c.sid)}`;
+  return `<article class="clip" id="clip-${esc(c.sid)}" data-id="${esc(c.sid)}">
+    <button class="shot" type="button" ${alt ? "disabled" : `data-start="${c.start}" data-dur="${c.dur}"`} aria-label="Play this clip"><img src="${esc(c.img)}" alt="" loading="lazy">${alt ? "" : `<span class="play">Play ${c.dur.toFixed(1)} s</span>`}</button>
+    <div>
+      <div class="head"><span class="num">${alt ? "+" : i + 1}</span><div><div class="meta">${meta}</div><p class="what">${esc(c.what)}</p></div></div>
+      <div class="tags">${tags.join("")}</div>
+      ${vo}
+      ${c.note ? `<div class="note"><b>Your note on v5</b>${esc(c.note.said)}<b style="margin-top:6px">Done in this version</b>${esc(c.note.done)}</div>` : ""}
+      <div class="credit">${esc(c.credit)}${src}</div>
+      <div class="decide">${btns}</div>
+      <textarea data-id="${esc(c.sid)}" placeholder="Tell me more about this clip: what to change, what to find instead…"></textarea>
+      <div class="state" id="s-${esc(c.sid)}"></div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  let html = "", k = 0;
+  for (const [title, lo, hi] of DATA.acts) {
+    const items = DATA.clips.filter((c) => c.n >= lo && c.n <= hi);
+    if (!items.length) continue;
+    html += `<section class="act"><h2>${esc(title)}</h2></section>`;
+    for (const c of items) html += card(c, k++, false);
+  }
+  const rest = DATA.clips.filter((c) => !DATA.acts.some(([, lo, hi]) => c.n >= lo && c.n <= hi));
+  for (const c of rest) html += card(c, k++, false);
+  $("#list").innerHTML = html;
+  $("#alts").innerHTML = DATA.alts.map((c, i) => card(c, i, true)).join("");
+  if (!DATA.alts.length) $("#altHead").hidden = true;
+}
+
+// one shared player: a clip's picture turns into the film, cued to that clip
+const player = document.createElement("video"); player.playsInline = true; player.muted = false; player.preload = "auto";
+let stopAt = null, host = null;
+function playClip(btn) {
+  if (!filmSrc) return;
+  if (host && host !== btn) { host.querySelector("video")?.remove(); host.querySelector("img").hidden = false; }
+  host = btn; const img = btn.querySelector("img"); img.hidden = true;
+  if (player.parentNode !== btn) btn.insertBefore(player, btn.firstChild);
+  if (player.getAttribute("src") !== filmSrc) player.src = filmSrc;
+  const s = parseFloat(btn.dataset.start), d = parseFloat(btn.dataset.dur);
+  stopAt = s + d;
+  const go = () => { player.currentTime = s; player.play().catch(() => {}); };
+  player.readyState >= 1 ? go() : player.addEventListener("loadedmetadata", go, { once: true });
+}
+player.addEventListener("timeupdate", () => { if (stopAt && player.currentTime >= stopAt) { player.pause(); stopAt = null; } });
+
+const audio = new Audio();
+document.addEventListener("click", (e) => {
+  const shot = e.target.closest(".shot[data-start]"); if (shot) { playClip(shot); return; }
+  const a = e.target.closest("button[data-audio]"); if (a) { audio.src = a.dataset.audio; audio.play().catch(() => {}); return; }
+  const b = e.target.closest(".decide button"); if (!b) return;
+  const id = b.closest(".clip").dataset.id; const cur = state[id] && state[id].data.decision;
+  save(id, { decision: cur === b.dataset.v ? "open" : b.dataset.v });
+});
+const timers = {};
+document.addEventListener("input", (e) => {
+  const t = e.target.closest("textarea[data-id]"); if (!t) return;
+  const id = t.dataset.id; $("#s-" + CSS.escape(id)).textContent = "Typing…";
+  clearTimeout(timers[id]); timers[id] = setTimeout(() => save(id, { comment: t.value }), 900);
+});
+
+function paint() {
+  let keep = 0, del = 0, open = 0;
+  document.querySelectorAll(".clip").forEach((el) => {
+    const d = (state[el.dataset.id] && state[el.dataset.id].data) || {};
+    el.querySelectorAll(".decide button").forEach((b) => b.setAttribute("aria-pressed", String(d.decision === b.dataset.v)));
+    el.classList.toggle("is-keep", d.decision === "keep"); el.classList.toggle("is-del", d.decision === "delete");
+    const ta = el.querySelector("textarea"); if (ta && document.activeElement !== ta && d.comment != null) ta.value = d.comment;
+    if (!el.closest("#alts")) { if (d.decision === "keep") keep++; else if (d.decision === "delete") del++; else open++; }
+  });
+  const f = state._film && state._film.data; if (f && document.activeElement !== $("#c-_film") && f.comment != null) $("#c-_film").value = f.comment;
+  $("#nKeep").textContent = keep; $("#nDel").textContent = del; $("#nOpen").textContent = open;
+}
+async function load() {
+  try {
+    const r = await fetch(`/api/state?collection=${COL}`, { cache: "no-store" }); const j = await r.json();
+    state = {}; for (const [p, d] of Object.entries(j.docs || {})) state[p.slice(COL.length + 1)] = d;
+    paint(); $("#save").textContent = "Saved choices load here";
+  } catch (e) { $("#save").textContent = "Could not load saved choices"; }
+}
+async function save(id, patch) {
+  const cur = (state[id] && state[id].data) || {};
+  const data = { ...cur, ...patch, at: new Date().toISOString() };
+  state[id] = { ...(state[id] || {}), data }; paint();
+  const st = $("#s-" + CSS.escape(id)); if (st) st.textContent = "Saving…"; $("#save").textContent = "Saving…";
+  try {
+    const r = await fetch("/api/write", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ writes: [{ op: "set", path: `${COL}/${id}`, data }] }) });
+    if (!r.ok) throw new Error(r.status);
+    if (st) st.textContent = "Saved"; $("#save").textContent = "All choices saved";
+  } catch (e) { if (st) st.textContent = "Not saved, try again"; $("#save").textContent = "A choice did not save"; }
+}
+async function film() {
+  try {
+    const j = await (await fetch("/film/latest.json", { cache: "no-store" })).json();
+    filmSrc = "/film/" + j.file; $("#film").src = filmSrc; $("#film").poster = "/film/poster.jpg";
+  } catch (e) {}
+}
+render(); film(); load();
+</script>
+</body>
+</html>

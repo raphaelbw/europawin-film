@@ -3,7 +3,7 @@
 python3 -I film5.py <state.json> <media dir> <out.mp4> [--only sid,sid]
 
 Benchmarks: the Andrenam mission film and CX2 "The Mission" (both by Slide Studio), YC launch films, a16z "It's Time to Build".
-- 2.39:1 scope frame, 24 fps, one cinematic grade, straight cuts on the beat, no zoom on footage or archive.
+- 16:9 frame (2.39:1 in v5 was too thin on phones), 24 fps, one cinematic grade, straight cuts on the beat, no zoom on footage or archive.
 - Opens straight on landscape footage. No title cards: a voice-over carries the story, with small subtitles.
 - The past plays on a smaller vintage screen on black (Raphaël, 2026-12-12: "a screen with corner, the shade in the
   screen, the rest black, vintage like the other videos"): rounded corners, the shade inside the screen, faded blacks,
@@ -21,19 +21,19 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FF = os.environ.get("FFMPEG") or os.path.join(os.path.dirname(HERE), "ff/node_modules/ffmpeg-static/ffmpeg")
-W, H, FPS = 1920, 804, 24
+W, H, FPS = 1920, 1080, 24   # 16:9 since v6 (Raphaël, 2026-12-12: 2.39:1 was too thin on phones)
 NAVY = (0, 15, 46); WHITE = (255, 255, 255)
 F = lambda name, size: ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
-CODE_VERSION = "v5b"
+CODE_VERSION = "v6"
 # one cinematic grade for modern footage: a touch of contrast, cooler shadows, warmer highlights, light vignette
 GRADE = "eq=contrast=1.06:saturation=0.92,colorbalance=rs=-0.025:bs=0.035:rh=0.03:gh=0.01:bh=-0.025,vignette=PI/7"
 GRADE_ARCHIVE = "eq=contrast=1.04"
 SKY_STOPS = [(-0.6872, (0, 94, 230)), (0.1754, (209, 226, 245)), (0.5361, (250, 248, 242)), (0.7818, (250, 241, 210)), (1.6714, (253, 199, 30))]
 INSET_W, INSET_H = 0.60, 0.78   # largest share of the frame the archive screen may take
-RADIUS = 22
+RADIUS = 26
 # vintage screen: faded blacks, a warm cast, the shade inside the screen, a light flicker
 VINTAGE = ("curves=all='0/0.06 0.5/0.52 1/0.94',colorchannelmixer=rr=0.94:rg=0.06:gr=0.03:gg=0.92:gb=0.05:bg=0.04:bb=0.86,"
-           "eq=eval=frame:contrast=1.06:saturation=0.78:brightness='0.012*sin(t*31)+0.01*(random(1)-0.5)',vignette=PI/8")
+           "eq=eval=frame:contrast=1.06:saturation=0.78:brightness='0.012*sin(t*31)+0.01*(random(1)-0.5)'")  # no shade inside the screen (Raphaël, v5 review: "reduce the shadow or remove it")
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -130,9 +130,9 @@ def framed_bg(label, w, h, x, y):
     """Black, with the small place label above the screen."""
     img = Image.new("RGBA", (W, H), (4, 4, 6, 255))
     if label:
-        f = F("Ronzino-Medium.otf", 24); dd = ImageDraw.Draw(img); xx = x + 2
+        f = F("Ronzino-Medium.otf", 30); dd = ImageDraw.Draw(img); xx = x + 2
         for ch in label:  # lightly tracked
-            dd.text((xx, y - 14), ch, font=f, fill=(255, 255, 255, 150), anchor="ls"); xx += f.getlength(ch) + 0.6
+            dd.text((xx, y - 16), ch, font=f, fill=(255, 255, 255, 150), anchor="ls"); xx += f.getlength(ch) + 0.8
     return img
 
 def seg_framed(s, media, out, nf, tmp):
@@ -158,16 +158,16 @@ def seg_framed(s, media, out, nf, tmp):
 
 def seg_end(out, nf, tmp):
     logo = Image.open(os.path.join(HERE, "brand", "logo-navy.png")).convert("RGBA")
-    lw = 520; logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-    fd = tempfile.mkdtemp(dir=tmp); f = F("Ronzino-Medium.otf", 32); url = "europawin.eu"
+    lw = 640; logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+    fd = tempfile.mkdtemp(dir=tmp); f = F("Ronzino-Medium.otf", 40); url = "europawin.eu"
     for i in range(nf):
         t = i / FPS; img = sky(2.6 - 1.6 * ease(t / 1.8))
         e = ease((t - 0.4) / 1.1)
         if e > 0:
-            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.alpha_composite(logo, ((W - lw) // 2, H // 2 - logo.height // 2 - 30 + int((1 - e) * 24)))
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.alpha_composite(logo, ((W - lw) // 2, H // 2 - logo.height // 2 - 40 + int((1 - e) * 30)))
             lay.putalpha(lay.getchannel("A").point(lambda a, e=e: int(a * e))); img.alpha_composite(lay)
         e2 = ease((t - 1.3) / 0.9)
-        if e2 > 0: ImageDraw.Draw(img).text(((W - f.getlength(url)) / 2, H // 2 + 125), url, font=f, fill=NAVY + (int(255 * e2),))
+        if e2 > 0: ImageDraw.Draw(img).text(((W - f.getlength(url)) / 2, H // 2 + 160), url, font=f, fill=NAVY + (int(255 * e2),))
         img.convert("RGB").save(os.path.join(fd, f"{i:04d}.png"))
     run([FF, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fd, "%04d.png"), "-frames:v", str(nf),
          "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), out])
@@ -208,8 +208,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Light,Ronzino,31,&H00FFFFFF,&H00FFFFFF,&HA8140600,&HFF000000,0,0,0,0,100,100,0.6,0,1,5,0,2,80,80,44,1
-Style: Navy,Ronzino,31,&H002E0F00,&H002E0F00,&H00000000,&H00000000,0,0,0,0,100,100,0.6,0,1,0,0,2,80,80,44,1
+Style: Light,Ronzino,41,&H00FFFFFF,&H00FFFFFF,&HA8140600,&HFF000000,0,0,0,0,100,100,0.8,0,1,6,0,2,100,100,58,1
+Style: Navy,Ronzino,41,&H002E0F00,&H002E0F00,&H00000000,&H00000000,0,0,0,0,100,100,0.8,0,1,0,0,2,100,100,58,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -218,7 +218,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = []
     for k, (a, b, st, tx) in enumerate(events):
         if k + 1 < len(events): b = min(b, events[k + 1][0] - 0.03)
-        fx = "{\\fad(120,120)\\blur6}" if st == "Light" else "{\\fad(120,120)}"
+        fx = "{\\fad(120,120)\\blur8}" if st == "Light" else "{\\fad(120,120)}"
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},{st},,0,0,0,,{fx}{tx}")
     open(path, "w").write(head + "\n".join(lines) + "\n")
 
