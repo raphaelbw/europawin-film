@@ -1,0 +1,38 @@
+{
+ "s035b": {
+  "said": "For Airbus manufacturing use these YouTube clips (or similar), where you see many planes or very big parts moving.",
+  "done": "Your first video is a compilation whose shots around 3:29 and 4:26 are engines and Boeing's own factories (737 bodies from Wichita, the Everett hall), so it would contradict 'we build more planes than anyone'. Your second is the A220 line in Mirabel, Canada, a vlog. Instead: Airbus's own film of the new A320 line in Toulouse, a whole wing gliding across the hall on an automated carrier. Airbus channel, YouTube licence: clear with Airbus before release."
+ },
+ "s035c": {
+  "said": "Very big parts moving.",
+  "done": "Hamburg, Airbus's A320 structure assembly line: fuselage barrels in the red orbital-joint rig (Airbus footage)."
+ },
+ "s037": {
+  "said": "Show a 1990 screen, potentially generate one.",
+  "done": "The real first web server: Tim Berners-Lee's NeXT at CERN (photo CC BY-SA 4.0, with the 'This machine is a server. DO NOT POWER IT DOWN!!' sticker), the first web page put on its screen. The machine is real, the screen content is a recreation."
+ },
+ "s056": {
+  "said": "Every AI chip exists thanks to ASML in Veldhoven.",
+  "done": "Voice: 'Every AI chip on Earth exists thanks to ASML, in Veldhoven.' Accurate: every leading-edge AI chip is made with ASML's EUV machines, and only ASML builds them. The machine shot is still the generated one: replace with ASML footage before release."
+ },
+ "s058c": {
+  "said": "Animate this Spotify image (your Google link).",
+  "done": "Your image (Spotify's own green bubble header), animated with Seedance: the bubbles drift, the logo stays still. Trademark: clear before release."
+ },
+ "s058i": {
+  "said": "Add Mistral.",
+  "done": "Mistral AI (Paris): its pixel M on a warm glow, slow push. Trademark: clear before release."
+ },
+ "s058j": {
+  "said": "Add Revolut.",
+  "done": "Revolut: the wordmark on deep blue, slow push. Trademark: clear before release."
+ },
+ "s058d": {
+  "said": "Delete the POÄNG chair and the Bernabéu aerial.",
+  "done": "Both are out. IKEA stays as the flags, Real Madrid as the seats."
+ },
+ "s060b": {
+  "said": "Find a better Europe view from the Earth.",
+  "done": "Real ISS footage by ESA astronaut Alexander Gerst (CC BY-SA 3.0 IGO): Italy and the Mediterranean at night under moonlight, an ISS solar array in the corner. The previous CG Earth is out."
+ }
+}

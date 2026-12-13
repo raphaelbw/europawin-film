@@ -1,0 +1,61 @@
+{
+ "airbus_wing": {
+  "type": "video",
+  "media": "c008fc0e3451a8d53a2bd7f585ab6b34",
+  "poster": "82ea39fe172e6afc09ddf67384093aab",
+  "vfrom": 0,
+  "credit": "Airbus, official YouTube channel (Airbus inaugurates new A320 Family FAL in Toulouse, 10 July 2023), YouTube standard licence: clear with Airbus before release",
+  "sourceUrl": "https://www.youtube.com/watch?v=-NiEC6eqJWw",
+  "pic": "Toulouse, new A320 Family final assembly line: a whole wing glides across the hall on an automated carrier"
+ },
+ "airbus_fuselage": {
+  "type": "video",
+  "media": "d746a688ec89f8990b09c628d4f17a30",
+  "poster": "48960479f44a168eea8245f78389e7d8",
+  "vfrom": 0,
+  "credit": "Airbus footage (A320 structure assembly line, Hangar 245, Hamburg), via the Australian Aviation YouTube channel: clear with Airbus before release",
+  "sourceUrl": "https://www.youtube.com/watch?v=w_lLCFiTqMM",
+  "pic": "Hamburg: A320 fuselage barrels in the red orbital-joint rig of the structure assembly line"
+ },
+ "next_web": {
+  "type": "image",
+  "media": "d62420ef0f68b88805e28097b440ad50",
+  "credit": "Photo: Geni, CC BY-SA 4.0, Wikimedia Commons (NeXTcube first webserver.JPG): the NeXT computer Tim Berners-Lee used at CERN as the first web server. The first web page on its screen is a recreation.",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG",
+  "pic": "The first web server: Tim Berners-Lee's NeXT at CERN, sticker 'This machine is a server. DO NOT POWER IT DOWN!!', with the first web page on its screen",
+  "label": "CERN, Geneva, 1990"
+ },
+ "mistral": {
+  "type": "image",
+  "media": "ac64607a6af46d40cdfa6d6daf484caa",
+  "credit": "Mistral AI logo, Wikimedia Commons (public domain as a simple logo); TRADEMARK, clear before release",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mistral_AI_logo_(2025%E2%80%93).svg",
+  "pic": "The Mistral AI pixel M on a warm glow, slow push"
+ },
+ "revolut": {
+  "type": "image",
+  "media": "1a3149fd27a541a26cd7fa6c0d0e34de",
+  "credit": "Revolut logo, Wikimedia Commons (public domain as a simple logo); TRADEMARK, clear before release",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Revolut_logo.svg",
+  "pic": "The Revolut wordmark on deep blue, slow push"
+ },
+ "spotify_anim": {
+  "type": "video",
+  "media": "44730f753bcd193968ddd68e362e9c76",
+  "poster": "1d8e3fd895ba8228beb657362efcf41d",
+  "vfrom": 0,
+  "credit": "Spotify newsroom header image (newsroom.spotify.com), animated with Seedance 2.5 (Higgsfield); TRADEMARK, clear before release",
+  "sourceUrl": "https://newsroom.spotify.com/2023-12-12/spotify-to-continue-its-service-in-uruguay/",
+  "pic": "The Spotify logo on its green bubble header, the bubbles drifting (animated from Spotify press image)",
+  "source": "generate"
+ },
+ "space2": {
+  "type": "video",
+  "media": "311624063de742ec54cc96a1c75b4097",
+  "poster": "eeaeadc0e74ce36801cf7cc7e3524170",
+  "vfrom": 0,
+  "credit": "ESA/Alexander Gerst, CC BY-SA 3.0 IGO (Alexander Gerst’s Earth timelapses, 2017 reissue), via Wikimedia Commons",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+  "pic": "Real ISS time-lapse: Italy and the Mediterranean at night under moonlight, cities lit along the coasts, an ISS solar array in the corner. Small ESA logo top-left."
+ }
+}
