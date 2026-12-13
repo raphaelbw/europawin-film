@@ -1,0 +1,28 @@
+{
+ "rome_wide": {
+  "type": "video",
+  "media": "cf0277b97f0692d81860989ab8bf1cd3",
+  "poster": "fd15022bdca173ba88740786a3fcb3a1",
+  "vfrom": 0,
+  "credit": "European Commission, CC BY 3.0, EU60: Signing of the Treaties of Rome, via Wikimedia Commons",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:EU60-_Signing_of_the_Treaties_of_Rome.webm",
+  "pic": "Rome, 25 March 1957, Capitol: the six signatories at the table signing the Treaties of Rome, the founding of the EEC",
+  "label": "Rome, 1957"
+ },
+ "rome_pen": {
+  "type": "video",
+  "media": "bf8789c787d239f82079dd74b3b8e60c",
+  "poster": "09c3704fef455f737422e03744dd8f5b",
+  "vfrom": 0,
+  "credit": "European Commission, CC BY 3.0, EU60: Signing of the Treaties of Rome, via Wikimedia Commons",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:EU60-_Signing_of_the_Treaties_of_Rome.webm",
+  "pic": "Close-up: a hand signs the Treaties of Rome, 25 March 1957"
+ },
+ "fi_close": {
+  "type": "image",
+  "media": "6219e7c150972a7e63af01eca410b90a",
+  "credit": "Unknown author, Public domain, Wikimedia Commons: First Female Parliamentarians in the world in Finland in 1907.jpg (detail)",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_Female_Parliamentarians_in_the_world_in_Finland_in_1907.jpg",
+  "pic": "Detail of the 1907 photo: the women MPs on the right of the group."
+ }
+}

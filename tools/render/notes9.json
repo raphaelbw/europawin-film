@@ -1,0 +1,26 @@
+{
+ "s037": {
+  "said": "We invented the web: keep it as is, no need for 'we gave it away'. Did we really invent the web?",
+  "done": "Voice: 'We invented the web.' Accurate: Tim Berners-Lee (British) proposed the World Wide Web at CERN in Geneva in 1989 and built it there with Robert Cailliau (Belgian) in 1990; the first website, info.cern.ch, ran at CERN. The internet underneath (ARPANET, TCP/IP) is American, so the line says 'the web', never 'the internet'."
+ },
+ "s042b": {
+  "said": "'The world still...': remove the 'still', remove all the 'still'.",
+  "done": "Voice: 'And the world wears, drinks and sings what we make.' No voice line in the film says 'still' any more."
+ },
+ "s017c": {
+  "said": "The Fyren cartoon: very weird illustration.",
+  "done": "The cartoon is out. The Finland line now plays over the 1907 photo of the first women MPs, then a closer framing of the same photo."
+ },
+ "s062": {
+  "said": "'In the Tatras' is not known enough: find a known city or region.",
+  "done": "Voice: 'What if a sprinter from a small town in the Alps made 450 million of us proud?' The Alps are known everywhere, span 8 countries, and match the painting's red roofs and spire on green hills."
+ },
+ "s064": {
+  "said": "Replace the Madrid street with a photo of Europe's founding fathers, or something impossible we are all proud of.",
+  "done": "'We've done the impossible together before' now plays over the signing of the Treaties of Rome, 25 March 1957: six countries, 12 years after the war, founding the European Economic Community. European Commission film, CC BY 3.0."
+ },
+ "s064b": {
+  "said": "Founding fathers.",
+  "done": "Close-up of a hand signing the Treaties of Rome."
+ }
+}
