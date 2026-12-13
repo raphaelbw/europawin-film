@@ -1,0 +1,455 @@
+{
+ "version": "v11",
+ "duration": 137.5,
+ "music": "see film settings",
+ "sources": [
+  {
+   "at": 0.0,
+   "what": "Drone drifts high above Lake Bled at sunset: the island church in the turquoise lake, warm light on the forest edges, the Karawanks range be",
+   "credit": "Marco Leitner, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/aerial-view-of-lake-bled-at-sunset-38956868/",
+   "generated": false
+  },
+  {
+   "at": 3.5,
+   "what": "Drone tracks a white fishing trawler heading out across the deep-blue Adriatic, wake trailing, a pine-covered island and the coast behind; t",
+   "credit": "Kęstutis Paškevičius, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/fishing-ship-sailing-19251918/",
+   "generated": false
+  },
+  {
+   "at": 5.6,
+   "what": "Drone looks straight down at the frozen, snow-covered lake, then tilts up to reveal the whole winter valley between steep forested mountains",
+   "credit": "A.S. Kacar, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/montriond-27535251/",
+   "generated": false
+  },
+  {
+   "at": 7.8,
+   "what": "Drone glides past a sunlit grassy hillside and reveals Vernazza: pastel houses, the church and the little harbour on the Ligurian Sea at sun",
+   "credit": "Sergey Guk, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/aerial-view-of-vernazza-at-sunset-36690433/",
+   "generated": false
+  },
+  {
+   "at": 9.9,
+   "what": "Drone flies backwards just ahead of a skier carving fast down a wide sunlit bowl, snow spraying at each turn, the high Alpine range behind",
+   "credit": "Adrien JACTA, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/ski-montagne-skier-piste-de-ski-4274798/",
+   "generated": false
+  },
+  {
+   "at": 11.5,
+   "what": "Drone pulls back from Mont Saint-Michel lit gold at sunrise, the abbey spire against a clear sky, revealing the ramparts and the tidal flats",
+   "credit": "Florian Delée, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/aerial-view-of-mont-saint-michel-at-sunrise-32613899/",
+   "generated": false
+  },
+  {
+   "at": 13.1,
+   "what": "Drone tracks along a knife-edge grass ridge lit orange at sunrise, the sun bursting over the crest",
+   "credit": "Ben Blight, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/helvelyn-19294741/",
+   "generated": false
+  },
+  {
+   "at": 14.7,
+   "what": "Aerial view of Warsaw's Old Town in ruins",
+   "credit": "Anonymous employee of the Polish Press Agency (PAP), Public domain, Wikimedia Commons: Warsaw Old Town 1945.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warsaw_Old_Town_1945.jpg",
+   "generated": false
+  },
+  {
+   "at": 17.3,
+   "what": "Drone pulls back and rises from the painted townhouses of Castle Square, revealing the square, its Christmas tree and the Royal Castle edge,",
+   "credit": "Siarhei Dalivelia, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/aerial-view-of-colorful-warsaw-square-30305420/",
+   "generated": false
+  },
+  {
+   "at": 20.0,
+   "what": "Drone glides along the Acropolis in warm late light, the Parthenon on its rock above Athens",
+   "credit": "Cam Savalan, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/19772913/",
+   "generated": false
+  },
+  {
+   "at": 22.7,
+   "what": "Archive photo of the first women elected, slow push-in.",
+   "credit": "Unknown author, Public domain, Wikimedia Commons: First Female Parliamentarians in the world in Finland in 1907.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:First_Female_Parliamentarians_in_the_world_in_Finland_in_1907.jpg",
+   "generated": false
+  },
+  {
+   "at": 26.4,
+   "what": "Detail of the 1907 photo: the women MPs on the right of the group.",
+   "credit": "Unknown author, Public domain, Wikimedia Commons: First Female Parliamentarians in the world in Finland in 1907.jpg (detail)",
+   "url": "https://commons.wikimedia.org/wiki/File:First_Female_Parliamentarians_in_the_world_in_Finland_in_1907.jpg",
+   "generated": false
+  },
+  {
+   "at": 29.6,
+   "what": "ALTERNATE for a02. Crowd around a T-34/85 flying the Hungarian flag with the Kossuth crest; insurgents sit on the hull.",
+   "credit": "FOTO:Fortepan / Nagy Gyula, CC BY-SA 3.0, Fortepan via Wikimedia Commons (Fortepan ID 24841, donor Nagy Gyula)",
+   "url": "https://commons.wikimedia.org/wiki/File:Erzs%C3%A9bet_(Lenin)_k%C3%B6r%C3%BAt_a_Doh%C3%A1ny_utca_fel%C5%91l_a_R%C3%A1k%C3%B3czi_%C3%BAt_fel%C3%A9_n%C3%A9zve._T34-85_t%C3%ADpus%C3%BA_harckocsi._Fortepan_24841.jpg",
+   "generated": false
+  },
+  {
+   "at": 31.8,
+   "what": "Two young men in tank helmets sit on a T-34/85 tank painted with the Kossuth crest and slogans 'Éljen a forradalom' (Long live the revolutio",
+   "credit": "FOTO:Fortepan / Pesti Srác2, CC BY-SA 3.0, Fortepan via Wikimedia Commons (Fortepan ID 23587, donor Pesti Srác2)",
+   "url": "https://commons.wikimedia.org/wiki/File:T34-85_t%C3%ADpus%C3%BA_harckocsi._Fortepan_23587.jpg",
+   "generated": false
+  },
+  {
+   "at": 33.4,
+   "what": "People climbing onto the wall, embraces.",
+   "credit": "SSGT F. Lee Corkran (US Department of Defense), Public domain, Wikimedia Commons: BrandenburgerTorDezember1989.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:BrandenburgerTorDezember1989.jpg",
+   "generated": false
+  },
+  {
+   "at": 35.5,
+   "what": "ERASMUS segment, 1990: a packed lecture hall at UCLouvain, Louvain-la-Neuve, hundreds of students. SD 4:3 640x480, fits the vintage screen. ",
+   "credit": "European Commission Audiovisual Service, I-001467, © European Communities 1990, CC BY 4.0",
+   "url": "https://audiovisual.ec.europa.eu/en/media/video/I-001467",
+   "generated": false
+  },
+  {
+   "at": 37.7,
+   "what": "Portuguese and Swedish Erasmus students walk across the University of Ulster campus, two young women smiling at the end. SD 4:3. Voice vE ru",
+   "credit": "European Commission Audiovisual Service, I-003150, © European Communities 1994, CC BY 4.0",
+   "url": "https://audiovisual.ec.europa.eu/en/media/video/I-003150",
+   "generated": false
+  },
+  {
+   "at": 40.3,
+   "what": "Two grooms in tuxedos turn to each other and kiss as friends throw rice. Modern full-frame shot, location not stated (looks like Sintra), so",
+   "credit": "Kampus Production / Pexels, Pexels licence",
+   "url": "https://www.pexels.com/video/a-newlywed-couple-walking-down-the-stairs-8914900/",
+   "generated": false
+  },
+  {
+   "at": 42.5,
+   "what": "Amsterdam Pride Canal Parade: a boat of dancers in white with bridal veils under white flags, crowds on the quay, canal houses behind. Crop ",
+   "credit": "Mohit Hambiria / Pexels, Pexels licence",
+   "url": "https://www.pexels.com/photo/colorful-pride-parade-on-amsterdam-canal-39616647/",
+   "generated": false
+  },
+  {
+   "at": 44.6,
+   "what": "ALTERNATE for a03. A captured Russian T-80BVM tank now flying a Ukrainian flag, used by the 93rd Kholodnyi Yar Mechanized Brigade.",
+   "credit": "93rd \"Kholodnyi Yar\" Mechanized Brigade, CC BY 4.0, 93rd Mechanized Brigade (Ukraine) via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:UA_captured_T-80BVM.jpg",
+   "generated": false
+  },
+  {
+   "at": 45.7,
+   "what": "The flag of Ukraine and the flag of the European Union fly side by side over the central square of liberated Kherson, during the flag-raisin",
+   "credit": "President Of Ukraine, CC0, Office of the President of Ukraine (Flickr) via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelenskyy_took_part_in_hoisting_the_State_Flag_of_Ukraine_in_liberated_Kherson._(52502055080).jpg",
+   "generated": false
+  },
+  {
+   "at": 46.7,
+   "what": "A Flamingo cruise missile climbs out of its launch smoke in daylight. Low resolution (560x320), brigade logo bottom-left.",
+   "credit": "19th Missile Brigade Sviata Varvara, Armed Forces of Ukraine, via the official Telegram of President Zelensky (5 May 2026), license not verified",
+   "url": "https://t.me/V_Zelenskiy_official/18887",
+   "generated": false
+  },
+  {
+   "at": 48.9,
+   "what": "Security Service of Ukraine drone video of its strike on the Crimean Bridge: thermal approach on the arch, the blast, then the bridge with a",
+   "credit": "Security Service of Ukraine, CC BY 4.0 (Ssu.gov.ua template), Security Service of Ukraine (ssu.gov.ua) via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Video_2026-11-17_13-25-19.webm",
+   "generated": false
+  },
+  {
+   "at": 51.0,
+   "what": "The Crimean Bridge in daylight after the strike, a road span missing under the arch. SBU logo small top-left.",
+   "credit": "Security Service of Ukraine, CC BY 4.0 (Ssu.gov.ua template), via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Video_2026-11-17_13-25-19.webm",
+   "generated": false
+  },
+  {
+   "at": 52.1,
+   "what": "Archive portrait in the laboratory, slow push-in.",
+   "credit": "Unknown author, Public domain, Wikimedia Commons: Marie Curie in her laboratory.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Marie_Curie_in_her_laboratory.jpg",
+   "generated": false
+  },
+  {
+   "at": 56.9,
+   "what": "Black-and-white newsreel: a Concorde rolls toward the camera kicking up dust, lifts its nose, then a side shot leaves the runway nose-high. ",
+   "credit": "Nederlands Instituut voor Beeld en Geluid, CC BY-SA 3.0 NL, Nederlands Instituut voor Beeld en Geluid, Open Beelden, via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Herdenking_van_de_eerste_Indi%C3%ABvlucht_van_KLM_in_1974_Weeknummer_74-41_-_Open_Beelden_-_17655.ogv",
+   "generated": false
+  },
+  {
+   "at": 59.5,
+   "what": "Toulouse, new A320 Family final assembly line: a whole wing glides across the hall on an automated carrier",
+   "credit": "Airbus, official YouTube channel (Airbus inaugurates new A320 Family FAL in Toulouse, 10 July 2023), YouTube standard licence: clear with Airbus before release",
+   "url": "https://www.youtube.com/watch?v=-NiEC6eqJWw",
+   "generated": false
+  },
+  {
+   "at": 61.2,
+   "what": "Hamburg: A320 fuselage barrels in the red orbital-joint rig of the structure assembly line",
+   "credit": "Airbus footage (A320 structure assembly line, Hangar 245, Hamburg), via the Australian Aviation YouTube channel: clear with Airbus before release",
+   "url": "https://www.youtube.com/watch?v=w_lLCFiTqMM",
+   "generated": false
+  },
+  {
+   "at": 62.8,
+   "what": "The first web server: Tim Berners-Lee's NeXT at CERN, sticker 'This machine is a server. DO NOT POWER IT DOWN!!', with the first web page on",
+   "credit": "Photo: Geni, CC BY-SA 4.0, Wikimedia Commons (NeXTcube first webserver.JPG): the NeXT computer Tim Berners-Lee used at CERN as the first web server. The first web page on its screen is a recreation, at the MegaPixel Display's 1120x832 pixels and 4 greys.",
+   "url": "https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG",
+   "generated": false
+  },
+  {
+   "at": 65.4,
+   "what": "A 1991 green-phosphor terminal showing Linus Torvalds's Usenet post: \"I'm doing a (free) operating system (just a hobby, won't be big and pr",
+   "credit": "Recreation by EuropaWin of Linus Torvalds's first public post about Linux (comp.os.minix, 25 August 1991), text quoted verbatim, rewrapped. Quote: check before public release.",
+   "url": "https://en.wikipedia.org/wiki/History_of_Linux",
+   "generated": false
+  },
+  {
+   "at": 67.5,
+   "what": "ICE rushing in from the distance and blasting past a trackside camera on a sunny day",
+   "credit": "Wolfgang Weiser, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/high-speed-train-passing-through-scenic-railway-38548536/",
+   "generated": false
+  },
+  {
+   "at": 69.2,
+   "what": "TGV Duplex blasting through Mâcon-Loché TGV station at line speed (about 300 km/h) a few metres from the camera: empty platform, the power c",
+   "credit": "Sylvain Bouard, CC BY 3.0, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:TGV_%C3%A0_M%C3%A2con_Loch%C3%A9.webm",
+   "generated": false
+  },
+  {
+   "at": 70.2,
+   "what": "Aerial of the bridge running into the sea.",
+   "credit": "Swedrone, CC BY 3.0, Wikimedia Commons: Öresund Bridge Sweden Denmark.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Öresund_Bridge_Sweden_Denmark.webm",
+   "generated": false
+  },
+  {
+   "at": 72.4,
+   "what": "Italy's Vega rocket lifting off at night",
+   "credit": "Arianespace, CC BY 3.0, Wikimedia Commons: Arianespace Flight VV14 – Successful Vega Launch.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Arianespace_Flight_VV14_–_Successful_Vega_Launch.webm",
+   "generated": false
+  },
+  {
+   "at": 74.0,
+   "what": "Ariane 5 flight VA247 climbs out of its smoke cloud, wide shots over the jungle at sunset. Small Arianespace logo top-left in this window.",
+   "credit": "Arianespace, CC BY 3.0, Arianespace YouTube (CC BY, reviewed) via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Arianespace_Flight_VA247_%E2%80%93_Successful_Ariane_5_Launch.webm",
+   "generated": false
+  },
+  {
+   "at": 75.0,
+   "what": "Ariane 5 lift-off with the James Webb Space Telescope: rocket on the pad, smoke from the deluge, boosters ignite and the pad disappears in f",
+   "credit": "NASA, ESA, CSA, Danielle Kirshenblat (STScI), Public domain (PD-Webb tag on the file page, licence-reviewed), NASA / STScI 'James Webb Space Telescope Launch Highlights' via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Launch_Highlights.webm",
+   "generated": false
+  },
+  {
+   "at": 76.6,
+   "what": "The Lumière brothers' first films, flickering.",
+   "credit": "Auguste and Louis Lumière, Public domain, Wikimedia Commons: L'Arrivée d'un train en gare de La Ciotat (1897).webm",
+   "url": "https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat_(1897).webm",
+   "generated": false
+  },
+  {
+   "at": 78.8,
+   "what": "Model in a black sequinned gown walking down a catwalk toward camera, between lit pampas grass, warm show light",
+   "credit": "cottonbro studio, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/a-woman-walking-down-the-runway-9512045/",
+   "generated": false
+  },
+  {
+   "at": 79.8,
+   "what": "Espresso stream pouring from a chrome machine group head into a dark cup, café bokeh behind",
+   "credit": "K, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/close-up-shot-of-an-espresso-machine-6769788/",
+   "generated": false
+  },
+  {
+   "at": 80.4,
+   "what": "Camera moves along a Navigli canal at sunset: pink sky, canal-side restaurant terraces under white umbrellas full of diners, lights coming o",
+   "credit": "Earth Photart, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/scenic-evening-at-navigli-canals-in-milan-34603724/",
+   "generated": false
+  },
+  {
+   "at": 81.5,
+   "what": "Édith Piaf on stage, smiling up into the light beside the microphone, 13 December 1962",
+   "credit": "Eric Koch for Anefo, CC0, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Edith_Piaf_zingt_in_ons_land,_Bestanddeelnr_914-6438.jpg",
+   "generated": false
+  },
+  {
+   "at": 82.0,
+   "what": "The Beatles mop-top press portrait by Dezo Hoffmann, 1963 (cover photo of I Want to Hold Your Hand)",
+   "credit": "Dezo Hoffmann, distributed by Capitol Records, Public domain, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
+   "generated": false
+  },
+  {
+   "at": 82.5,
+   "what": "ABBA (Benny, Frida, Agnetha, Björn) in their Waterloo-year stage outfits, all four faces large, April 1974",
+   "credit": "AVRO (Beeld & Geluid), CC BY 3.0, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:ABBA1974TopPop.jpg",
+   "generated": false
+  },
+  {
+   "at": 83.0,
+   "what": "Freddie Mercury singing into the mic, fist clenched, Queen live, 16 November 1977",
+   "credit": "Carl Lender, CC BY 2.0, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Queen_-_Freddie_Mercury.jpg",
+   "generated": false
+  },
+  {
+   "at": 83.6,
+   "what": "Daft Punk in their chrome and gold helmets, Random Access Memories press photo, 2013",
+   "credit": "Sony Music Entertainment, CC BY 4.0, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Daft_Punk_in_2013_2.jpg",
+   "generated": false
+  },
+  {
+   "at": 84.1,
+   "what": "A sea of hands under the Tomorrowland main stage at night",
+   "credit": "Ludovic Delot, CC BY 4.0, Wikimedia Commons: Tomorrowland 2026 Mainstage Night Show Boom Belgium.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Tomorrowland_2026_Mainstage_Night_Show_Boom_Belgium.jpg",
+   "generated": false
+  },
+  {
+   "at": 85.7,
+   "what": "An extreme ultraviolet lithography machine in an amber-lit cleanroom, two engineers in bunny suits, slow dolly",
+   "credit": "Generated with Higgsfield (GPT Image 2.6, Seedance 2.5). Replace with licensed ASML footage before release",
+   "url": "https://commons.wikimedia.org/wiki/File:ASML_air_freight_containers_in_Tainan_May_2025_3.jpg",
+   "generated": true
+  },
+  {
+   "at": 91.0,
+   "what": "A lab bench, vials on a line.",
+   "credit": "Lisa Ferdinando, U.S. Department of Defense, Public domain, Wikimedia Commons: Pfizer-BioNTech COVID-19 vaccine (2020) D.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_D.jpg",
+   "generated": false
+  },
+  {
+   "at": 93.1,
+   "what": "A pharmaceutical fill line: rows of glass vials glide under steel filling nozzles in a cleanroom, a worker in a white suit behind. AI-genera",
+   "credit": "Generated with Seedance 2.5 from a GPT Image 2.6 still (Higgsfield), not real footage",
+   "url": "",
+   "generated": true
+  },
+  {
+   "at": 95.2,
+   "what": "The DeepMind logo in white over a blurred, glowing protein animation.",
+   "credit": "DeepMind logo (public domain on Wikimedia Commons; TRADEMARK, clear before release) over a blurred frame of Google DeepMind's Visualising AI clip by Twistedpoly (Google DeepMind, Pexels licence).",
+   "url": "https://commons.wikimedia.org/wiki/File:DeepMind_new_logo.svg",
+   "generated": false
+  },
+  {
+   "at": 96.3,
+   "what": "An animated protein structure, coiled ribbons and glossy molecules on deep blue: AI for protein folding.",
+   "credit": "Google DeepMind, Visualising AI, artist Twistedpoly (Pexels licence). Illustrates AI for protein folding (AlphaFold).",
+   "url": "https://www.pexels.com/video/an-artist-s-illustration-of-artificial-intelligence-ai-this-video-explores-how-ai-can-be-used-advance-biology-and-protein-folding-it-was-created-by-twistedpoly-as-part-of-the-visualisi-25744130/",
+   "generated": false
+  },
+  {
+   "at": 97.4,
+   "what": "The Mistral AI pixel M on a warm glow, slow push",
+   "credit": "Mistral AI logo, Wikimedia Commons (public domain as a simple logo); TRADEMARK, clear before release",
+   "url": "https://commons.wikimedia.org/wiki/File:Mistral_AI_logo_(2025%E2%80%93).svg",
+   "generated": false
+  },
+  {
+   "at": 98.5,
+   "what": "The Spotify logo on its green bubble header, the bubbles drifting (animated from Spotify press image)",
+   "credit": "Spotify newsroom header image (newsroom.spotify.com), animated with Seedance 2.5 (Higgsfield); TRADEMARK, clear before release",
+   "url": "https://newsroom.spotify.com/2023-12-12/spotify-to-continue-its-service-in-uruguay/",
+   "generated": true
+  },
+  {
+   "at": 99.5,
+   "what": "The Revolut wordmark on deep blue, slow push",
+   "credit": "Revolut logo, Wikimedia Commons (public domain as a simple logo); TRADEMARK, clear before release",
+   "url": "https://commons.wikimedia.org/wiki/File:Revolut_logo.svg",
+   "generated": false
+  },
+  {
+   "at": 100.6,
+   "what": "Yellow, red and blue IKEA flags snapping in the wind against a clear sky.",
+   "credit": "K (Pexels licence). IKEA logo on the flags: TRADEMARK, clear before release.",
+   "url": "https://www.pexels.com/video/vibrant-ikea-flags-waving-in-the-wind-29604496/",
+   "generated": false
+  },
+  {
+   "at": 101.7,
+   "what": "Inside the Bernabéu: REAL MADRID spelled out in white seats across the blue stand.",
+   "credit": "Travel Photographer (Pexels licence). Real Madrid name and crest in the stands: TRADEMARK, clear before release.",
+   "url": "https://www.pexels.com/photo/35398183/",
+   "generated": false
+  },
+  {
+   "at": 102.8,
+   "what": "A hand lays a 50 euro note flat: EURO, the 12 stars and the 50 fill the frame.",
+   "credit": "TimePRO TV (Pexels licence). Real euro banknote on screen: fine under the ECB reproduction rules (moving image, cannot be mistaken for a note).",
+   "url": "https://www.pexels.com/video/counting-euro-banknotes-with-calculator-32383883/",
+   "generated": false
+  },
+  {
+   "at": 103.8,
+   "what": "Real ISS time-lapse: Italy and the Mediterranean at night under moonlight, cities lit along the coasts, an ISS solar array in the corner. Sm",
+   "credit": "ESA/Alexander Gerst, CC BY-SA 3.0 IGO (Alexander Gerst’s Earth timelapses, 2017 reissue), via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+   "generated": false
+  },
+  {
+   "at": 109.7,
+   "what": "A boot striking a football, a yellow trail behind it.",
+   "credit": "Painting: Tom Dimajo, Bureau for Design (EuropaWin illustrations). Idea: Raphaël's manifesto “Winner Back Home”, idea 1.",
+   "url": "",
+   "generated": false
+  },
+  {
+   "at": 112.9,
+   "what": "A lone sprinter crossing the line, arms open, a small town's church spire beyond the stands.",
+   "credit": "Painted with Higgsfield in the EuropaWin style, Tom's paintings as style references. Idea: Raphaël's manifesto “Winner Back Home”, idea 2.",
+   "url": "",
+   "generated": true
+  },
+  {
+   "at": 118.8,
+   "what": "A rocket lifting off a European coast at dawn, three young people watching from the cliff.",
+   "credit": "Painted with Higgsfield in the EuropaWin style, Tom's paintings as style references. Idea: Raphaël's manifesto “Winner Back Home”, idea 7.",
+   "url": "",
+   "generated": true
+  },
+  {
+   "at": 123.6,
+   "what": "Rome, 25 March 1957, Capitol: the six signatories at the table signing the Treaties of Rome, the founding of the EEC",
+   "credit": "European Commission, CC BY 3.0, EU60: Signing of the Treaties of Rome, via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:EU60-_Signing_of_the_Treaties_of_Rome.webm",
+   "generated": false
+  },
+  {
+   "at": 126.8,
+   "what": "Slow arc above Torno on Lake Como at sunrise: terracotta roofs lit gold, the church tower on the point, the deep blue lake and wooded shores",
+   "credit": "Tembela Bohle, Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/lake-como-italy-torno-sunrise-18607788/",
+   "generated": false
+  },
+  {
+   "at": 129.5,
+   "what": "FPV drone races a few centimetres above a wide braided river straight into the setting sun, sky full of lit clouds",
+   "credit": "ste n (sten), Pexels License, Pexels",
+   "url": "https://www.pexels.com/video/a-river-with-a-sunset-in-the-background-5769257/",
+   "generated": false
+  }
+ ]
+}
